@@ -15,12 +15,15 @@ STATE_DIR="$HOME/.local/share/skaynex"
 CURRENT_THEME_NAME="$HOME/.local/state/omarchy/current/theme.name"
 FALLBACK_THEME="tokyo-night"
 
-say() { printf '\033[1m::\033[0m %s\n' "$*"; }
+REPO_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+# shellcheck source=lib/i18n.sh
+source "$REPO_DIR/lib/i18n.sh"
+say() { printf '\033[1m::\033[0m %s\n' "$(tr_ "$@")"; }
 
 current=$(cat "$CURRENT_THEME_NAME" 2>/dev/null || true)
 if [[ $current == skaynex-* ]] && command -v omarchy >/dev/null; then
   previous=$(cat "$STATE_DIR/previous-theme" 2>/dev/null || echo "$FALLBACK_THEME")
-  say "Switching back to $previous"
+  say "Switching back to %s" "$previous"
   omarchy theme set "$previous" || omarchy theme set "$FALLBACK_THEME"
 fi
 
@@ -53,4 +56,4 @@ rm -rf "$STATE_DIR/themes"
 rm -f "$HOME/.local/share/applications/skaynex-settings.desktop"
 [[ -L $HOME/.local/share/icons/hicolor/scalable/apps/skaynex.svg ]] && rm -f "$HOME/.local/share/icons/hicolor/scalable/apps/skaynex.svg"   # generated; your settings in ~/.config/skaynex stay
 
-say "Skaynex removed. Backups, if any, are in ${STATE_DIR/#$HOME/~}/backup"
+say "Skaynex removed. Backups, if any, are in %s/backup" "${STATE_DIR/#$HOME/~}"

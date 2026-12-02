@@ -30,6 +30,8 @@ jobs:
         run: bash tests/test_hyprland_install.sh
       - name: GNOME install, switch and uninstall
         run: bash tests/test_gnome_install.sh
+      - name: Translations
+        run: bash tests/test_i18n.sh
 
   real-programs:
     name: Real Hyprland, foot, Alacritty, Rofi and Starship (Arch)

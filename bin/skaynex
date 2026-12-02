@@ -48,11 +48,19 @@ DEFAULT_SIZE="${SKAYNEX_SIZE:-3840x2160}"  # SKAYNEX_SIZE=WxH renders at another
 REPO_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
 MAKE="$REPO_DIR/tools/skaynex_make.py"
 
-say() { printf '\033[1m%s\033[0m\n' "$*"; }
-note() { printf '%s\n' "$*" >&2; }
-fail() { printf 'skaynex: %s\n' "$*" >&2; exit 1; }
+# shellcheck source=lib/i18n.sh
+source "$REPO_DIR/lib/i18n.sh"
+say() { printf '\033[1m%s\033[0m\n' "$(tr_ "$@")"; }
+note() { printf '%s\n' "$(tr_ "$@")" >&2; }
+fail() { printf 'skaynex: %s\n' "$(tr_ "$@")" >&2; exit 1; }
 
-usage() { sed -n '2,29p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
+# The help text is the comment block at the top of this file (translated as one text).
+usage() {
+  local text
+  text=$(sed -n '2,29p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//')
+  t_ "$text"
+  printf '\n'
+}
 
 # --------------------------------------------------------------------------- #
 # Where Skaynex runs
@@ -174,7 +182,7 @@ hypr_package() {
 hypr_switch() {
   local package
   package=$(hypr_package "$1")
-  [[ -d $package/hyprland ]] || fail "$1 is not built; run: skaynex rebuild"
+  [[ -d $package/hyprland ]] || fail "%s is not built; run: skaynex rebuild" "$1"
   mkdir -p "$(dirname "$CURRENT_LINK")"
   ln -sfn "$package" "$CURRENT_LINK"
   hypr_reload
@@ -212,7 +220,7 @@ hypr_wallpaper() {
     pkill -x swaybg 2>/dev/null || true
     setsid swaybg -m fill -i "$image" >/dev/null 2>&1 </dev/null &
   else
-    note "No wallpaper tool found (swww, hyprpaper or swaybg); set $image yourself."
+    note "No wallpaper tool found (swww, hyprpaper or swaybg); set %s yourself." "$image"
   fi
 }
 
@@ -285,6 +293,7 @@ install_app_entry() {
 Type=Application
 Name=Skaynex Settings
 Comment=Accent, glass, motion, corners and wallpapers
+$(python3 "$REPO_DIR/tools/i18n.py" desktop "Skaynex Settings" "Accent, glass, motion, corners and wallpapers" 2>/dev/null || true)
 Exec=$REPO_DIR/bin/skaynex app
 Icon=skaynex
 Categories=Settings;DesktopSettings;
@@ -317,7 +326,7 @@ cmd_status() {
   elif [[ -n $accent ]]; then
     echo "Skaynex ${accent^}"
   else
-    echo "Skaynex is installed but not active. Try: skaynex accent crimson"
+    trn_ "Skaynex is installed but not active. Try: skaynex accent crimson"
   fi
 }
 
@@ -330,14 +339,14 @@ cmd_list() {
   if [[ -f $CUSTOM_DIR/accent ]]; then
     [[ $current == custom ]] && echo "* custom $(cat "$CUSTOM_DIR/accent")" || echo "  custom $(cat "$CUSTOM_DIR/accent")"
   fi
-  echo "  more lights: ${NAMED_LIGHTS[*]}"
-  echo "  or any colour: skaynex accent \"#rrggbb\""
+  trn_ "  more lights: %s" "${NAMED_LIGHTS[*]}"
+  trn_ "  or any colour: skaynex accent \"#rrggbb\""
 }
 
 cmd_custom_accent() {
   local colour=$1
   require_python
-  note "Building Skaynex in $colour (wallpapers take a minute)…"
+  note "Building Skaynex in %s (wallpapers take a minute)…" "$colour"
   rm -rf "$CUSTOM_DIR.new"
   python3 "$MAKE" accent "$colour" --out "$CUSTOM_DIR.new" \
     --width "${DEFAULT_SIZE%x*}" --height "${DEFAULT_SIZE#*x}" >/dev/null
@@ -354,7 +363,7 @@ cmd_custom_accent() {
     hypr_switch skaynex-custom
   elif [[ $(platform) == omarchy ]]; then
     local theme_link="$HOME/.config/omarchy/themes/skaynex-custom"
-    [[ ! -e $theme_link || -L $theme_link ]] || fail "${theme_link/#$HOME/~} exists and is not Skaynex's"
+    [[ ! -e $theme_link || -L $theme_link ]] || fail "%s exists and is not Skaynex's" "${theme_link/#$HOME/~}"
     ln -sfn "$CUSTOM_DIR/omarchy" "$theme_link"
     omarchy theme set skaynex-custom
   else
@@ -364,7 +373,7 @@ cmd_custom_accent() {
   gtk_python "$REPO_DIR/tools/skaynex_app_icons.py" build >/dev/null 2>&1 || true
   [[ $(platform) == gnome ]] || switch_to skaynex-custom >/dev/null 2>&1 || true
   config set accent "$colour" || true
-  say "Skaynex $(custom_title)"
+  say "Skaynex %s" "$(custom_title)"
 }
 
 cmd_accent() {
@@ -376,10 +385,10 @@ cmd_accent() {
     return
   fi
   [[ $accent == custom && -f $CUSTOM_DIR/accent ]] && { switch_to skaynex-custom; say "Skaynex Custom"; return; }
-  is_builtin "$accent" || fail "unknown accent '$accent' (choose: ${ACCENTS[*]}, or a colour like \"#ff8800\")"
+  is_builtin "$accent" || fail "unknown accent '%s' (choose: %s, or a colour like \"#ff8800\")" "$accent" "${ACCENTS[*]}"
   switch_to "skaynex-$accent"
   command -v python3 >/dev/null && config set accent "$accent" || true
-  say "Skaynex ${accent^}"
+  say "Skaynex %s" "${accent^}"
 }
 
 cmd_wallpaper() {
@@ -404,7 +413,7 @@ cmd_wallpaper() {
     hyprland) out="$WALLPAPERS_DIR/$theme" ;;
     *) out="$GNOME_THEMES/$theme/backgrounds" ;;
   esac
-  note "Rendering a new ${scene:-set of scenes} in ${size}…"
+  note "Rendering a new %s in %s…" "${scene:-set of scenes}" "${size}"
   local written
   written=$(python3 "$MAKE" wallpapers "$spec" --out "$out" ${scene:+--scene "$scene"} \
     --width "${size%x*}" --height "${size#*x}" | sed -n 's/^wrote //p' | head -1)
@@ -418,7 +427,7 @@ cmd_wallpaper() {
     dconf write /org/gnome/desktop/background/picture-uri "$uri"
     dconf write /org/gnome/desktop/background/picture-uri-dark "$uri"
   fi
-  say "New wallpaper: ${written/#$HOME/~}"
+  say "New wallpaper: %s" "${written/#$HOME/~}"
 }
 
 # Neovim colour schemes and btop themes as links into the checkout (so updates
@@ -439,11 +448,11 @@ cmd_editors() {
   for code_cli in code codium code-oss; do
     if command -v "$code_cli" >/dev/null; then
       "$code_cli" --install-extension "$vsix" --force >/dev/null 2>&1 &&
-        say "VS Code ($code_cli): Preferences > Color Theme > Skaynex"
+        say "VS Code (%s): Preferences > Color Theme > Skaynex" "$code_cli"
       return 0
     fi
   done
-  note "VS Code not found; to add the theme later: code --install-extension $vsix"
+  note "VS Code not found; to add the theme later: code --install-extension %s" "$vsix"
 }
 
 # App icons ---------------------------------------------------------------------
@@ -535,7 +544,7 @@ cmd_mode() {
     watch) mode_watch ;;
     sync) mode_sync ;;
     service) mode_service ;;
-    status) echo "mode: $(config get mode)" ;;
+    status) trn_ "mode: %s" "$(config get mode)" ;;
     *) fail "usage: skaynex mode auto|night|frost" ;;
   esac
 }
@@ -568,10 +577,10 @@ UNIT
       if command -v systemctl >/dev/null; then
         systemctl --user daemon-reload && systemctl --user enable --now skaynex-auto.timer
       else
-        note "No systemd: add this to your crontab instead:  */15 * * * * $REPO_DIR/bin/skaynex auto tick"
+        note "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick" "$REPO_DIR"
       fi
       cmd_auto_tick
-      say "Skaynex follows the time of day: $(config get schedule)"
+      say "Skaynex follows the time of day: %s" "$(config get schedule)"
       ;;
     off)
       if command -v systemctl >/dev/null; then
@@ -582,7 +591,7 @@ UNIT
       ;;
     tick) cmd_auto_tick ;;
     status)
-      if [[ -f $AUTO_UNITS/skaynex-auto.timer ]]; then echo "auto: on ($(config get schedule))"; else echo "auto: off"; fi
+      if [[ -f $AUTO_UNITS/skaynex-auto.timer ]]; then trn_ "auto: on (%s)" "$(config get schedule)"; else trn_ "auto: off"; fi
       ;;
     *) fail "usage: skaynex auto on|off" ;;
   esac

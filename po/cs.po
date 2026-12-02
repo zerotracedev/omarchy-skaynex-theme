@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: skaynex\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: cs\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+""
+
+#: tools/skaynex_settings.py:36
+msgid "Off"
+msgstr "Vypnuto"
+
+#: tools/skaynex_settings.py:36
+msgid "Soft"
+msgstr "Jemné"
+
+#: tools/skaynex_settings.py:36
+#: tools/skaynex_settings.py:53
+msgid "Balanced"
+msgstr "Vyvážené"
+
+#: tools/skaynex_settings.py:36
+msgid "Strong"
+msgstr "Silné"
+
+#: tools/skaynex_settings.py:37
+msgid "Lively"
+msgstr "Živé"
+
+#: tools/skaynex_settings.py:37
+msgid "Calm"
+msgstr "Klidné"
+
+#: tools/skaynex_settings.py:38
+msgid "Compact"
+msgstr "Kompaktní"
+
+#: tools/skaynex_settings.py:38
+msgid "Normal"
+msgstr "Normální"
+
+#: tools/skaynex_settings.py:38
+msgid "Wide"
+msgstr "Široké"
+
+#: tools/skaynex_settings.py:39
+msgid "Follow the system"
+msgstr "Podle systému"
+
+#: tools/skaynex_settings.py:39
+msgid "Night"
+msgstr "Noc"
+
+#: tools/skaynex_settings.py:39
+msgid "Frost"
+msgstr "Frost"
+
+#: tools/skaynex_settings.py:40
+msgid "Any"
+msgstr "Libovolná"
+
+#: tools/skaynex_settings.py:43
+msgid "Solid surfaces, no blur"
+msgstr "Plné plochy, bez rozostření"
+
+#: tools/skaynex_settings.py:44
+msgid "A light frost"
+msgstr "Lehce matné"
+
+#: tools/skaynex_settings.py:45
+msgid "Frosted glass, as designed"
+msgstr "Matné sklo, jak bylo navrženo"
+
+#: tools/skaynex_settings.py:46
+msgid "Deep glass, most see-through"
+msgstr "Hluboké sklo, nejprůhlednější"
+
+#: tools/skaynex_settings.py:49
+msgid "Windows rise with a little bounce"
+msgstr "Okna se vynoří s lehkým odskokem"
+
+#: tools/skaynex_settings.py:50
+msgid "Slower, gentler transitions"
+msgstr "Pomalejší, jemnější přechody"
+
+#: tools/skaynex_settings.py:51
+msgid "No animation"
+msgstr "Bez animací"
+
+#: tools/skaynex_settings.py:53
+msgid "Tight"
+msgstr "Těsné"
+
+#: tools/skaynex_settings.py:53
+msgid "Airy"
+msgstr "Vzdušné"
+
+#: tools/skaynex_settings.py:55
+msgid "Frost while the system is light, night while it is dark"
+msgstr "Frost, když je systém světlý, noc, když je tmavý"
+
+#: tools/skaynex_settings.py:56
+msgid "Always night"
+msgstr "Vždy noc"
+
+#: tools/skaynex_settings.py:57
+msgid "Always Frost, Skaynex by day"
+msgstr "Vždy Frost, Skaynex za dne"
+
+#: tools/skaynex_settings.py:198
+msgid "Corner radius"
+msgstr "Poloměr rohů"
+
+#: tools/skaynex_settings.py:199
+msgid "Windows, bar and menus share it"
+msgstr "Sdílejí ho okna, panel i nabídky"
+
+#: tools/skaynex_settings.py:282
+msgid "New wallpaper"
+msgstr "Nové pozadí"
+
+#: tools/skaynex_settings.py:142
+msgid "Light"
+msgstr "Světlo"
+
+#: tools/skaynex_settings.py:142
+msgid "The one colour of Skaynex: rims, focus, selection"
+msgstr "Skaynex má jedinou barvu: okraje, zaměření, výběr"
+
+#: tools/skaynex_settings.py:143
+msgid "Accent"
+msgstr "Zvýraznění"
+
+#: tools/skaynex_settings.py:153
+msgid "Any colour…"
+msgstr "Libovolná barva…"
+
+#: tools/skaynex_settings.py:160
+msgid "More lights"
+msgstr "Další světla"
+
+#: tools/skaynex_settings.py:160
+msgid "Built for you on demand"
+msgstr "Vytvoří se na požádání"
+
+#: tools/skaynex_settings.py:171
+msgid "Follow the time of day"
+msgstr "Podle denní doby"
+
+#: tools/skaynex_settings.py:183
+msgid "Night and day"
+msgstr "Noc a den"
+
+#: tools/skaynex_settings.py:184
+msgid "Frost is Skaynex by day, on frosted white (GNOME)"
+msgstr "Frost je denní Skaynex na matně bílé (GNOME)"
+
+#: tools/skaynex_settings.py:185
+msgid "Mode"
+msgstr "Režim"
+
+#: tools/skaynex_settings.py:189
+msgid "Glass and motion"
+msgstr "Sklo a pohyb"
+
+#: tools/skaynex_settings.py:190
+msgid "Glass"
+msgstr "Sklo"
+
+#: tools/skaynex_settings.py:191
+msgid "Motion"
+msgstr "Pohyb"
+
+#: tools/skaynex_settings.py:195
+msgid "Layout"
+msgstr "Rozvržení"
+
+#: tools/skaynex_settings.py:195
+msgid "Omarchy uses gaps; both desktops use corners"
+msgstr "Omarchy používá mezery; obě prostředí používají rohy"
+
+#: tools/skaynex_settings.py:196
+msgid "Gaps between windows"
+msgstr "Mezery mezi okny"
+
+#: tools/skaynex_settings.py:206
+msgid "Wallpaper"
+msgstr "Pozadí"
+
+#: tools/skaynex_settings.py:207
+msgid "Every variation is new, drawn for you in your light"
+msgstr "Každá varianta je nová, nakreslená ve vašem světle"
+
+#: tools/skaynex_settings.py:208
+msgid "Scene"
+msgstr "Scéna"
+
+#: tools/skaynex_settings.py:210
+msgid "New variation"
+msgstr "Nová varianta"
+
+#: tools/skaynex_settings.py:210
+msgid "Takes a few seconds"
+msgstr "Trvá několik sekund"
+
+#: tools/skaynex_settings.py:211
+msgid "Create"
+msgstr "Vytvořit"
+
+#: tools/skaynex_settings.py:233
+msgid "Skaynex follows the time of day"
+msgstr "Skaynex se řídí denní dobou"
+
+#: tools/skaynex_settings.py:235
+msgid "Skaynex keeps the light you choose"
+msgstr "Skaynex zachová světlo, které zvolíte"
+
+#: tools/skaynex_settings.py:243
+msgid "Choose your light"
+msgstr "Zvolte světlo"
+
+#: tools/skaynex_settings.py:261
+msgid "{setting}: {value}"
+msgstr "{setting}: {value}"
+
+#: tools/skaynex_settings.py:97
+msgid "Something went wrong"
+msgstr "Něco se pokazilo"
+
+#: tools/skaynex_settings.py:229
+#: tools/skaynex_settings.py:240
+msgid "Skaynex {light}"
+msgstr "Skaynex {light}"
+
+#: tools/skaynex_settings.py:239
+msgid "Building Skaynex {light}…"
+msgstr "Sestavuje se Skaynex {light}…"
+
+#: tools/skaynex_settings.py:253
+msgid "Building Skaynex in {colour}…"
+msgstr "Sestavuje se Skaynex v barvě {colour}…"
+
+#: tools/skaynex_settings.py:254
+msgid "Skaynex in {colour}"
+msgstr "Skaynex v barvě {colour}"
+
+#: tools/skaynex_settings.py:276
+msgid "Corners: {value}"
+msgstr "Rohy: {value}"
+
+#: tools/skaynex_settings.py:299
+msgid "Could not apply: {message}"
+msgstr "Nelze použít: {message}"
+
+#: tools/skaynex_doctor.py:140
+msgid "builds themes from your settings"
+msgstr "sestavuje motivy z vašeho nastavení"
+
+#: tools/skaynex_doctor.py:142
+msgid "custom colours and new wallpapers"
+msgstr "vlastní barvy a nová pozadí"
+
+#: tools/skaynex_doctor.py:144
+msgid "the Skaynex Settings window"
+msgstr "okno Nastavení Skaynex"
+
+#: tools/skaynex_doctor.py:147
+msgid "the prompt, bar and greeting icons"
+msgstr "ikony výzvy, panelu a pozdravu"
+
+#: tools/skaynex_doctor.py:150
+msgid "the Skaynex prompt (Omarchy and Hyprland)"
+msgstr "výzva Skaynex (Omarchy a Hyprland)"
+
+#: tools/skaynex_doctor.py:153
+msgid "the greeting"
+msgstr "pozdrav"
+
+#: tools/skaynex_doctor.py:157
+msgid "the glass bar"
+msgstr "skleněný panel"
+
+#: tools/skaynex_doctor.py:159
+msgid "the launcher (rofi 1.7.6+ or 2.x, with Wayland)"
+msgstr "spouštěč (rofi 1.7.6+ nebo 2.x, pro Wayland)"
+
+#: tools/skaynex_doctor.py:161
+msgid "notifications"
+msgstr "oznámení"
+
+#: tools/skaynex_doctor.py:163
+msgid "the lock screen"
+msgstr "zamykací obrazovka"
+
+#: tools/skaynex_doctor.py:166
+msgid "wallpapers with transitions (hyprpaper or swaybg also work)"
+msgstr "pozadí s přechody (fungují i hyprpaper nebo swaybg)"
+
+#: tools/skaynex_doctor.py:169
+msgid "the glass top bar on GNOME"
+msgstr "skleněný horní panel v GNOME"
+
+#: tools/skaynex_doctor.py:171
+msgid "blur behind the bar and the terminal on GNOME"
+msgstr "rozostření za panelem a terminálem v GNOME"
+
+#: tools/skaynex_doctor.py:73
+msgid "unknown desktop"
+msgstr "neznámé prostředí"
+
+#: tools/skaynex_doctor.py:233
+msgid "(no supported desktop found)"
+msgstr "(nenalezeno žádné podporované prostředí)"
+
+#: tools/skaynex_doctor.py:213
+msgid "No Omarchy, Hyprland or GNOME found: Skaynex supports those three."
+msgstr "Nenalezeno Omarchy, Hyprland ani GNOME: Skaynex podporuje tato tři prostředí."
+
+#: tools/skaynex_doctor.py:72
+msgid "not the running session"
+msgstr "nejde o běžící relaci"
+
+#: tools/skaynex_doctor.py:218
+msgid "Everything Skaynex uses is here."
+msgstr "Vše, co Skaynex používá, je k dispozici."
+
+#: tools/skaynex_doctor.py:224
+msgid "Install the missing packages:"
+msgstr "Nainstalujte chybějící balíčky:"
+
+#: tools/skaynex_doctor.py:201
+msgid "Install with: {command}"
+msgstr "Nainstalujte pomocí: {command}"
+
+#: tools/skaynex_doctor.py:209
+msgid "Hyprland {version} is too old: Skaynex needs {minimum}+ (Lua config). Update Hyprland, or use GNOME."
+msgstr "Hyprland {version} je příliš starý: Skaynex potřebuje {minimum}+ (konfigurace v Lua). Aktualizujte Hyprland, nebo použijte GNOME."
+
+#: tools/skaynex_doctor.py:227
+msgid "{name}: not packaged here, see {url}"
+msgstr "{name}: zde není zabaleno, viz {url}"
+
+#: bin/skaynex:77
+msgid "Skaynex is not installed: run install.sh (Omarchy), install-hyprland.sh (Hyprland) or install-gnome.sh (GNOME)."
+msgstr "Skaynex není nainstalován: spusťte install.sh (Omarchy), install-hyprland.sh (Hyprland) nebo install-gnome.sh (GNOME)."
+
+#: bin/skaynex:82
+msgid "this command is for Omarchy."
+msgstr "tento příkaz je pro Omarchy."
+
+#: bin/skaynex:86
+#: bin/skaynex:228
+msgid "Python 3 is needed for this."
+msgstr "K tomu je potřeba Python 3."
+
+#: bin/skaynex:89
+msgid "Pillow is needed: sudo pacman -S python-pillow"
+msgstr "Je potřeba Pillow: sudo pacman -S python-pillow"
+
+#: bin/skaynex:91
+msgid "Pillow is needed: sudo apt install python3-pil"
+msgstr "Je potřeba Pillow: sudo apt install python3-pil"
+
+#: bin/skaynex:119
+msgid "Skaynex is not the active theme; try: skaynex accent crimson"
+msgstr "Skaynex není aktivní motiv; zkuste: skaynex accent crimson"
+
+#: bin/skaynex:185
+#, c-format
+msgid "%s is not built; run: skaynex rebuild"
+msgstr "%s není sestaven; spusťte: skaynex rebuild"
+
+#: bin/skaynex:223
+#, c-format
+msgid "No wallpaper tool found (swww, hyprpaper or swaybg); set %s yourself."
+msgstr "Nenalezen žádný nástroj pro pozadí (swww, hyprpaper nebo swaybg); nastavte %s sami."
+
+#: bin/skaynex:274
+msgid "Skaynex settings applied."
+msgstr "Nastavení Skaynex bylo použito."
+
+#: bin/skaynex:282
+msgid "Skaynex Settings needs PyGObject with libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+msgstr "Nastavení Skaynex vyžaduje PyGObject s libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+
+#: bin/skaynex:307
+msgid "usage: skaynex set <glass|motion|gaps|corners|accent> <value>"
+msgstr "použití: skaynex set <glass|motion|gaps|corners|accent> <value>"
+
+#: bin/skaynex:329
+msgid "Skaynex is installed but not active. Try: skaynex accent crimson"
+msgstr "Skaynex je nainstalován, ale není aktivní. Zkuste: skaynex accent crimson"
+
+#: bin/skaynex:342
+#, c-format
+msgid "  more lights: %s"
+msgstr "  další světla: %s"
+
+#: bin/skaynex:343
+msgid "  or any colour: skaynex accent \"#rrggbb\""
+msgstr "  nebo libovolná barva: skaynex accent \"#rrggbb\""
+
+#: bin/skaynex:349
+#, c-format
+msgid "Building Skaynex in %s (wallpapers take a minute)…"
+msgstr "Sestavuje se Skaynex v barvě %s (pozadí zaberou minutu)…"
+
+#: bin/skaynex:366
+#, c-format
+msgid "%s exists and is not Skaynex's"
+msgstr "%s existuje a nepatří ke Skaynex"
+
+#: bin/skaynex:376
+#: bin/skaynex:391
+#, c-format
+msgid "Skaynex %s"
+msgstr "Skaynex %s"
+
+#: bin/skaynex:387
+msgid "Skaynex Custom"
+msgstr "Skaynex Vlastní"
+
+#: bin/skaynex:388
+#, c-format
+msgid "unknown accent '%s' (choose: %s, or a colour like \"#ff8800\")"
+msgstr "neznámé zvýraznění '%s' (zvolte: %s, nebo barvu jako \"#ff8800\")"
+
+#: bin/skaynex:395
+msgid "usage: skaynex wallpaper new [scene] [--size WxH]"
+msgstr "použití: skaynex wallpaper new [scene] [--size WxH]"
+
+#: bin/skaynex:406
+msgid "size must look like 3840x2160"
+msgstr "velikost musí mít tvar 3840x2160"
+
+#: bin/skaynex:416
+#, c-format
+msgid "Rendering a new %s in %s…"
+msgstr "Vykresluje se nová scéna %s ve velikosti %s…"
+
+#: bin/skaynex:430
+#, c-format
+msgid "New wallpaper: %s"
+msgstr "Nové pozadí: %s"
+
+#: bin/skaynex:444
+msgid "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+msgstr "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+
+#: bin/skaynex:451
+#, c-format
+msgid "VS Code (%s): Preferences > Color Theme > Skaynex"
+msgstr "VS Code (%s): Preferences > Color Theme > Skaynex"
+
+#: bin/skaynex:455
+#, c-format
+msgid "VS Code not found; to add the theme later: code --install-extension %s"
+msgstr "VS Code nenalezen; pro pozdější přidání motivu: code --install-extension %s"
+
+#: bin/skaynex:463
+msgid "this needs PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+msgstr "vyžaduje PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+
+#: bin/skaynex:473
+msgid "usage: skaynex icons [build|remove]"
+msgstr "použití: skaynex icons [build|remove]"
+
+#: bin/skaynex:496
+msgid "gsettings not found"
+msgstr "gsettings nenalezeno"
+
+#: bin/skaynex:536
+msgid "Frost is on GNOME for now; Omarchy and Hyprland stay night."
+msgstr "Frost je zatím jen pro GNOME; Omarchy a Hyprland zůstávají v nočním režimu."
+
+#: bin/skaynex:539
+msgid "Skaynex follows the system: Frost when it is light, night when it is dark."
+msgstr "Skaynex se řídí systémem: Frost při světlém, noc při tmavém vzhledu."
+
+#: bin/skaynex:540
+msgid "Skaynex stays night."
+msgstr "Skaynex zůstává v nočním režimu."
+
+#: bin/skaynex:541
+msgid "Skaynex stays Frost."
+msgstr "Skaynex zůstává v režimu Frost."
+
+#: bin/skaynex:547
+#, c-format
+msgid "mode: %s"
+msgstr "režim: %s"
+
+#: bin/skaynex:548
+msgid "usage: skaynex mode auto|night|frost"
+msgstr "použití: skaynex mode auto|night|frost"
+
+#: bin/skaynex:580
+#, c-format
+msgid "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick"
+msgstr "Bez systemd: přidejte místo toho do crontabu:  */15 * * * * %s/bin/skaynex auto tick"
+
+#: bin/skaynex:583
+#, c-format
+msgid "Skaynex follows the time of day: %s"
+msgstr "Skaynex se řídí denní dobou: %s"
+
+#: bin/skaynex:590
+msgid "Skaynex keeps the light you choose."
+msgstr "Skaynex zachová světlo, které zvolíte."
+
+#: bin/skaynex:594
+#, c-format
+msgid "auto: on (%s)"
+msgstr "auto: zapnuto (%s)"
+
+#: bin/skaynex:594
+msgid "auto: off"
+msgstr "auto: vypnuto"
+
+#: bin/skaynex:596
+msgid "usage: skaynex auto on|off"
+msgstr "použití: skaynex auto on|off"
+
+#: bin/skaynex:625
+msgid "Skaynex bar applied. Undo with: skaynex bar reset"
+msgstr "Panel Skaynex byl použit. Vrátit zpět: skaynex bar reset"
+
+#: bin/skaynex:628
+msgid "no saved bar to restore"
+msgstr "žádný uložený panel k obnovení"
+
+#: bin/skaynex:632
+msgid "Your previous bar is back."
+msgstr "Váš předchozí panel je zpět."
+
+#: bin/skaynex:634
+msgid "usage: skaynex bar [reset]"
+msgstr "použití: skaynex bar [reset]"
+
+#: bin/skaynex:641
+msgid "Skaynex was installed from a package; update it with your package manager, then: skaynex apply"
+msgstr "Skaynex byl nainstalován z balíčku; aktualizujte ho správcem balíčků a poté: skaynex apply"
+
+#: bin/skaynex:657
+msgid "Skaynex is up to date."
+msgstr "Skaynex je aktuální."
+
+#: bin/skaynex:662
+msgid "install Python 3 first"
+msgstr "nejprve nainstalujte Python 3"
+
+#: install.sh:58
+#: install-hyprland.sh:76
+#: install-gnome.sh:89
+#, c-format
+msgid "unknown accent '%s' (choose: %s)"
+msgstr "neznámé zvýraznění '%s' (zvolte: %s)"
+
+#: install.sh:62
+#: install-hyprland.sh:100
+#: install-gnome.sh:93
+msgid "run this as your user, not root"
+msgstr "spusťte to jako svůj uživatel, ne jako root"
+
+#: install.sh:63
+msgid "Omarchy not found. Skaynex is an Omarchy theme: https://omarchy.org"
+msgstr "Omarchy nenalezeno. Skaynex je motiv pro Omarchy: https://omarchy.org"
+
+#: install.sh:64
+#: install-hyprland.sh:102
+#: install-gnome.sh:97
+msgid "run this from a Skaynex checkout"
+msgstr "spusťte to z klonu repozitáře Skaynex"
+
+#: install.sh:76
+#, c-format
+msgid "moved existing %s to %s"
+msgstr "stávající %s přesunuto do %s"
+
+#: install.sh:104
+#, c-format
+msgid "Built the four Skaynex themes from your settings and linked them into %s"
+msgstr "Čtyři motivy Skaynex byly sestaveny z vašeho nastavení a propojeny do %s"
+
+#: install.sh:110
+msgid "Python 3 not found: installed with default settings (skaynex set needs Python)"
+msgstr "Python 3 nenalezen: nainstalováno s výchozím nastavením (skaynex set potřebuje Python)"
+
+#: install.sh:118
+#, c-format
+msgid "Linked the Skaynex icon and cursor themes into %s"
+msgstr "Motivy ikon a kurzoru Skaynex byly propojeny do %s"
+
+#: install.sh:125
+#: install-hyprland.sh:237
+msgid "could not put your apps on Skaynex tiles (needs PyGObject); later: skaynex icons"
+msgstr "nepodařilo se umístit aplikace na dlaždice Skaynex (vyžaduje PyGObject); později: skaynex icons"
+
+#: install.sh:126
+msgid "Installed the skaynex command, Skaynex Settings and the prompt hook"
+msgstr "Nainstalován příkaz skaynex, Nastavení Skaynex a hook výzvy"
+
+#: install.sh:136
+#, c-format
+msgid "Switching to Skaynex %s"
+msgstr "Přepínání na Skaynex %s"
+
+#: install.sh:144
+msgid "Skaynex is installed."
+msgstr "Skaynex je nainstalován."
+
+#: install.sh:145
+#: install-gnome.sh:409
+msgid "switch accent (crimson, ice, emerald, violet)"
+msgstr "přepnout zvýraznění (crimson, ice, emerald, violet)"
+
+#: install.sh:146
+#: install-gnome.sh:410
+msgid "cycle accents"
+msgstr "procházet zvýraznění dokola"
+
+#: install.sh:147
+msgid "glass bar and Skaynex clock"
+msgstr "skleněný panel a hodiny Skaynex"
+
+#: install.sh:148
+msgid "next wallpaper (Omarchy)"
+msgstr "další pozadí (Omarchy)"
+
+#: install.sh:149
+msgid "remove Skaynex and go back to your previous theme"
+msgstr "odebrat Skaynex a vrátit se k předchozímu motivu"
+
+#: install.sh:152
+msgid "~/.local/bin is not on your PATH; open a new terminal or add it to use 'skaynex'."
+msgstr "~/.local/bin není v proměnné PATH; otevřete nový terminál nebo cestu přidejte, abyste mohli používat 'skaynex'."
+
+#: install-hyprland.sh:101
+msgid "Python 3 is needed (see: skaynex doctor)"
+msgstr "Je potřeba Python 3 (viz: skaynex doctor)"
+
+#: install-hyprland.sh:106
+#, c-format
+msgid "Hyprland not found; installing anyway (it needs Hyprland %s+ to take effect)"
+msgstr "Hyprland nenalezen; přesto se instaluje (k projevení je potřeba Hyprland %s+)"
+
+#: install-hyprland.sh:108
+#, c-format
+msgid "Hyprland %s found; Skaynex needs %s or newer (Lua config). Update Hyprland first."
+msgstr "Nalezen Hyprland %s; Skaynex potřebuje %s nebo novější (konfigurace v Lua). Nejprve aktualizujte Hyprland."
+
+#: install-hyprland.sh:111
+#, c-format
+msgid "~/.config/hypr/hyprland.lua not found: Hyprland %s+ reads its config from there"
+msgstr "~/.config/hypr/hyprland.lua nenalezen: Hyprland %s+ čte konfiguraci odtud"
+
+#: install-hyprland.sh:115
+#, c-format
+msgid "%s is not installed; its Skaynex config is installed for when it is (see: skaynex doctor)"
+msgstr "%s není nainstalován; jeho konfigurace Skaynex je připravena pro případ, že bude (viz: skaynex doctor)"
+
+#: install-hyprland.sh:124
+#, c-format
+msgid "Saving your current setup to %s"
+msgstr "Ukládání vašeho současného nastavení do %s"
+
+#: install-hyprland.sh:202
+#, c-format
+msgid "alacritty.toml already imports files; add \"%s/alacritty.toml\" to general.import yourself"
+msgstr "alacritty.toml už importuje soubory; přidejte \"%s/alacritty.toml\" do general.import sami"
+
+#: install-hyprland.sh:218
+#: install-gnome.sh:385
+msgid "Building the four Skaynex accents from your settings"
+msgstr "Sestavování čtyř zvýraznění Skaynex z vašeho nastavení"
+
+#: install-hyprland.sh:231
+msgid "Wiring Hyprland, the bar, launcher, notifications, lock screen and terminals"
+msgstr "Propojování: Hyprland, panel, spouštěč, oznámení, zamykací obrazovka a terminály"
+
+#: install-hyprland.sh:242
+msgid "Skaynex is installed for Hyprland."
+msgstr "Skaynex je nainstalován pro Hyprland."
+
+#: install-hyprland.sh:243
+msgid "switch accent, or any colour: skaynex accent \"#ff8800\""
+msgstr "přepnout zvýraznění, nebo libovolná barva: skaynex accent \"#ff8800\""
+
+#: install-hyprland.sh:244
+msgid "glass, motion, gaps, corners (or: skaynex app)"
+msgstr "sklo, pohyb, mezery, rohy (nebo: skaynex app)"
+
+#: install-hyprland.sh:245
+msgid "a never-seen wallpaper"
+msgstr "dosud neviděné pozadí"
+
+#: install-hyprland.sh:246
+msgid "check what is missing on this system"
+msgstr "zkontrolovat, co v systému chybí"
+
+#: install-hyprland.sh:247
+msgid "put your previous setup back"
+msgstr "vrátit předchozí nastavení"
+
+#: install-hyprland.sh:249
+msgid "Restart Waybar and mako (or log out and in) if they were not running."
+msgstr "Restartujte Waybar a mako (nebo se odhlaste a znovu přihlaste), pokud neběžely."
+
+#: install-gnome.sh:82
+#, c-format
+msgid "%s is not a Skaynex package"
+msgstr "%s není balíček Skaynex"
+
+#: install-gnome.sh:94
+msgid "dconf not found; this installer is for GNOME"
+msgstr "dconf nenalezen; tento instalátor je pro GNOME"
+
+#: install-gnome.sh:95
+msgid "Python 3 is needed (sudo apt install python3)"
+msgstr "Je potřeba Python 3 (sudo apt install python3)"
+
+#: install-gnome.sh:96
+msgid "this does not look like a GNOME session; continuing anyway"
+msgstr "nevypadá to jako relace GNOME; přesto se pokračuje"
+
+#: install-gnome.sh:121
+#, c-format
+msgid "Saving your current look to %s"
+msgstr "Ukládání vašeho současného vzhledu do %s"
+
+#: install-gnome.sh:250
+#, c-format
+msgid "keeping your own %s/%s"
+msgstr "ponechává se váš vlastní %s/%s"
+
+#: install-gnome.sh:324
+msgid "Shaping the top bar into a floating pane of glass"
+msgstr "Horní panel se mění v plovoucí skleněnou tabuli"
+
+#: install-gnome.sh:393
+msgid "Installing your custom accent"
+msgstr "Instalace vašeho vlastního zvýraznění"
+
+#: install-gnome.sh:399
+msgid "could not put your apps on Skaynex tiles (needs PyGObject)"
+msgstr "nepodařilo se umístit aplikace na dlaždice Skaynex (vyžaduje PyGObject)"
+
+#: install-gnome.sh:404
+msgid "could not start the day/night watcher"
+msgstr "nepodařilo se spustit hlídání dne a noci"
+
+#: install-gnome.sh:408
+msgid "Skaynex is installed for GNOME."
+msgstr "Skaynex je nainstalován pro GNOME."
+
+#: install-gnome.sh:411
+msgid "Frost by day, night after dark (or: night, frost)"
+msgstr "Frost ve dne, noc po setmění (nebo: night, frost)"
+
+#: install-gnome.sh:412
+msgid "back to the look you had before"
+msgstr "zpět ke vzhledu, který jste měli předtím"
+
+#: install-gnome.sh:414
+msgid "Close every GNOME Terminal window and open a new one, and reopen other apps: they read fonts and styles only when they start."
+msgstr "Zavřete všechna okna Terminálu GNOME a otevřete nové, a znovu otevřete ostatní aplikace: písma a styly načítají jen při spuštění."
+
+#: install-gnome.sh:416
+#, c-format
+msgid "%s is not installed; the prompt icons need it."
+msgstr "%s není nainstalován; ikony výzvy ho potřebují."
+
+#: install-plymouth.sh:28
+msgid "Plymouth is not installed on this system."
+msgstr "Plymouth není v tomto systému nainstalován."
+
+#: install-plymouth.sh:30
+msgid "Omarchy already themes its boot splash from Skaynex's colours; nothing to do."
+msgstr "Omarchy už používá barvy Skaynex pro úvodní obrazovku; není co dělat."
+
+#: install-plymouth.sh:53
+msgid "Install the splash first."
+msgstr "Nejprve nainstalujte úvodní obrazovku."
+
+#: install-plymouth.sh:54
+msgid "Showing the splash for 8 seconds on a spare virtual console (press nothing)…"
+msgstr "Úvodní obrazovka se zobrazí na 8 sekund na volné virtuální konzoli (nic nemačkejte)…"
+
+#: install-plymouth.sh:64
+msgid "Done. If you saw the planet and the password box, it is safe to reboot."
+msgstr "Hotovo. Pokud jste viděli planetu a pole pro heslo, můžete bezpečně restartovat."
+
+#: install-plymouth.sh:69
+msgid "No previous splash saved."
+msgstr "Žádná předchozí úvodní obrazovka není uložena."
+
+#: install-plymouth.sh:76
+msgid "Done."
+msgstr "Hotovo."
+
+#: install-plymouth.sh:81
+#, c-format
+msgid "unknown light '%s' (crimson, ice, emerald, violet)"
+msgstr "neznámé světlo '%s' (crimson, ice, emerald, violet)"
+
+#: install-plymouth.sh:83
+#, c-format
+msgid "This copies the Skaynex %s splash to %s, makes it the default and rebuilds the initramfs."
+msgstr "Tímto se úvodní obrazovka Skaynex %s zkopíruje do %s, nastaví jako výchozí a znovu se sestaví initramfs."
+
+#: install-plymouth.sh:91
+msgid "Skaynex splash installed. Check it with ./install-plymouth.sh --preview; undo with --remove."
+msgstr "Úvodní obrazovka Skaynex je nainstalována. Zkontrolujte ji pomocí ./install-plymouth.sh --preview; vrátit zpět lze pomocí --remove."
+
+#: uninstall.sh:26
+#, c-format
+msgid "Switching back to %s"
+msgstr "Přepínání zpět na %s"
+
+#: uninstall.sh:59
+#, c-format
+msgid "Skaynex removed. Backups, if any, are in %s/backup"
+msgstr "Skaynex odebrán. Případné zálohy jsou v %s/backup"
+
+#: uninstall-hyprland.sh:21
+msgid "Removing the lines Skaynex added"
+msgstr "Odebírání řádků, které přidal Skaynex"
+
+#: uninstall-hyprland.sh:30
+msgid "Restoring your files"
+msgstr "Obnovování vašich souborů"
+
+#: uninstall-hyprland.sh:68
+msgid "Skaynex removed. Restart Waybar and mako if they look unchanged."
+msgstr "Skaynex odebrán. Restartujte Waybar a mako, pokud vypadají beze změny."
+
+#: uninstall-gnome.sh:28
+msgid "Restoring GNOME settings"
+msgstr "Obnovování nastavení GNOME"
+
+#: uninstall-gnome.sh:36
+msgid "Restoring GTK and fastfetch files"
+msgstr "Obnovování souborů GTK a fastfetch"
+
+#: uninstall-gnome.sh:73
+msgid "Skaynex removed. Close all GNOME Terminal windows and reopen apps to see your old look."
+msgstr "Skaynex odebrán. Zavřete všechna okna Terminálu GNOME a znovu otevřete aplikace, abyste viděli svůj starý vzhled."
+
+#: bin/skaynex:2
+msgid ""
+"skaynex: Skaynex on Omarchy, on Hyprland without Omarchy, or on GNOME.\n"
+"\n"
+"  skaynex                          show the active accent\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             more lights, built on demand: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         any colour: builds and applies Skaynex in it\n"
+"  skaynex accent next              cycle the built-in accents\n"
+"  skaynex list                     list the accents\n"
+"  skaynex wallpaper new [scene]    a new variation of the scenes, never seen before\n"
+"                                   (scene: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      open Skaynex Settings (the same, with a window)\n"
+"  skaynex settings                 show your settings (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         glass: off, soft, balanced, strong\n"
+"  skaynex set motion calm          motion: lively, calm, off\n"
+"  skaynex set gaps wide            gaps: compact, normal, wide\n"
+"  skaynex set corners 18           corners: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost by day and night after dark (auto), or one always\n"
+"  skaynex apply                    rebuild and re-apply after editing the file by hand\n"
+"  skaynex editors                  Neovim, btop and VS Code themes in every light\n"
+"  skaynex icons                    put every installed app on a Skaynex tile (after installing apps)\n"
+"  skaynex auto on | off            change light with the time of day (schedule in the config)\n"
+"  skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back\n"
+"  skaynex update                   pull the latest Skaynex and re-apply it\n"
+"  skaynex doctor                   what this system still needs, with the install command\n"
+"  skaynex setup                    install for the desktop you are running (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     this text"
+msgstr ""
+"skaynex: Skaynex v Omarchy, v Hyprland bez Omarchy nebo v GNOME.\n"
+"\n"
+"  skaynex                          zobrazí aktivní zvýraznění\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             další světla, sestavená na požádání: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         libovolná barva: sestaví a použije v ní Skaynex\n"
+"  skaynex accent next              přepíná dokola vestavěná zvýraznění\n"
+"  skaynex list                     vypíše zvýraznění\n"
+"  skaynex wallpaper new [scene]    nová varianta scén, dosud neviděná\n"
+"                                   (scéna: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      otevře Nastavení Skaynex (totéž, v okně)\n"
+"  skaynex settings                 zobrazí vaše nastavení (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         glass: off, soft, balanced, strong\n"
+"  skaynex set motion calm          motion: lively, calm, off\n"
+"  skaynex set gaps wide            gaps: compact, normal, wide\n"
+"  skaynex set corners 18           corners: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost ve dne a noc po setmění (auto), nebo stále jedno z nich\n"
+"  skaynex apply                    znovu sestaví a použije po ruční úpravě souboru\n"
+"  skaynex editors                  motivy pro Neovim, btop a VS Code v každém světle\n"
+"  skaynex icons                    umístí každou nainstalovanou aplikaci na dlaždici Skaynex (po instalaci aplikací)\n"
+"  skaynex auto on | off            mění světlo podle denní doby (plán v konfiguraci)\n"
+"  skaynex bar | bar reset          Omarchy: předvolba skleněného panelu, nebo zpět váš panel\n"
+"  skaynex update                   stáhne nejnovější Skaynex a znovu ho použije\n"
+"  skaynex doctor                   co systému ještě chybí, včetně příkazu k instalaci\n"
+"  skaynex setup                    nainstaluje pro prostředí, které používáte (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     tento text"
+
+#: bin/skaynex (launcher entry)
+msgid "Skaynex Settings"
+msgstr "Nastavení Skaynex"
+
+#: bin/skaynex (launcher entry)
+msgid "Accent, glass, motion, corners and wallpapers"
+msgstr "Zvýraznění, sklo, pohyb, rohy a pozadí"

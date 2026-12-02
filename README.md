@@ -188,6 +188,21 @@ Each word stands for a set of values that belong together. A stronger glass
 brings a wider blur *and* a more see-through bar, cards and terminals, so no
 combination looks half-finished. Your settings survive updates.
 
+## Languages
+
+Skaynex Settings, the `skaynex` command, the installers and `skaynex doctor`
+speak your language. They follow your system language (`LANGUAGE`, `LANG`), so
+there is nothing to set, and anything not yet translated stays English.
+
+العربية · বাংলা · Čeština · Deutsch · Ελληνικά · English · Español · فارسی ·
+Français · עברית · हिन्दी · Magyar · Bahasa Indonesia · Italiano · 日本語 · 한국어 ·
+Nederlands · Polski · Português · Português (Brasil) · Română · Русский ·
+Svenska · ไทย · Türkçe · Українська · Tiếng Việt · 简体中文 · 繁體中文
+
+Translations live in [`po/`](po/) as standard gettext files. To add or improve
+one, edit `po/<lang>.po` (or copy `po/skaynex.pot` to start a new language),
+then run `python3 tools/i18n.py all`. No gettext tools are needed.
+
 ## Commands
 
 ```bash
@@ -253,6 +268,8 @@ tools/
   skaynex_app_icons.py       your installed apps on Skaynex tiles
   skaynex_settings.py        Skaynex Settings (GTK 4 / libadwaita)
 bin/skaynex                the command
+po/, locale/               translations (gettext) and their compiled catalogues
+lib/i18n.sh                translated messages for the shell scripts
 tests/                     install, switch and uninstall tests for all three desktops
 ```
 
@@ -286,6 +303,7 @@ Hyprland, and the boot splash.
 bash tests/test_install.sh             # Omarchy
 bash tests/test_hyprland_install.sh    # Hyprland
 bash tests/test_gnome_install.sh       # GNOME
+bash tests/test_i18n.sh                # every language complete, placeholders kept
 python3 tests/check_hyprland_lua.py    # every generated Lua file (needs lupa)
 ```
 

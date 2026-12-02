@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: skaynex\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+""
+
+#: tools/skaynex_settings.py:36
+msgid "Off"
+msgstr "ปิด"
+
+#: tools/skaynex_settings.py:36
+msgid "Soft"
+msgstr "อ่อน"
+
+#: tools/skaynex_settings.py:36
+#: tools/skaynex_settings.py:53
+msgid "Balanced"
+msgstr "สมดุล"
+
+#: tools/skaynex_settings.py:36
+msgid "Strong"
+msgstr "เข้ม"
+
+#: tools/skaynex_settings.py:37
+msgid "Lively"
+msgstr "มีชีวิตชีวา"
+
+#: tools/skaynex_settings.py:37
+msgid "Calm"
+msgstr "นุ่มนวล"
+
+#: tools/skaynex_settings.py:38
+msgid "Compact"
+msgstr "กระชับ"
+
+#: tools/skaynex_settings.py:38
+msgid "Normal"
+msgstr "ปกติ"
+
+#: tools/skaynex_settings.py:38
+msgid "Wide"
+msgstr "กว้าง"
+
+#: tools/skaynex_settings.py:39
+msgid "Follow the system"
+msgstr "ตามระบบ"
+
+#: tools/skaynex_settings.py:39
+msgid "Night"
+msgstr "กลางคืน"
+
+#: tools/skaynex_settings.py:39
+msgid "Frost"
+msgstr "Frost"
+
+#: tools/skaynex_settings.py:40
+msgid "Any"
+msgstr "ใดก็ได้"
+
+#: tools/skaynex_settings.py:43
+msgid "Solid surfaces, no blur"
+msgstr "พื้นผิวทึบ ไม่เบลอ"
+
+#: tools/skaynex_settings.py:44
+msgid "A light frost"
+msgstr "ฝ้าบางเบา"
+
+#: tools/skaynex_settings.py:45
+msgid "Frosted glass, as designed"
+msgstr "กระจกฝ้า ตามที่ออกแบบไว้"
+
+#: tools/skaynex_settings.py:46
+msgid "Deep glass, most see-through"
+msgstr "กระจกลึก โปร่งแสงที่สุด"
+
+#: tools/skaynex_settings.py:49
+msgid "Windows rise with a little bounce"
+msgstr "หน้าต่างลอยขึ้นพร้อมเด้งเล็กน้อย"
+
+#: tools/skaynex_settings.py:50
+msgid "Slower, gentler transitions"
+msgstr "การเปลี่ยนผ่านช้าและนุ่มนวลกว่า"
+
+#: tools/skaynex_settings.py:51
+msgid "No animation"
+msgstr "ไม่มีแอนิเมชัน"
+
+#: tools/skaynex_settings.py:53
+msgid "Tight"
+msgstr "ชิด"
+
+#: tools/skaynex_settings.py:53
+msgid "Airy"
+msgstr "โปร่ง"
+
+#: tools/skaynex_settings.py:55
+msgid "Frost while the system is light, night while it is dark"
+msgstr "Frost เมื่อระบบเป็นโหมดสว่าง กลางคืนเมื่อระบบเป็นโหมดมืด"
+
+#: tools/skaynex_settings.py:56
+msgid "Always night"
+msgstr "กลางคืนเสมอ"
+
+#: tools/skaynex_settings.py:57
+msgid "Always Frost, Skaynex by day"
+msgstr "Frost เสมอ Skaynex ในยามกลางวัน"
+
+#: tools/skaynex_settings.py:198
+msgid "Corner radius"
+msgstr "รัศมีมุม"
+
+#: tools/skaynex_settings.py:199
+msgid "Windows, bar and menus share it"
+msgstr "หน้าต่าง แถบ และเมนูใช้ค่าเดียวกัน"
+
+#: tools/skaynex_settings.py:282
+msgid "New wallpaper"
+msgstr "ภาพพื้นหลังใหม่"
+
+#: tools/skaynex_settings.py:142
+msgid "Light"
+msgstr "แสงสี"
+
+#: tools/skaynex_settings.py:142
+msgid "The one colour of Skaynex: rims, focus, selection"
+msgstr "สีเดียวของ Skaynex: ขอบ โฟกัส และการเลือก"
+
+#: tools/skaynex_settings.py:143
+msgid "Accent"
+msgstr "สีเน้น"
+
+#: tools/skaynex_settings.py:153
+msgid "Any colour…"
+msgstr "สีใดก็ได้…"
+
+#: tools/skaynex_settings.py:160
+msgid "More lights"
+msgstr "แสงสีเพิ่มเติม"
+
+#: tools/skaynex_settings.py:160
+msgid "Built for you on demand"
+msgstr "สร้างให้คุณเมื่อต้องการ"
+
+#: tools/skaynex_settings.py:171
+msgid "Follow the time of day"
+msgstr "ตามช่วงเวลาของวัน"
+
+#: tools/skaynex_settings.py:183
+msgid "Night and day"
+msgstr "กลางคืนและกลางวัน"
+
+#: tools/skaynex_settings.py:184
+msgid "Frost is Skaynex by day, on frosted white (GNOME)"
+msgstr "Frost คือ Skaynex ยามกลางวัน บนพื้นขาวฝ้า (GNOME)"
+
+#: tools/skaynex_settings.py:185
+msgid "Mode"
+msgstr "โหมด"
+
+#: tools/skaynex_settings.py:189
+msgid "Glass and motion"
+msgstr "กระจกและการเคลื่อนไหว"
+
+#: tools/skaynex_settings.py:190
+msgid "Glass"
+msgstr "กระจก"
+
+#: tools/skaynex_settings.py:191
+msgid "Motion"
+msgstr "การเคลื่อนไหว"
+
+#: tools/skaynex_settings.py:195
+msgid "Layout"
+msgstr "เค้าโครง"
+
+#: tools/skaynex_settings.py:195
+msgid "Omarchy uses gaps; both desktops use corners"
+msgstr "Omarchy ใช้ระยะห่าง ส่วนเดสก์ท็อปทั้งสองใช้มุม"
+
+#: tools/skaynex_settings.py:196
+msgid "Gaps between windows"
+msgstr "ระยะห่างระหว่างหน้าต่าง"
+
+#: tools/skaynex_settings.py:206
+msgid "Wallpaper"
+msgstr "ภาพพื้นหลัง"
+
+#: tools/skaynex_settings.py:207
+msgid "Every variation is new, drawn for you in your light"
+msgstr "ทุกรูปแบบเป็นของใหม่ วาดให้คุณในแสงสีของคุณ"
+
+#: tools/skaynex_settings.py:208
+msgid "Scene"
+msgstr "ฉาก"
+
+#: tools/skaynex_settings.py:210
+msgid "New variation"
+msgstr "รูปแบบใหม่"
+
+#: tools/skaynex_settings.py:210
+msgid "Takes a few seconds"
+msgstr "ใช้เวลาสักครู่"
+
+#: tools/skaynex_settings.py:211
+msgid "Create"
+msgstr "สร้าง"
+
+#: tools/skaynex_settings.py:233
+msgid "Skaynex follows the time of day"
+msgstr "Skaynex เปลี่ยนตามช่วงเวลาของวัน"
+
+#: tools/skaynex_settings.py:235
+msgid "Skaynex keeps the light you choose"
+msgstr "Skaynex คงแสงสีที่คุณเลือกไว้"
+
+#: tools/skaynex_settings.py:243
+msgid "Choose your light"
+msgstr "เลือกแสงสีของคุณ"
+
+#: tools/skaynex_settings.py:261
+msgid "{setting}: {value}"
+msgstr "{setting}: {value}"
+
+#: tools/skaynex_settings.py:97
+msgid "Something went wrong"
+msgstr "เกิดข้อผิดพลาดบางอย่าง"
+
+#: tools/skaynex_settings.py:229
+#: tools/skaynex_settings.py:240
+msgid "Skaynex {light}"
+msgstr "Skaynex {light}"
+
+#: tools/skaynex_settings.py:239
+msgid "Building Skaynex {light}…"
+msgstr "กำลังสร้าง Skaynex {light}…"
+
+#: tools/skaynex_settings.py:253
+msgid "Building Skaynex in {colour}…"
+msgstr "กำลังสร้าง Skaynex ในสี {colour}…"
+
+#: tools/skaynex_settings.py:254
+msgid "Skaynex in {colour}"
+msgstr "Skaynex ในสี {colour}"
+
+#: tools/skaynex_settings.py:276
+msgid "Corners: {value}"
+msgstr "มุม: {value}"
+
+#: tools/skaynex_settings.py:299
+msgid "Could not apply: {message}"
+msgstr "ไม่สามารถนำไปใช้: {message}"
+
+#: tools/skaynex_doctor.py:140
+msgid "builds themes from your settings"
+msgstr "สร้างธีมจากการตั้งค่าของคุณ"
+
+#: tools/skaynex_doctor.py:142
+msgid "custom colours and new wallpapers"
+msgstr "สีกำหนดเองและภาพพื้นหลังใหม่"
+
+#: tools/skaynex_doctor.py:144
+msgid "the Skaynex Settings window"
+msgstr "หน้าต่างการตั้งค่า Skaynex"
+
+#: tools/skaynex_doctor.py:147
+msgid "the prompt, bar and greeting icons"
+msgstr "ไอคอนของพรอมต์ แถบ และข้อความทักทาย"
+
+#: tools/skaynex_doctor.py:150
+msgid "the Skaynex prompt (Omarchy and Hyprland)"
+msgstr "พรอมต์ Skaynex (Omarchy และ Hyprland)"
+
+#: tools/skaynex_doctor.py:153
+msgid "the greeting"
+msgstr "ข้อความทักทาย"
+
+#: tools/skaynex_doctor.py:157
+msgid "the glass bar"
+msgstr "แถบกระจก"
+
+#: tools/skaynex_doctor.py:159
+msgid "the launcher (rofi 1.7.6+ or 2.x, with Wayland)"
+msgstr "ตัวเรียกใช้งาน (rofi 1.7.6+ หรือ 2.x พร้อม Wayland)"
+
+#: tools/skaynex_doctor.py:161
+msgid "notifications"
+msgstr "การแจ้งเตือน"
+
+#: tools/skaynex_doctor.py:163
+msgid "the lock screen"
+msgstr "หน้าจอล็อก"
+
+#: tools/skaynex_doctor.py:166
+msgid "wallpapers with transitions (hyprpaper or swaybg also work)"
+msgstr "ภาพพื้นหลังพร้อมการเปลี่ยนผ่าน (ใช้ hyprpaper หรือ swaybg ได้เช่นกัน)"
+
+#: tools/skaynex_doctor.py:169
+msgid "the glass top bar on GNOME"
+msgstr "แถบด้านบนแบบกระจกบน GNOME"
+
+#: tools/skaynex_doctor.py:171
+msgid "blur behind the bar and the terminal on GNOME"
+msgstr "เบลอด้านหลังแถบและเทอร์มินัลบน GNOME"
+
+#: tools/skaynex_doctor.py:73
+msgid "unknown desktop"
+msgstr "เดสก์ท็อปที่ไม่รู้จัก"
+
+#: tools/skaynex_doctor.py:233
+msgid "(no supported desktop found)"
+msgstr "(ไม่พบเดสก์ท็อปที่รองรับ)"
+
+#: tools/skaynex_doctor.py:213
+msgid "No Omarchy, Hyprland or GNOME found: Skaynex supports those three."
+msgstr "ไม่พบ Omarchy, Hyprland หรือ GNOME: Skaynex รองรับทั้งสามนี้"
+
+#: tools/skaynex_doctor.py:72
+msgid "not the running session"
+msgstr "ไม่ใช่เซสชันที่กำลังทำงาน"
+
+#: tools/skaynex_doctor.py:218
+msgid "Everything Skaynex uses is here."
+msgstr "ทุกอย่างที่ Skaynex ใช้มีครบแล้ว"
+
+#: tools/skaynex_doctor.py:224
+msgid "Install the missing packages:"
+msgstr "ติดตั้งแพ็กเกจที่ขาดหายไป:"
+
+#: tools/skaynex_doctor.py:201
+msgid "Install with: {command}"
+msgstr "ติดตั้งด้วย: {command}"
+
+#: tools/skaynex_doctor.py:209
+msgid "Hyprland {version} is too old: Skaynex needs {minimum}+ (Lua config). Update Hyprland, or use GNOME."
+msgstr "Hyprland {version} เก่าเกินไป: Skaynex ต้องใช้ {minimum}+ (การตั้งค่าแบบ Lua) โปรดอัปเดต Hyprland หรือใช้ GNOME"
+
+#: tools/skaynex_doctor.py:227
+msgid "{name}: not packaged here, see {url}"
+msgstr "{name}: ไม่มีแพ็กเกจในระบบนี้ ดูที่ {url}"
+
+#: bin/skaynex:77
+msgid "Skaynex is not installed: run install.sh (Omarchy), install-hyprland.sh (Hyprland) or install-gnome.sh (GNOME)."
+msgstr "ยังไม่ได้ติดตั้ง Skaynex: เรียกใช้ install.sh (Omarchy), install-hyprland.sh (Hyprland) หรือ install-gnome.sh (GNOME)"
+
+#: bin/skaynex:82
+msgid "this command is for Omarchy."
+msgstr "คำสั่งนี้ใช้สำหรับ Omarchy"
+
+#: bin/skaynex:86
+#: bin/skaynex:228
+msgid "Python 3 is needed for this."
+msgstr "ต้องใช้ Python 3 สำหรับสิ่งนี้"
+
+#: bin/skaynex:89
+msgid "Pillow is needed: sudo pacman -S python-pillow"
+msgstr "ต้องใช้ Pillow: sudo pacman -S python-pillow"
+
+#: bin/skaynex:91
+msgid "Pillow is needed: sudo apt install python3-pil"
+msgstr "ต้องใช้ Pillow: sudo apt install python3-pil"
+
+#: bin/skaynex:119
+msgid "Skaynex is not the active theme; try: skaynex accent crimson"
+msgstr "Skaynex ไม่ใช่ธีมที่ใช้งานอยู่ ลอง: skaynex accent crimson"
+
+#: bin/skaynex:185
+#, c-format
+msgid "%s is not built; run: skaynex rebuild"
+msgstr "%s ยังไม่ได้สร้าง เรียกใช้: skaynex rebuild"
+
+#: bin/skaynex:223
+#, c-format
+msgid "No wallpaper tool found (swww, hyprpaper or swaybg); set %s yourself."
+msgstr "ไม่พบเครื่องมือภาพพื้นหลัง (swww, hyprpaper หรือ swaybg) โปรดตั้ง %s ด้วยตนเอง"
+
+#: bin/skaynex:274
+msgid "Skaynex settings applied."
+msgstr "นำการตั้งค่า Skaynex ไปใช้แล้ว"
+
+#: bin/skaynex:282
+msgid "Skaynex Settings needs PyGObject with libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+msgstr "การตั้งค่า Skaynex ต้องใช้ PyGObject พร้อม libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+
+#: bin/skaynex:307
+msgid "usage: skaynex set <glass|motion|gaps|corners|accent> <value>"
+msgstr "วิธีใช้: skaynex set <glass|motion|gaps|corners|accent> <value>"
+
+#: bin/skaynex:329
+msgid "Skaynex is installed but not active. Try: skaynex accent crimson"
+msgstr "ติดตั้ง Skaynex แล้วแต่ยังไม่ได้ใช้งาน ลอง: skaynex accent crimson"
+
+#: bin/skaynex:342
+#, c-format
+msgid "  more lights: %s"
+msgstr "  แสงสีเพิ่มเติม: %s"
+
+#: bin/skaynex:343
+msgid "  or any colour: skaynex accent \"#rrggbb\""
+msgstr "  หรือสีใดก็ได้: skaynex accent \"#rrggbb\""
+
+#: bin/skaynex:349
+#, c-format
+msgid "Building Skaynex in %s (wallpapers take a minute)…"
+msgstr "กำลังสร้าง Skaynex ในสี %s (ภาพพื้นหลังใช้เวลาสักนาที)…"
+
+#: bin/skaynex:366
+#, c-format
+msgid "%s exists and is not Skaynex's"
+msgstr "%s มีอยู่แล้วและไม่ใช่ของ Skaynex"
+
+#: bin/skaynex:376
+#: bin/skaynex:391
+#, c-format
+msgid "Skaynex %s"
+msgstr "Skaynex %s"
+
+#: bin/skaynex:387
+msgid "Skaynex Custom"
+msgstr "Skaynex กำหนดเอง"
+
+#: bin/skaynex:388
+#, c-format
+msgid "unknown accent '%s' (choose: %s, or a colour like \"#ff8800\")"
+msgstr "ไม่รู้จักสีเน้น '%s' (เลือก: %s หรือสีอย่าง \"#ff8800\")"
+
+#: bin/skaynex:395
+msgid "usage: skaynex wallpaper new [scene] [--size WxH]"
+msgstr "วิธีใช้: skaynex wallpaper new [scene] [--size WxH]"
+
+#: bin/skaynex:406
+msgid "size must look like 3840x2160"
+msgstr "ขนาดต้องอยู่ในรูปแบบ 3840x2160"
+
+#: bin/skaynex:416
+#, c-format
+msgid "Rendering a new %s in %s…"
+msgstr "กำลังเรนเดอร์ %s ใหม่ในสี %s…"
+
+#: bin/skaynex:430
+#, c-format
+msgid "New wallpaper: %s"
+msgstr "ภาพพื้นหลังใหม่: %s"
+
+#: bin/skaynex:444
+msgid "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+msgstr "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+
+#: bin/skaynex:451
+#, c-format
+msgid "VS Code (%s): Preferences > Color Theme > Skaynex"
+msgstr "VS Code (%s): Preferences > Color Theme > Skaynex"
+
+#: bin/skaynex:455
+#, c-format
+msgid "VS Code not found; to add the theme later: code --install-extension %s"
+msgstr "ไม่พบ VS Code หากต้องการเพิ่มธีมภายหลัง: code --install-extension %s"
+
+#: bin/skaynex:463
+msgid "this needs PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+msgstr "สิ่งนี้ต้องใช้ PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+
+#: bin/skaynex:473
+msgid "usage: skaynex icons [build|remove]"
+msgstr "วิธีใช้: skaynex icons [build|remove]"
+
+#: bin/skaynex:496
+msgid "gsettings not found"
+msgstr "ไม่พบ gsettings"
+
+#: bin/skaynex:536
+msgid "Frost is on GNOME for now; Omarchy and Hyprland stay night."
+msgstr "ขณะนี้ Frost มีบน GNOME เท่านั้น Omarchy และ Hyprland ยังคงเป็นกลางคืน"
+
+#: bin/skaynex:539
+msgid "Skaynex follows the system: Frost when it is light, night when it is dark."
+msgstr "Skaynex ตามระบบ: Frost เมื่อสว่าง กลางคืนเมื่อมืด"
+
+#: bin/skaynex:540
+msgid "Skaynex stays night."
+msgstr "Skaynex เป็นกลางคืนเสมอ"
+
+#: bin/skaynex:541
+msgid "Skaynex stays Frost."
+msgstr "Skaynex เป็น Frost เสมอ"
+
+#: bin/skaynex:547
+#, c-format
+msgid "mode: %s"
+msgstr "โหมด: %s"
+
+#: bin/skaynex:548
+msgid "usage: skaynex mode auto|night|frost"
+msgstr "วิธีใช้: skaynex mode auto|night|frost"
+
+#: bin/skaynex:580
+#, c-format
+msgid "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick"
+msgstr "ไม่มี systemd: เพิ่มบรรทัดนี้ใน crontab ของคุณแทน:  */15 * * * * %s/bin/skaynex auto tick"
+
+#: bin/skaynex:583
+#, c-format
+msgid "Skaynex follows the time of day: %s"
+msgstr "Skaynex เปลี่ยนตามช่วงเวลาของวัน: %s"
+
+#: bin/skaynex:590
+msgid "Skaynex keeps the light you choose."
+msgstr "Skaynex คงแสงสีที่คุณเลือกไว้"
+
+#: bin/skaynex:594
+#, c-format
+msgid "auto: on (%s)"
+msgstr "อัตโนมัติ: เปิด (%s)"
+
+#: bin/skaynex:594
+msgid "auto: off"
+msgstr "อัตโนมัติ: ปิด"
+
+#: bin/skaynex:596
+msgid "usage: skaynex auto on|off"
+msgstr "วิธีใช้: skaynex auto on|off"
+
+#: bin/skaynex:625
+msgid "Skaynex bar applied. Undo with: skaynex bar reset"
+msgstr "นำแถบ Skaynex ไปใช้แล้ว เลิกทำด้วย: skaynex bar reset"
+
+#: bin/skaynex:628
+msgid "no saved bar to restore"
+msgstr "ไม่มีแถบที่บันทึกไว้ให้คืนค่า"
+
+#: bin/skaynex:632
+msgid "Your previous bar is back."
+msgstr "แถบเดิมของคุณกลับมาแล้ว"
+
+#: bin/skaynex:634
+msgid "usage: skaynex bar [reset]"
+msgstr "วิธีใช้: skaynex bar [reset]"
+
+#: bin/skaynex:641
+msgid "Skaynex was installed from a package; update it with your package manager, then: skaynex apply"
+msgstr "Skaynex ติดตั้งจากแพ็กเกจ โปรดอัปเดตด้วยตัวจัดการแพ็กเกจของคุณ แล้วเรียกใช้: skaynex apply"
+
+#: bin/skaynex:657
+msgid "Skaynex is up to date."
+msgstr "Skaynex เป็นรุ่นล่าสุดแล้ว"
+
+#: bin/skaynex:662
+msgid "install Python 3 first"
+msgstr "ติดตั้ง Python 3 ก่อน"
+
+#: install.sh:58
+#: install-hyprland.sh:76
+#: install-gnome.sh:89
+#, c-format
+msgid "unknown accent '%s' (choose: %s)"
+msgstr "ไม่รู้จักสีเน้น '%s' (เลือก: %s)"
+
+#: install.sh:62
+#: install-hyprland.sh:100
+#: install-gnome.sh:93
+msgid "run this as your user, not root"
+msgstr "เรียกใช้ในฐานะผู้ใช้ของคุณ ไม่ใช่ root"
+
+#: install.sh:63
+msgid "Omarchy not found. Skaynex is an Omarchy theme: https://omarchy.org"
+msgstr "ไม่พบ Omarchy Skaynex เป็นธีมสำหรับ Omarchy: https://omarchy.org"
+
+#: install.sh:64
+#: install-hyprland.sh:102
+#: install-gnome.sh:97
+msgid "run this from a Skaynex checkout"
+msgstr "เรียกใช้จากโฟลเดอร์ที่ checkout Skaynex ไว้"
+
+#: install.sh:76
+#, c-format
+msgid "moved existing %s to %s"
+msgstr "ย้าย %s ที่มีอยู่ไปยัง %s แล้ว"
+
+#: install.sh:104
+#, c-format
+msgid "Built the four Skaynex themes from your settings and linked them into %s"
+msgstr "สร้างธีม Skaynex ทั้งสี่จากการตั้งค่าของคุณและลิงก์ไว้ใน %s แล้ว"
+
+#: install.sh:110
+msgid "Python 3 not found: installed with default settings (skaynex set needs Python)"
+msgstr "ไม่พบ Python 3: ติดตั้งด้วยการตั้งค่าเริ่มต้น (skaynex set ต้องใช้ Python)"
+
+#: install.sh:118
+#, c-format
+msgid "Linked the Skaynex icon and cursor themes into %s"
+msgstr "ลิงก์ธีมไอคอนและเคอร์เซอร์ของ Skaynex ไว้ใน %s แล้ว"
+
+#: install.sh:125
+#: install-hyprland.sh:237
+msgid "could not put your apps on Skaynex tiles (needs PyGObject); later: skaynex icons"
+msgstr "ไม่สามารถวางแอปของคุณบนไทล์ Skaynex ได้ (ต้องใช้ PyGObject) ภายหลังให้เรียก: skaynex icons"
+
+#: install.sh:126
+msgid "Installed the skaynex command, Skaynex Settings and the prompt hook"
+msgstr "ติดตั้งคำสั่ง skaynex, การตั้งค่า Skaynex และ hook ของพรอมต์แล้ว"
+
+#: install.sh:136
+#, c-format
+msgid "Switching to Skaynex %s"
+msgstr "กำลังเปลี่ยนเป็น Skaynex %s"
+
+#: install.sh:144
+msgid "Skaynex is installed."
+msgstr "ติดตั้ง Skaynex แล้ว"
+
+#: install.sh:145
+#: install-gnome.sh:409
+msgid "switch accent (crimson, ice, emerald, violet)"
+msgstr "เปลี่ยนสีเน้น (crimson, ice, emerald, violet)"
+
+#: install.sh:146
+#: install-gnome.sh:410
+msgid "cycle accents"
+msgstr "วนสีเน้น"
+
+#: install.sh:147
+msgid "glass bar and Skaynex clock"
+msgstr "แถบกระจกและนาฬิกา Skaynex"
+
+#: install.sh:148
+msgid "next wallpaper (Omarchy)"
+msgstr "ภาพพื้นหลังถัดไป (Omarchy)"
+
+#: install.sh:149
+msgid "remove Skaynex and go back to your previous theme"
+msgstr "ลบ Skaynex และกลับไปใช้ธีมเดิมของคุณ"
+
+#: install.sh:152
+msgid "~/.local/bin is not on your PATH; open a new terminal or add it to use 'skaynex'."
+msgstr "~/.local/bin ไม่อยู่ใน PATH ของคุณ เปิดเทอร์มินัลใหม่หรือเพิ่มเข้าไปเพื่อใช้ 'skaynex'"
+
+#: install-hyprland.sh:101
+msgid "Python 3 is needed (see: skaynex doctor)"
+msgstr "ต้องใช้ Python 3 (ดู: skaynex doctor)"
+
+#: install-hyprland.sh:106
+#, c-format
+msgid "Hyprland not found; installing anyway (it needs Hyprland %s+ to take effect)"
+msgstr "ไม่พบ Hyprland จะติดตั้งต่อไป (ต้องใช้ Hyprland %s+ จึงจะมีผล)"
+
+#: install-hyprland.sh:108
+#, c-format
+msgid "Hyprland %s found; Skaynex needs %s or newer (Lua config). Update Hyprland first."
+msgstr "พบ Hyprland %s แต่ Skaynex ต้องใช้ %s หรือใหม่กว่า (การตั้งค่าแบบ Lua) โปรดอัปเดต Hyprland ก่อน"
+
+#: install-hyprland.sh:111
+#, c-format
+msgid "~/.config/hypr/hyprland.lua not found: Hyprland %s+ reads its config from there"
+msgstr "ไม่พบ ~/.config/hypr/hyprland.lua: Hyprland %s+ อ่านการตั้งค่าจากไฟล์นั้น"
+
+#: install-hyprland.sh:115
+#, c-format
+msgid "%s is not installed; its Skaynex config is installed for when it is (see: skaynex doctor)"
+msgstr "ยังไม่ได้ติดตั้ง %s การตั้งค่า Skaynex ของมันติดตั้งไว้รอแล้ว (ดู: skaynex doctor)"
+
+#: install-hyprland.sh:124
+#, c-format
+msgid "Saving your current setup to %s"
+msgstr "กำลังบันทึกการตั้งค่าปัจจุบันของคุณไปยัง %s"
+
+#: install-hyprland.sh:202
+#, c-format
+msgid "alacritty.toml already imports files; add \"%s/alacritty.toml\" to general.import yourself"
+msgstr "alacritty.toml นำเข้าไฟล์อยู่แล้ว โปรดเพิ่ม \"%s/alacritty.toml\" ใน general.import ด้วยตนเอง"
+
+#: install-hyprland.sh:218
+#: install-gnome.sh:385
+msgid "Building the four Skaynex accents from your settings"
+msgstr "กำลังสร้างสีเน้น Skaynex ทั้งสี่จากการตั้งค่าของคุณ"
+
+#: install-hyprland.sh:231
+msgid "Wiring Hyprland, the bar, launcher, notifications, lock screen and terminals"
+msgstr "กำลังเชื่อมต่อ Hyprland แถบ ตัวเรียกใช้งาน การแจ้งเตือน หน้าจอล็อก และเทอร์มินัล"
+
+#: install-hyprland.sh:242
+msgid "Skaynex is installed for Hyprland."
+msgstr "ติดตั้ง Skaynex สำหรับ Hyprland แล้ว"
+
+#: install-hyprland.sh:243
+msgid "switch accent, or any colour: skaynex accent \"#ff8800\""
+msgstr "เปลี่ยนสีเน้น หรือสีใดก็ได้: skaynex accent \"#ff8800\""
+
+#: install-hyprland.sh:244
+msgid "glass, motion, gaps, corners (or: skaynex app)"
+msgstr "กระจก การเคลื่อนไหว ระยะห่าง มุม (หรือ: skaynex app)"
+
+#: install-hyprland.sh:245
+msgid "a never-seen wallpaper"
+msgstr "ภาพพื้นหลังที่ไม่เคยเห็นมาก่อน"
+
+#: install-hyprland.sh:246
+msgid "check what is missing on this system"
+msgstr "ตรวจสอบสิ่งที่ยังขาดในระบบนี้"
+
+#: install-hyprland.sh:247
+msgid "put your previous setup back"
+msgstr "คืนการตั้งค่าเดิมของคุณ"
+
+#: install-hyprland.sh:249
+msgid "Restart Waybar and mako (or log out and in) if they were not running."
+msgstr "เริ่ม Waybar และ mako ใหม่ (หรือออกจากระบบแล้วเข้าใหม่) หากยังไม่ได้ทำงานอยู่"
+
+#: install-gnome.sh:82
+#, c-format
+msgid "%s is not a Skaynex package"
+msgstr "%s ไม่ใช่แพ็กเกจของ Skaynex"
+
+#: install-gnome.sh:94
+msgid "dconf not found; this installer is for GNOME"
+msgstr "ไม่พบ dconf ตัวติดตั้งนี้ใช้สำหรับ GNOME"
+
+#: install-gnome.sh:95
+msgid "Python 3 is needed (sudo apt install python3)"
+msgstr "ต้องใช้ Python 3 (sudo apt install python3)"
+
+#: install-gnome.sh:96
+msgid "this does not look like a GNOME session; continuing anyway"
+msgstr "ดูเหมือนจะไม่ใช่เซสชัน GNOME จะดำเนินการต่อไป"
+
+#: install-gnome.sh:121
+#, c-format
+msgid "Saving your current look to %s"
+msgstr "กำลังบันทึกรูปลักษณ์ปัจจุบันของคุณไปยัง %s"
+
+#: install-gnome.sh:250
+#, c-format
+msgid "keeping your own %s/%s"
+msgstr "คง %s/%s ของคุณไว้"
+
+#: install-gnome.sh:324
+msgid "Shaping the top bar into a floating pane of glass"
+msgstr "กำลังเปลี่ยนแถบด้านบนให้เป็นแผ่นกระจกลอย"
+
+#: install-gnome.sh:393
+msgid "Installing your custom accent"
+msgstr "กำลังติดตั้งสีเน้นที่คุณกำหนดเอง"
+
+#: install-gnome.sh:399
+msgid "could not put your apps on Skaynex tiles (needs PyGObject)"
+msgstr "ไม่สามารถวางแอปของคุณบนไทล์ Skaynex ได้ (ต้องใช้ PyGObject)"
+
+#: install-gnome.sh:404
+msgid "could not start the day/night watcher"
+msgstr "ไม่สามารถเริ่มตัวเฝ้าดูกลางวัน/กลางคืนได้"
+
+#: install-gnome.sh:408
+msgid "Skaynex is installed for GNOME."
+msgstr "ติดตั้ง Skaynex สำหรับ GNOME แล้ว"
+
+#: install-gnome.sh:411
+msgid "Frost by day, night after dark (or: night, frost)"
+msgstr "Frost ยามกลางวัน กลางคืนเมื่อมืด (หรือ: night, frost)"
+
+#: install-gnome.sh:412
+msgid "back to the look you had before"
+msgstr "กลับไปใช้รูปลักษณ์เดิมของคุณ"
+
+#: install-gnome.sh:414
+msgid "Close every GNOME Terminal window and open a new one, and reopen other apps: they read fonts and styles only when they start."
+msgstr "ปิดหน้าต่าง GNOME Terminal ทั้งหมดแล้วเปิดใหม่ และเปิดแอปอื่นใหม่ด้วย: แอปจะอ่านแบบอักษรและสไตล์เฉพาะตอนเริ่มทำงาน"
+
+#: install-gnome.sh:416
+#, c-format
+msgid "%s is not installed; the prompt icons need it."
+msgstr "ยังไม่ได้ติดตั้ง %s ไอคอนของพรอมต์ต้องใช้สิ่งนี้"
+
+#: install-plymouth.sh:28
+msgid "Plymouth is not installed on this system."
+msgstr "ระบบนี้ยังไม่ได้ติดตั้ง Plymouth"
+
+#: install-plymouth.sh:30
+msgid "Omarchy already themes its boot splash from Skaynex's colours; nothing to do."
+msgstr "Omarchy ใช้สีของ Skaynex กับหน้าจอบูตอยู่แล้ว ไม่ต้องทำอะไร"
+
+#: install-plymouth.sh:53
+msgid "Install the splash first."
+msgstr "ติดตั้งหน้าจอบูตก่อน"
+
+#: install-plymouth.sh:54
+msgid "Showing the splash for 8 seconds on a spare virtual console (press nothing)…"
+msgstr "กำลังแสดงหน้าจอบูต 8 วินาทีบนคอนโซลเสมือนที่ว่างอยู่ (ไม่ต้องกดปุ่มใด)…"
+
+#: install-plymouth.sh:64
+msgid "Done. If you saw the planet and the password box, it is safe to reboot."
+msgstr "เสร็จแล้ว หากคุณเห็นดาวเคราะห์และช่องรหัสผ่าน ก็รีบูตได้อย่างปลอดภัย"
+
+#: install-plymouth.sh:69
+msgid "No previous splash saved."
+msgstr "ไม่มีหน้าจอบูตเดิมที่บันทึกไว้"
+
+#: install-plymouth.sh:76
+msgid "Done."
+msgstr "เสร็จแล้ว"
+
+#: install-plymouth.sh:81
+#, c-format
+msgid "unknown light '%s' (crimson, ice, emerald, violet)"
+msgstr "ไม่รู้จักแสงสี '%s' (crimson, ice, emerald, violet)"
+
+#: install-plymouth.sh:83
+#, c-format
+msgid "This copies the Skaynex %s splash to %s, makes it the default and rebuilds the initramfs."
+msgstr "การดำเนินการนี้จะคัดลอกหน้าจอบูต Skaynex %s ไปยัง %s ตั้งเป็นค่าเริ่มต้น และสร้าง initramfs ใหม่"
+
+#: install-plymouth.sh:91
+msgid "Skaynex splash installed. Check it with ./install-plymouth.sh --preview; undo with --remove."
+msgstr "ติดตั้งหน้าจอบูต Skaynex แล้ว ตรวจดูด้วย ./install-plymouth.sh --preview และเลิกทำด้วย --remove"
+
+#: uninstall.sh:26
+#, c-format
+msgid "Switching back to %s"
+msgstr "กำลังเปลี่ยนกลับเป็น %s"
+
+#: uninstall.sh:59
+#, c-format
+msgid "Skaynex removed. Backups, if any, are in %s/backup"
+msgstr "ลบ Skaynex แล้ว ข้อมูลสำรอง (ถ้ามี) อยู่ใน %s/backup"
+
+#: uninstall-hyprland.sh:21
+msgid "Removing the lines Skaynex added"
+msgstr "กำลังลบบรรทัดที่ Skaynex เพิ่มไว้"
+
+#: uninstall-hyprland.sh:30
+msgid "Restoring your files"
+msgstr "กำลังคืนค่าไฟล์ของคุณ"
+
+#: uninstall-hyprland.sh:68
+msgid "Skaynex removed. Restart Waybar and mako if they look unchanged."
+msgstr "ลบ Skaynex แล้ว เริ่ม Waybar และ mako ใหม่หากยังดูเหมือนเดิม"
+
+#: uninstall-gnome.sh:28
+msgid "Restoring GNOME settings"
+msgstr "กำลังคืนค่าการตั้งค่า GNOME"
+
+#: uninstall-gnome.sh:36
+msgid "Restoring GTK and fastfetch files"
+msgstr "กำลังคืนค่าไฟล์ GTK และ fastfetch"
+
+#: uninstall-gnome.sh:73
+msgid "Skaynex removed. Close all GNOME Terminal windows and reopen apps to see your old look."
+msgstr "ลบ Skaynex แล้ว ปิดหน้าต่าง GNOME Terminal ทั้งหมดและเปิดแอปใหม่เพื่อดูรูปลักษณ์เดิมของคุณ"
+
+#: bin/skaynex:2
+msgid ""
+"skaynex: Skaynex on Omarchy, on Hyprland without Omarchy, or on GNOME.\n"
+"\n"
+"  skaynex                          show the active accent\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             more lights, built on demand: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         any colour: builds and applies Skaynex in it\n"
+"  skaynex accent next              cycle the built-in accents\n"
+"  skaynex list                     list the accents\n"
+"  skaynex wallpaper new [scene]    a new variation of the scenes, never seen before\n"
+"                                   (scene: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      open Skaynex Settings (the same, with a window)\n"
+"  skaynex settings                 show your settings (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         glass: off, soft, balanced, strong\n"
+"  skaynex set motion calm          motion: lively, calm, off\n"
+"  skaynex set gaps wide            gaps: compact, normal, wide\n"
+"  skaynex set corners 18           corners: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost by day and night after dark (auto), or one always\n"
+"  skaynex apply                    rebuild and re-apply after editing the file by hand\n"
+"  skaynex editors                  Neovim, btop and VS Code themes in every light\n"
+"  skaynex icons                    put every installed app on a Skaynex tile (after installing apps)\n"
+"  skaynex auto on | off            change light with the time of day (schedule in the config)\n"
+"  skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back\n"
+"  skaynex update                   pull the latest Skaynex and re-apply it\n"
+"  skaynex doctor                   what this system still needs, with the install command\n"
+"  skaynex setup                    install for the desktop you are running (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     this text"
+msgstr ""
+"skaynex: Skaynex บน Omarchy, บน Hyprland ที่ไม่มี Omarchy หรือบน GNOME\n"
+"\n"
+"  skaynex                          แสดงสีเน้นที่ใช้งานอยู่\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             แสงสีเพิ่มเติม สร้างเมื่อต้องการ: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         สีใดก็ได้: สร้างและใช้ Skaynex ในสีนั้น\n"
+"  skaynex accent next              วนสีเน้นในตัว\n"
+"  skaynex list                     แสดงรายการสีเน้น\n"
+"  skaynex wallpaper new [scene]    รูปแบบใหม่ของฉากที่ไม่เคยเห็นมาก่อน\n"
+"                                   (ฉาก: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      เปิดการตั้งค่า Skaynex (เหมือนกัน แต่เป็นหน้าต่าง)\n"
+"  skaynex settings                 แสดงการตั้งค่าของคุณ (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         กระจก: off, soft, balanced, strong\n"
+"  skaynex set motion calm          การเคลื่อนไหว: lively, calm, off\n"
+"  skaynex set gaps wide            ระยะห่าง: compact, normal, wide\n"
+"  skaynex set corners 18           มุม: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost ยามกลางวันและกลางคืนเมื่อมืด (auto) หรือแบบเดียวเสมอ\n"
+"  skaynex apply                    สร้างใหม่และนำไปใช้อีกครั้งหลังแก้ไขไฟล์ด้วยตนเอง\n"
+"  skaynex editors                  ธีม Neovim, btop และ VS Code ในทุกแสงสี\n"
+"  skaynex icons                    วางทุกแอปที่ติดตั้งไว้บนไทล์ Skaynex (หลังติดตั้งแอป)\n"
+"  skaynex auto on | off            เปลี่ยนแสงสีตามช่วงเวลาของวัน (กำหนดเวลาในไฟล์ตั้งค่า)\n"
+"  skaynex bar | bar reset          Omarchy: แถบกระจกสำเร็จรูป หรือคืนแถบเดิมของคุณ\n"
+"  skaynex update                   ดึง Skaynex รุ่นล่าสุดและนำไปใช้อีกครั้ง\n"
+"  skaynex doctor                   สิ่งที่ระบบนี้ยังต้องการ พร้อมคำสั่งติดตั้ง\n"
+"  skaynex setup                    ติดตั้งสำหรับเดสก์ท็อปที่คุณใช้อยู่ (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     ข้อความนี้"
+
+#: bin/skaynex (launcher entry)
+msgid "Skaynex Settings"
+msgstr "การตั้งค่า Skaynex"
+
+#: bin/skaynex (launcher entry)
+msgid "Accent, glass, motion, corners and wallpapers"
+msgstr "สีเน้น กระจก การเคลื่อนไหว มุม และภาพพื้นหลัง"

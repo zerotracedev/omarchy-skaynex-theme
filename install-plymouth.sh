@@ -20,12 +20,14 @@ REPO_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 TARGET=/usr/share/plymouth/themes/skaynex
 STATE="$HOME/.local/share/skaynex/plymouth-previous"
 
-fail() { printf 'xx %s\n' "$*" >&2; exit 1; }
+# shellcheck source=lib/i18n.sh
+source "$REPO_DIR/lib/i18n.sh"
+fail() { printf 'xx %s\n' "$(tr_ "$@")" >&2; exit 1; }
 confirm() { read -r -p "$1 [y/N] " answer; [[ $answer == [yY]* ]]; }
 
 command -v plymouth >/dev/null || fail "Plymouth is not installed on this system."
 if command -v omarchy >/dev/null; then
-  echo "Omarchy already themes its boot splash from Skaynex's colours; nothing to do."
+  trn_ "Omarchy already themes its boot splash from Skaynex's colours; nothing to do."
   exit 0
 fi
 
@@ -49,7 +51,7 @@ set_theme() {  # set_theme <name> <path to .plymouth>
 
 if [[ ${1:-} == --preview ]]; then
   [[ -d $TARGET ]] || fail "Install the splash first."
-  echo "Showing the splash for 8 seconds on a spare virtual console (press nothing)…"
+  trn_ "Showing the splash for 8 seconds on a spare virtual console (press nothing)…"
   sudo plymouthd --tty=/dev/tty8 --no-daemon & daemon=$!
   sleep 1
   sudo plymouth --show-splash
@@ -59,7 +61,7 @@ if [[ ${1:-} == --preview ]]; then
   kill "$ask" 2>/dev/null || true
   sudo plymouth quit
   wait "$daemon" 2>/dev/null || true
-  echo "Done. If you saw the planet and the password box, it is safe to reboot."
+  trn_ "Done. If you saw the planet and the password box, it is safe to reboot."
   exit 0
 fi
 
@@ -71,14 +73,14 @@ if [[ ${1:-} == --remove ]]; then
   command -v update-alternatives >/dev/null && sudo update-alternatives --remove default.plymouth "$TARGET/skaynex.plymouth" 2>/dev/null || true
   sudo rm -rf "$TARGET"
   rm -f "$STATE"
-  echo "Done."
+  trn_ "Done."
   exit 0
 fi
 
 light=${1:-crimson}
-[[ -d $REPO_DIR/plymouth/$light ]] || fail "unknown light '$light' (crimson, ice, emerald, violet)"
+[[ -d $REPO_DIR/plymouth/$light ]] || fail "unknown light '%s' (crimson, ice, emerald, violet)" "$light"
 
-echo "This copies the Skaynex $light splash to $TARGET, makes it the default and rebuilds the initramfs."
+trn_ "This copies the Skaynex %s splash to %s, makes it the default and rebuilds the initramfs." "$light" "$TARGET"
 confirm "Continue (sudo)?" || exit 0
 mkdir -p "$(dirname "$STATE")"
 [[ -f $STATE ]] || current_theme >"$STATE"
@@ -86,4 +88,4 @@ sudo rm -rf "$TARGET"
 sudo install -d "$TARGET"
 sudo install -m 644 "$REPO_DIR/plymouth/$light"/* "$TARGET/"
 set_theme skaynex "$TARGET/skaynex.plymouth"
-echo "Skaynex splash installed. Check it with ./install-plymouth.sh --preview; undo with --remove."
+trn_ "Skaynex splash installed. Check it with ./install-plymouth.sh --preview; undo with --remove."

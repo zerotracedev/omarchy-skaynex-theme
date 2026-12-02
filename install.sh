@@ -34,9 +34,11 @@ accent="crimson"
 apply_bar=false
 switch_theme=true
 
-say() { printf '\033[1;38;2;255;46;85m::\033[0m %s\n' "$*"; }
-warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
-fail() { printf '\033[1;31mxx\033[0m %s\n' "$*" >&2; exit 1; }
+# shellcheck source=lib/i18n.sh
+source "$REPO_DIR/lib/i18n.sh"
+say() { printf '\033[1;38;2;255;46;85m::\033[0m %s\n' "$(tr_ "$@")"; }
+warn() { printf '\033[1;33m!!\033[0m %s\n' "$(tr_ "$@")" >&2; }
+fail() { printf '\033[1;31mxx\033[0m %s\n' "$(tr_ "$@")" >&2; exit 1; }
 
 parse_args() {
   while (($#)); do
@@ -53,7 +55,7 @@ parse_args() {
   for known in "${ACCENTS[@]}"; do
     [[ $accent == "$known" ]] && return
   done
-  fail "unknown accent '$accent' (choose: ${ACCENTS[*]})"
+  fail "unknown accent '%s' (choose: %s)" "$accent" "${ACCENTS[*]}"
 }
 
 preflight() {
@@ -71,7 +73,7 @@ make_room() {
   if [[ -e $path || -L $path ]]; then
     mkdir -p "$BACKUP_DIR"
     mv "$path" "$BACKUP_DIR/"
-    warn "moved existing ${path/#$HOME/~} to ${BACKUP_DIR/#$HOME/~}"
+    warn "moved existing %s to %s" "${path/#$HOME/~}" "${BACKUP_DIR/#$HOME/~}"
   fi
 }
 
@@ -99,7 +101,7 @@ install_links() {
     for name in "${ACCENTS[@]}"; do
       link "$STATE_DIR/themes/skaynex-$name/omarchy" "$THEMES_DIR/skaynex-$name"
     done
-    say "Built the four Skaynex themes from your settings and linked them into ${THEMES_DIR/#$HOME/~}"
+    say "Built the four Skaynex themes from your settings and linked them into %s" "${THEMES_DIR/#$HOME/~}"
   else
     # Without Python the themes use the default settings shipped in the checkout.
     for name in "${ACCENTS[@]}"; do
@@ -113,7 +115,7 @@ install_links() {
   done
   link "$REPO_DIR/cursors/Skaynex" "$ICONS_DIR/Skaynex"
   link "$REPO_DIR/sounds/Skaynex" "$HOME/.local/share/sounds/Skaynex"
-  say "Linked the Skaynex icon and cursor themes into ${ICONS_DIR/#$HOME/~}"
+  say "Linked the Skaynex icon and cursor themes into %s" "${ICONS_DIR/#$HOME/~}"
 
   link "$REPO_DIR/hooks/theme-set.sh" "$HOOK_PATH"
   link "$REPO_DIR/bin/skaynex" "$BIN_PATH"
@@ -131,24 +133,21 @@ main() {
   install_links
 
   if [[ $switch_theme == true ]]; then
-    say "Switching to Skaynex ${accent^}"
+    say "Switching to Skaynex %s" "${accent^}"
     omarchy theme set "skaynex-$accent"
   fi
   if [[ $apply_bar == true ]]; then
     "$BIN_PATH" bar
   fi
 
-  cat <<EOF
-
-  Skaynex is installed.
-
-    skaynex accent ice        switch accent (crimson, ice, emerald, violet)
-    skaynex accent next       cycle accents
-    skaynex bar               glass bar and Skaynex clock
-    Super+Ctrl+Space          next wallpaper (Omarchy)
-    ./uninstall.sh            remove Skaynex and go back to your previous theme
-
-EOF
+  local row_format="    %-26s %s\n"
+  printf "\n  %s\n\n" "$(tr_ "Skaynex is installed.")"
+  printf "$row_format" 'skaynex accent ice' "$(tr_ "switch accent (crimson, ice, emerald, violet)")"
+  printf "$row_format" 'skaynex accent next' "$(tr_ "cycle accents")"
+  printf "$row_format" 'skaynex bar' "$(tr_ "glass bar and Skaynex clock")"
+  printf "$row_format" 'Super+Ctrl+Space' "$(tr_ "next wallpaper (Omarchy)")"
+  printf "$row_format" './uninstall.sh' "$(tr_ "remove Skaynex and go back to your previous theme")"
+  printf "\n"
   if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
     warn "~/.local/bin is not on your PATH; open a new terminal or add it to use 'skaynex'."
   fi

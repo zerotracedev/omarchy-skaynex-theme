@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: skaynex\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+""
+
+#: tools/skaynex_settings.py:36
+msgid "Off"
+msgstr "خاموش"
+
+#: tools/skaynex_settings.py:36
+msgid "Soft"
+msgstr "ملایم"
+
+#: tools/skaynex_settings.py:36
+#: tools/skaynex_settings.py:53
+msgid "Balanced"
+msgstr "متعادل"
+
+#: tools/skaynex_settings.py:36
+msgid "Strong"
+msgstr "قوی"
+
+#: tools/skaynex_settings.py:37
+msgid "Lively"
+msgstr "سرزنده"
+
+#: tools/skaynex_settings.py:37
+msgid "Calm"
+msgstr "آرام"
+
+#: tools/skaynex_settings.py:38
+msgid "Compact"
+msgstr "فشرده"
+
+#: tools/skaynex_settings.py:38
+msgid "Normal"
+msgstr "عادی"
+
+#: tools/skaynex_settings.py:38
+msgid "Wide"
+msgstr "گسترده"
+
+#: tools/skaynex_settings.py:39
+msgid "Follow the system"
+msgstr "پیروی از سیستم"
+
+#: tools/skaynex_settings.py:39
+msgid "Night"
+msgstr "شب"
+
+#: tools/skaynex_settings.py:39
+msgid "Frost"
+msgstr "Frost"
+
+#: tools/skaynex_settings.py:40
+msgid "Any"
+msgstr "هر کدام"
+
+#: tools/skaynex_settings.py:43
+msgid "Solid surfaces, no blur"
+msgstr "سطوح یکدست، بدون تاری"
+
+#: tools/skaynex_settings.py:44
+msgid "A light frost"
+msgstr "کمی مات"
+
+#: tools/skaynex_settings.py:45
+msgid "Frosted glass, as designed"
+msgstr "شیشهٔ مات، همان‌طور که طراحی شده"
+
+#: tools/skaynex_settings.py:46
+msgid "Deep glass, most see-through"
+msgstr "شیشهٔ عمیق، شفاف‌ترین حالت"
+
+#: tools/skaynex_settings.py:49
+msgid "Windows rise with a little bounce"
+msgstr "پنجره‌ها با کمی جهش بالا می‌آیند"
+
+#: tools/skaynex_settings.py:50
+msgid "Slower, gentler transitions"
+msgstr "گذارهای آهسته‌تر و نرم‌تر"
+
+#: tools/skaynex_settings.py:51
+msgid "No animation"
+msgstr "بدون پویانمایی"
+
+#: tools/skaynex_settings.py:53
+msgid "Tight"
+msgstr "نزدیک به هم"
+
+#: tools/skaynex_settings.py:53
+msgid "Airy"
+msgstr "دلباز"
+
+#: tools/skaynex_settings.py:55
+msgid "Frost while the system is light, night while it is dark"
+msgstr "Frost وقتی سیستم روشن است، شب وقتی تیره است"
+
+#: tools/skaynex_settings.py:56
+msgid "Always night"
+msgstr "همیشه شب"
+
+#: tools/skaynex_settings.py:57
+msgid "Always Frost, Skaynex by day"
+msgstr "همیشه Frost، همان Skaynex روز"
+
+#: tools/skaynex_settings.py:198
+msgid "Corner radius"
+msgstr "شعاع گوشه‌ها"
+
+#: tools/skaynex_settings.py:199
+msgid "Windows, bar and menus share it"
+msgstr "پنجره‌ها، نوار و منوها از آن استفاده می‌کنند"
+
+#: tools/skaynex_settings.py:282
+msgid "New wallpaper"
+msgstr "پس‌زمینهٔ جدید"
+
+#: tools/skaynex_settings.py:142
+msgid "Light"
+msgstr "رنگ"
+
+#: tools/skaynex_settings.py:142
+msgid "The one colour of Skaynex: rims, focus, selection"
+msgstr "تنها رنگ Skaynex: لبه‌ها، تمرکز، گزینش"
+
+#: tools/skaynex_settings.py:143
+msgid "Accent"
+msgstr "رنگ تأکیدی"
+
+#: tools/skaynex_settings.py:153
+msgid "Any colour…"
+msgstr "هر رنگی…"
+
+#: tools/skaynex_settings.py:160
+msgid "More lights"
+msgstr "رنگ‌های بیشتر"
+
+#: tools/skaynex_settings.py:160
+msgid "Built for you on demand"
+msgstr "در صورت نیاز برایتان ساخته می‌شود"
+
+#: tools/skaynex_settings.py:171
+msgid "Follow the time of day"
+msgstr "پیروی از ساعت روز"
+
+#: tools/skaynex_settings.py:183
+msgid "Night and day"
+msgstr "شب و روز"
+
+#: tools/skaynex_settings.py:184
+msgid "Frost is Skaynex by day, on frosted white (GNOME)"
+msgstr "Frost همان Skaynex روز است، روی سفید مات (GNOME)"
+
+#: tools/skaynex_settings.py:185
+msgid "Mode"
+msgstr "حالت"
+
+#: tools/skaynex_settings.py:189
+msgid "Glass and motion"
+msgstr "شیشه و حرکت"
+
+#: tools/skaynex_settings.py:190
+msgid "Glass"
+msgstr "شیشه"
+
+#: tools/skaynex_settings.py:191
+msgid "Motion"
+msgstr "حرکت"
+
+#: tools/skaynex_settings.py:195
+msgid "Layout"
+msgstr "چیدمان"
+
+#: tools/skaynex_settings.py:195
+msgid "Omarchy uses gaps; both desktops use corners"
+msgstr "Omarchy از فاصله‌ها استفاده می‌کند؛ هر دو میزکار از گوشه‌ها"
+
+#: tools/skaynex_settings.py:196
+msgid "Gaps between windows"
+msgstr "فاصلهٔ بین پنجره‌ها"
+
+#: tools/skaynex_settings.py:206
+msgid "Wallpaper"
+msgstr "پس‌زمینه"
+
+#: tools/skaynex_settings.py:207
+msgid "Every variation is new, drawn for you in your light"
+msgstr "هر نسخه تازه است و با رنگ شما برایتان کشیده می‌شود"
+
+#: tools/skaynex_settings.py:208
+msgid "Scene"
+msgstr "صحنه"
+
+#: tools/skaynex_settings.py:210
+msgid "New variation"
+msgstr "نسخهٔ تازه"
+
+#: tools/skaynex_settings.py:210
+msgid "Takes a few seconds"
+msgstr "چند ثانیه طول می‌کشد"
+
+#: tools/skaynex_settings.py:211
+msgid "Create"
+msgstr "ساختن"
+
+#: tools/skaynex_settings.py:233
+msgid "Skaynex follows the time of day"
+msgstr "Skaynex از ساعت روز پیروی می‌کند"
+
+#: tools/skaynex_settings.py:235
+msgid "Skaynex keeps the light you choose"
+msgstr "Skaynex رنگی را که برمی‌گزینید نگه می‌دارد"
+
+#: tools/skaynex_settings.py:243
+msgid "Choose your light"
+msgstr "رنگ خود را برگزینید"
+
+#: tools/skaynex_settings.py:261
+msgid "{setting}: {value}"
+msgstr "{setting}: {value}"
+
+#: tools/skaynex_settings.py:97
+msgid "Something went wrong"
+msgstr "مشکلی پیش آمد"
+
+#: tools/skaynex_settings.py:229
+#: tools/skaynex_settings.py:240
+msgid "Skaynex {light}"
+msgstr "Skaynex {light}"
+
+#: tools/skaynex_settings.py:239
+msgid "Building Skaynex {light}…"
+msgstr "در حال ساخت Skaynex {light}…"
+
+#: tools/skaynex_settings.py:253
+msgid "Building Skaynex in {colour}…"
+msgstr "در حال ساخت Skaynex با رنگ {colour}…"
+
+#: tools/skaynex_settings.py:254
+msgid "Skaynex in {colour}"
+msgstr "Skaynex با رنگ {colour}"
+
+#: tools/skaynex_settings.py:276
+msgid "Corners: {value}"
+msgstr "گوشه‌ها: {value}"
+
+#: tools/skaynex_settings.py:299
+msgid "Could not apply: {message}"
+msgstr "اعمال نشد: {message}"
+
+#: tools/skaynex_doctor.py:140
+msgid "builds themes from your settings"
+msgstr "پوسته‌ها را از تنظیمات شما می‌سازد"
+
+#: tools/skaynex_doctor.py:142
+msgid "custom colours and new wallpapers"
+msgstr "رنگ‌های سفارشی و پس‌زمینه‌های تازه"
+
+#: tools/skaynex_doctor.py:144
+msgid "the Skaynex Settings window"
+msgstr "پنجرهٔ تنظیمات Skaynex"
+
+#: tools/skaynex_doctor.py:147
+msgid "the prompt, bar and greeting icons"
+msgstr "نمادهای خط فرمان، نوار و پیام خوشامد"
+
+#: tools/skaynex_doctor.py:150
+msgid "the Skaynex prompt (Omarchy and Hyprland)"
+msgstr "خط فرمان Skaynex (Omarchy و Hyprland)"
+
+#: tools/skaynex_doctor.py:153
+msgid "the greeting"
+msgstr "پیام خوشامد"
+
+#: tools/skaynex_doctor.py:157
+msgid "the glass bar"
+msgstr "نوار شیشه‌ای"
+
+#: tools/skaynex_doctor.py:159
+msgid "the launcher (rofi 1.7.6+ or 2.x, with Wayland)"
+msgstr "اجراگر (rofi 1.7.6+ یا 2.x، با Wayland)"
+
+#: tools/skaynex_doctor.py:161
+msgid "notifications"
+msgstr "آگاهی‌ها"
+
+#: tools/skaynex_doctor.py:163
+msgid "the lock screen"
+msgstr "صفحهٔ قفل"
+
+#: tools/skaynex_doctor.py:166
+msgid "wallpapers with transitions (hyprpaper or swaybg also work)"
+msgstr "پس‌زمینه‌ها با گذار (hyprpaper یا swaybg هم کار می‌کنند)"
+
+#: tools/skaynex_doctor.py:169
+msgid "the glass top bar on GNOME"
+msgstr "نوار بالای شیشه‌ای در GNOME"
+
+#: tools/skaynex_doctor.py:171
+msgid "blur behind the bar and the terminal on GNOME"
+msgstr "تاری پشت نوار و پایانه در GNOME"
+
+#: tools/skaynex_doctor.py:73
+msgid "unknown desktop"
+msgstr "میزکار ناشناخته"
+
+#: tools/skaynex_doctor.py:233
+msgid "(no supported desktop found)"
+msgstr "(هیچ میزکار پشتیبانی‌شده‌ای پیدا نشد)"
+
+#: tools/skaynex_doctor.py:213
+msgid "No Omarchy, Hyprland or GNOME found: Skaynex supports those three."
+msgstr "Omarchy، Hyprland یا GNOME پیدا نشد: Skaynex از همین سه پشتیبانی می‌کند."
+
+#: tools/skaynex_doctor.py:72
+msgid "not the running session"
+msgstr "نشست در حال اجرا نیست"
+
+#: tools/skaynex_doctor.py:218
+msgid "Everything Skaynex uses is here."
+msgstr "هر چه Skaynex لازم دارد موجود است."
+
+#: tools/skaynex_doctor.py:224
+msgid "Install the missing packages:"
+msgstr "بسته‌های ناموجود را نصب کنید:"
+
+#: tools/skaynex_doctor.py:201
+msgid "Install with: {command}"
+msgstr "نصب با: {command}"
+
+#: tools/skaynex_doctor.py:209
+msgid "Hyprland {version} is too old: Skaynex needs {minimum}+ (Lua config). Update Hyprland, or use GNOME."
+msgstr "Hyprland {version} خیلی قدیمی است: Skaynex به {minimum}+ نیاز دارد (پیکربندی Lua). Hyprland را به‌روز کنید یا از GNOME استفاده کنید."
+
+#: tools/skaynex_doctor.py:227
+msgid "{name}: not packaged here, see {url}"
+msgstr "{name}: اینجا بسته‌بندی نشده است، ببینید {url}"
+
+#: bin/skaynex:77
+msgid "Skaynex is not installed: run install.sh (Omarchy), install-hyprland.sh (Hyprland) or install-gnome.sh (GNOME)."
+msgstr "Skaynex نصب نشده است: install.sh (Omarchy)، install-hyprland.sh (Hyprland) یا install-gnome.sh (GNOME) را اجرا کنید."
+
+#: bin/skaynex:82
+msgid "this command is for Omarchy."
+msgstr "این فرمان برای Omarchy است."
+
+#: bin/skaynex:86
+#: bin/skaynex:228
+msgid "Python 3 is needed for this."
+msgstr "برای این کار Python 3 لازم است."
+
+#: bin/skaynex:89
+msgid "Pillow is needed: sudo pacman -S python-pillow"
+msgstr "Pillow لازم است: sudo pacman -S python-pillow"
+
+#: bin/skaynex:91
+msgid "Pillow is needed: sudo apt install python3-pil"
+msgstr "Pillow لازم است: sudo apt install python3-pil"
+
+#: bin/skaynex:119
+msgid "Skaynex is not the active theme; try: skaynex accent crimson"
+msgstr "Skaynex پوستهٔ فعال نیست؛ امتحان کنید: skaynex accent crimson"
+
+#: bin/skaynex:185
+#, c-format
+msgid "%s is not built; run: skaynex rebuild"
+msgstr "%s ساخته نشده است؛ اجرا کنید: skaynex rebuild"
+
+#: bin/skaynex:223
+#, c-format
+msgid "No wallpaper tool found (swww, hyprpaper or swaybg); set %s yourself."
+msgstr "هیچ ابزار پس‌زمینه‌ای (swww، hyprpaper یا swaybg) پیدا نشد؛ %s را خودتان تنظیم کنید."
+
+#: bin/skaynex:274
+msgid "Skaynex settings applied."
+msgstr "تنظیمات Skaynex اعمال شد."
+
+#: bin/skaynex:282
+msgid "Skaynex Settings needs PyGObject with libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+msgstr "تنظیمات Skaynex به PyGObject همراه با libadwaita نیاز دارد (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+
+#: bin/skaynex:307
+msgid "usage: skaynex set <glass|motion|gaps|corners|accent> <value>"
+msgstr "استفاده: skaynex set <glass|motion|gaps|corners|accent> <value>"
+
+#: bin/skaynex:329
+msgid "Skaynex is installed but not active. Try: skaynex accent crimson"
+msgstr "Skaynex نصب شده اما فعال نیست. امتحان کنید: skaynex accent crimson"
+
+#: bin/skaynex:342
+#, c-format
+msgid "  more lights: %s"
+msgstr "  رنگ‌های بیشتر: %s"
+
+#: bin/skaynex:343
+msgid "  or any colour: skaynex accent \"#rrggbb\""
+msgstr "  یا هر رنگی: skaynex accent \"#rrggbb\""
+
+#: bin/skaynex:349
+#, c-format
+msgid "Building Skaynex in %s (wallpapers take a minute)…"
+msgstr "در حال ساخت Skaynex با رنگ %s (پس‌زمینه‌ها یک دقیقه طول می‌کشند)…"
+
+#: bin/skaynex:366
+#, c-format
+msgid "%s exists and is not Skaynex's"
+msgstr "%s وجود دارد و متعلق به Skaynex نیست"
+
+#: bin/skaynex:376
+#: bin/skaynex:391
+#, c-format
+msgid "Skaynex %s"
+msgstr "Skaynex %s"
+
+#: bin/skaynex:387
+msgid "Skaynex Custom"
+msgstr "Skaynex سفارشی"
+
+#: bin/skaynex:388
+#, c-format
+msgid "unknown accent '%s' (choose: %s, or a colour like \"#ff8800\")"
+msgstr "رنگ تأکیدی ناشناخته '%s' (برگزینید: %s، یا رنگی مانند \"#ff8800\")"
+
+#: bin/skaynex:395
+msgid "usage: skaynex wallpaper new [scene] [--size WxH]"
+msgstr "استفاده: skaynex wallpaper new [scene] [--size WxH]"
+
+#: bin/skaynex:406
+msgid "size must look like 3840x2160"
+msgstr "اندازه باید شبیه 3840x2160 باشد"
+
+#: bin/skaynex:416
+#, c-format
+msgid "Rendering a new %s in %s…"
+msgstr "در حال رسم یک %s تازه با رنگ %s…"
+
+#: bin/skaynex:430
+#, c-format
+msgid "New wallpaper: %s"
+msgstr "پس‌زمینهٔ جدید: %s"
+
+#: bin/skaynex:444
+msgid "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+msgstr "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+
+#: bin/skaynex:451
+#, c-format
+msgid "VS Code (%s): Preferences > Color Theme > Skaynex"
+msgstr "VS Code (%s): Preferences > Color Theme > Skaynex"
+
+#: bin/skaynex:455
+#, c-format
+msgid "VS Code not found; to add the theme later: code --install-extension %s"
+msgstr "VS Code پیدا نشد؛ برای افزودن پوسته در آینده: code --install-extension %s"
+
+#: bin/skaynex:463
+msgid "this needs PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+msgstr "این کار به PyGObject نیاز دارد (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+
+#: bin/skaynex:473
+msgid "usage: skaynex icons [build|remove]"
+msgstr "استفاده: skaynex icons [build|remove]"
+
+#: bin/skaynex:496
+msgid "gsettings not found"
+msgstr "gsettings پیدا نشد"
+
+#: bin/skaynex:536
+msgid "Frost is on GNOME for now; Omarchy and Hyprland stay night."
+msgstr "فعلاً Frost فقط روی GNOME است؛ Omarchy و Hyprland در حالت شب می‌مانند."
+
+#: bin/skaynex:539
+msgid "Skaynex follows the system: Frost when it is light, night when it is dark."
+msgstr "Skaynex از سیستم پیروی می‌کند: Frost وقتی روشن است، شب وقتی تیره است."
+
+#: bin/skaynex:540
+msgid "Skaynex stays night."
+msgstr "Skaynex در حالت شب می‌ماند."
+
+#: bin/skaynex:541
+msgid "Skaynex stays Frost."
+msgstr "Skaynex در حالت Frost می‌ماند."
+
+#: bin/skaynex:547
+#, c-format
+msgid "mode: %s"
+msgstr "حالت: %s"
+
+#: bin/skaynex:548
+msgid "usage: skaynex mode auto|night|frost"
+msgstr "استفاده: skaynex mode auto|night|frost"
+
+#: bin/skaynex:580
+#, c-format
+msgid "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick"
+msgstr "systemd وجود ندارد: به‌جای آن این را به crontab خود بیفزایید:  */15 * * * * %s/bin/skaynex auto tick"
+
+#: bin/skaynex:583
+#, c-format
+msgid "Skaynex follows the time of day: %s"
+msgstr "Skaynex از ساعت روز پیروی می‌کند: %s"
+
+#: bin/skaynex:590
+msgid "Skaynex keeps the light you choose."
+msgstr "Skaynex رنگی را که برمی‌گزینید نگه می‌دارد."
+
+#: bin/skaynex:594
+#, c-format
+msgid "auto: on (%s)"
+msgstr "auto: روشن (%s)"
+
+#: bin/skaynex:594
+msgid "auto: off"
+msgstr "auto: خاموش"
+
+#: bin/skaynex:596
+msgid "usage: skaynex auto on|off"
+msgstr "استفاده: skaynex auto on|off"
+
+#: bin/skaynex:625
+msgid "Skaynex bar applied. Undo with: skaynex bar reset"
+msgstr "نوار Skaynex اعمال شد. برای برگرداندن: skaynex bar reset"
+
+#: bin/skaynex:628
+msgid "no saved bar to restore"
+msgstr "هیچ نوار ذخیره‌شده‌ای برای بازگردانی نیست"
+
+#: bin/skaynex:632
+msgid "Your previous bar is back."
+msgstr "نوار قبلی شما برگشت."
+
+#: bin/skaynex:634
+msgid "usage: skaynex bar [reset]"
+msgstr "استفاده: skaynex bar [reset]"
+
+#: bin/skaynex:641
+msgid "Skaynex was installed from a package; update it with your package manager, then: skaynex apply"
+msgstr "Skaynex از یک بسته نصب شده است؛ آن را با مدیر بسته‌ها به‌روز کنید، سپس: skaynex apply"
+
+#: bin/skaynex:657
+msgid "Skaynex is up to date."
+msgstr "Skaynex به‌روز است."
+
+#: bin/skaynex:662
+msgid "install Python 3 first"
+msgstr "ابتدا Python 3 را نصب کنید"
+
+#: install.sh:58
+#: install-hyprland.sh:76
+#: install-gnome.sh:89
+#, c-format
+msgid "unknown accent '%s' (choose: %s)"
+msgstr "رنگ تأکیدی ناشناخته '%s' (برگزینید: %s)"
+
+#: install.sh:62
+#: install-hyprland.sh:100
+#: install-gnome.sh:93
+msgid "run this as your user, not root"
+msgstr "این را با کاربر خودتان اجرا کنید، نه root"
+
+#: install.sh:63
+msgid "Omarchy not found. Skaynex is an Omarchy theme: https://omarchy.org"
+msgstr "Omarchy پیدا نشد. Skaynex پوسته‌ای برای Omarchy است: https://omarchy.org"
+
+#: install.sh:64
+#: install-hyprland.sh:102
+#: install-gnome.sh:97
+msgid "run this from a Skaynex checkout"
+msgstr "این را از یک نسخهٔ دریافتی Skaynex اجرا کنید"
+
+#: install.sh:76
+#, c-format
+msgid "moved existing %s to %s"
+msgstr "%s موجود به %s منتقل شد"
+
+#: install.sh:104
+#, c-format
+msgid "Built the four Skaynex themes from your settings and linked them into %s"
+msgstr "چهار پوستهٔ Skaynex از تنظیمات شما ساخته و در %s پیوند داده شدند"
+
+#: install.sh:110
+msgid "Python 3 not found: installed with default settings (skaynex set needs Python)"
+msgstr "Python 3 پیدا نشد: با تنظیمات پیش‌فرض نصب شد (skaynex set به Python نیاز دارد)"
+
+#: install.sh:118
+#, c-format
+msgid "Linked the Skaynex icon and cursor themes into %s"
+msgstr "پوسته‌های نماد و نشانگر Skaynex در %s پیوند داده شدند"
+
+#: install.sh:125
+#: install-hyprland.sh:237
+msgid "could not put your apps on Skaynex tiles (needs PyGObject); later: skaynex icons"
+msgstr "نشد برنامه‌هایتان را روی کاشی‌های Skaynex گذاشت (به PyGObject نیاز دارد)؛ بعداً: skaynex icons"
+
+#: install.sh:126
+msgid "Installed the skaynex command, Skaynex Settings and the prompt hook"
+msgstr "فرمان skaynex، تنظیمات Skaynex و قلاب خط فرمان نصب شدند"
+
+#: install.sh:136
+#, c-format
+msgid "Switching to Skaynex %s"
+msgstr "در حال رفتن به Skaynex %s"
+
+#: install.sh:144
+msgid "Skaynex is installed."
+msgstr "Skaynex نصب شد."
+
+#: install.sh:145
+#: install-gnome.sh:409
+msgid "switch accent (crimson, ice, emerald, violet)"
+msgstr "تغییر رنگ تأکیدی (crimson، ice، emerald، violet)"
+
+#: install.sh:146
+#: install-gnome.sh:410
+msgid "cycle accents"
+msgstr "چرخش میان رنگ‌های تأکیدی"
+
+#: install.sh:147
+msgid "glass bar and Skaynex clock"
+msgstr "نوار شیشه‌ای و ساعت Skaynex"
+
+#: install.sh:148
+msgid "next wallpaper (Omarchy)"
+msgstr "پس‌زمینهٔ بعدی (Omarchy)"
+
+#: install.sh:149
+msgid "remove Skaynex and go back to your previous theme"
+msgstr "حذف Skaynex و بازگشت به پوستهٔ قبلی"
+
+#: install.sh:152
+msgid "~/.local/bin is not on your PATH; open a new terminal or add it to use 'skaynex'."
+msgstr "~/.local/bin در PATH شما نیست؛ برای استفاده از 'skaynex' پایانهٔ تازه‌ای باز کنید یا آن را بیفزایید."
+
+#: install-hyprland.sh:101
+msgid "Python 3 is needed (see: skaynex doctor)"
+msgstr "Python 3 لازم است (ببینید: skaynex doctor)"
+
+#: install-hyprland.sh:106
+#, c-format
+msgid "Hyprland not found; installing anyway (it needs Hyprland %s+ to take effect)"
+msgstr "Hyprland پیدا نشد؛ نصب به هر حال انجام می‌شود (برای اثرگذاری به Hyprland %s+ نیاز دارد)"
+
+#: install-hyprland.sh:108
+#, c-format
+msgid "Hyprland %s found; Skaynex needs %s or newer (Lua config). Update Hyprland first."
+msgstr "Hyprland %s پیدا شد؛ Skaynex به %s یا جدیدتر نیاز دارد (پیکربندی Lua). ابتدا Hyprland را به‌روز کنید."
+
+#: install-hyprland.sh:111
+#, c-format
+msgid "~/.config/hypr/hyprland.lua not found: Hyprland %s+ reads its config from there"
+msgstr "~/.config/hypr/hyprland.lua پیدا نشد: Hyprland %s+ پیکربندی خود را از آنجا می‌خواند"
+
+#: install-hyprland.sh:115
+#, c-format
+msgid "%s is not installed; its Skaynex config is installed for when it is (see: skaynex doctor)"
+msgstr "%s نصب نیست؛ پیکربندی Skaynex آن نصب شد تا هر وقت نصب شود آماده باشد (ببینید: skaynex doctor)"
+
+#: install-hyprland.sh:124
+#, c-format
+msgid "Saving your current setup to %s"
+msgstr "در حال ذخیرهٔ چیدمان کنونی شما در %s"
+
+#: install-hyprland.sh:202
+#, c-format
+msgid "alacritty.toml already imports files; add \"%s/alacritty.toml\" to general.import yourself"
+msgstr "alacritty.toml از پیش فایل‌هایی را وارد می‌کند؛ \"%s/alacritty.toml\" را خودتان به general.import بیفزایید"
+
+#: install-hyprland.sh:218
+#: install-gnome.sh:385
+msgid "Building the four Skaynex accents from your settings"
+msgstr "در حال ساخت چهار رنگ تأکیدی Skaynex از تنظیمات شما"
+
+#: install-hyprland.sh:231
+msgid "Wiring Hyprland, the bar, launcher, notifications, lock screen and terminals"
+msgstr "در حال پیوند Hyprland، نوار، اجراگر، آگاهی‌ها، صفحهٔ قفل و پایانه‌ها"
+
+#: install-hyprland.sh:242
+msgid "Skaynex is installed for Hyprland."
+msgstr "Skaynex برای Hyprland نصب شد."
+
+#: install-hyprland.sh:243
+msgid "switch accent, or any colour: skaynex accent \"#ff8800\""
+msgstr "تغییر رنگ تأکیدی، یا هر رنگی: skaynex accent \"#ff8800\""
+
+#: install-hyprland.sh:244
+msgid "glass, motion, gaps, corners (or: skaynex app)"
+msgstr "شیشه، حرکت، فاصله‌ها، گوشه‌ها (یا: skaynex app)"
+
+#: install-hyprland.sh:245
+msgid "a never-seen wallpaper"
+msgstr "پس‌زمینه‌ای که هرگز دیده نشده"
+
+#: install-hyprland.sh:246
+msgid "check what is missing on this system"
+msgstr "بررسی کمبودهای این سیستم"
+
+#: install-hyprland.sh:247
+msgid "put your previous setup back"
+msgstr "بازگرداندن چیدمان قبلی"
+
+#: install-hyprland.sh:249
+msgid "Restart Waybar and mako (or log out and in) if they were not running."
+msgstr "اگر Waybar و mako در حال اجرا نبودند، آن‌ها را دوباره راه‌اندازی کنید (یا خارج و دوباره وارد شوید)."
+
+#: install-gnome.sh:82
+#, c-format
+msgid "%s is not a Skaynex package"
+msgstr "%s یک بستهٔ Skaynex نیست"
+
+#: install-gnome.sh:94
+msgid "dconf not found; this installer is for GNOME"
+msgstr "dconf پیدا نشد؛ این نصب‌کننده برای GNOME است"
+
+#: install-gnome.sh:95
+msgid "Python 3 is needed (sudo apt install python3)"
+msgstr "Python 3 لازم است (sudo apt install python3)"
+
+#: install-gnome.sh:96
+msgid "this does not look like a GNOME session; continuing anyway"
+msgstr "این به نشست GNOME شبیه نیست؛ به هر حال ادامه می‌دهیم"
+
+#: install-gnome.sh:121
+#, c-format
+msgid "Saving your current look to %s"
+msgstr "در حال ذخیرهٔ ظاهر کنونی شما در %s"
+
+#: install-gnome.sh:250
+#, c-format
+msgid "keeping your own %s/%s"
+msgstr "%s/%s خودتان حفظ می‌شود"
+
+#: install-gnome.sh:324
+msgid "Shaping the top bar into a floating pane of glass"
+msgstr "در حال تبدیل نوار بالا به صفحه‌ای شیشه‌ای و شناور"
+
+#: install-gnome.sh:393
+msgid "Installing your custom accent"
+msgstr "در حال نصب رنگ تأکیدی سفارشی شما"
+
+#: install-gnome.sh:399
+msgid "could not put your apps on Skaynex tiles (needs PyGObject)"
+msgstr "نشد برنامه‌هایتان را روی کاشی‌های Skaynex گذاشت (به PyGObject نیاز دارد)"
+
+#: install-gnome.sh:404
+msgid "could not start the day/night watcher"
+msgstr "نشد ناظر شب و روز را آغاز کرد"
+
+#: install-gnome.sh:408
+msgid "Skaynex is installed for GNOME."
+msgstr "Skaynex برای GNOME نصب شد."
+
+#: install-gnome.sh:411
+msgid "Frost by day, night after dark (or: night, frost)"
+msgstr "Frost در روز، شب پس از تاریکی (یا: night، frost)"
+
+#: install-gnome.sh:412
+msgid "back to the look you had before"
+msgstr "بازگشت به ظاهر قبلی"
+
+#: install-gnome.sh:414
+msgid "Close every GNOME Terminal window and open a new one, and reopen other apps: they read fonts and styles only when they start."
+msgstr "همهٔ پنجره‌های GNOME Terminal را ببندید و یکی تازه باز کنید، و برنامه‌های دیگر را دوباره باز کنید: آن‌ها قلم‌ها و سبک‌ها را فقط هنگام شروع می‌خوانند."
+
+#: install-gnome.sh:416
+#, c-format
+msgid "%s is not installed; the prompt icons need it."
+msgstr "%s نصب نیست؛ نمادهای خط فرمان به آن نیاز دارند."
+
+#: install-plymouth.sh:28
+msgid "Plymouth is not installed on this system."
+msgstr "Plymouth روی این سیستم نصب نیست."
+
+#: install-plymouth.sh:30
+msgid "Omarchy already themes its boot splash from Skaynex's colours; nothing to do."
+msgstr "Omarchy از پیش صفحهٔ راه‌اندازی خود را با رنگ‌های Skaynex می‌آراید؛ کاری لازم نیست."
+
+#: install-plymouth.sh:53
+msgid "Install the splash first."
+msgstr "ابتدا صفحهٔ راه‌اندازی را نصب کنید."
+
+#: install-plymouth.sh:54
+msgid "Showing the splash for 8 seconds on a spare virtual console (press nothing)…"
+msgstr "در حال نمایش صفحهٔ راه‌اندازی به مدت ۸ ثانیه روی یک کنسول مجازی آزاد (چیزی را فشار ندهید)…"
+
+#: install-plymouth.sh:64
+msgid "Done. If you saw the planet and the password box, it is safe to reboot."
+msgstr "انجام شد. اگر سیاره و کادر گذرواژه را دیدید، راه‌اندازی دوباره بی‌خطر است."
+
+#: install-plymouth.sh:69
+msgid "No previous splash saved."
+msgstr "هیچ صفحهٔ راه‌اندازی قبلی ذخیره نشده است."
+
+#: install-plymouth.sh:76
+msgid "Done."
+msgstr "انجام شد."
+
+#: install-plymouth.sh:81
+#, c-format
+msgid "unknown light '%s' (crimson, ice, emerald, violet)"
+msgstr "رنگ ناشناخته '%s' (crimson، ice، emerald، violet)"
+
+#: install-plymouth.sh:83
+#, c-format
+msgid "This copies the Skaynex %s splash to %s, makes it the default and rebuilds the initramfs."
+msgstr "این کار صفحهٔ راه‌اندازی Skaynex %s را در %s کپی می‌کند، آن را پیش‌فرض می‌کند و initramfs را از نو می‌سازد."
+
+#: install-plymouth.sh:91
+msgid "Skaynex splash installed. Check it with ./install-plymouth.sh --preview; undo with --remove."
+msgstr "صفحهٔ راه‌اندازی Skaynex نصب شد. با ./install-plymouth.sh --preview بررسی‌اش کنید؛ برای برگرداندن از --remove استفاده کنید."
+
+#: uninstall.sh:26
+#, c-format
+msgid "Switching back to %s"
+msgstr "در حال بازگشت به %s"
+
+#: uninstall.sh:59
+#, c-format
+msgid "Skaynex removed. Backups, if any, are in %s/backup"
+msgstr "Skaynex حذف شد. نسخه‌های پشتیبان، اگر باشند، در %s/backup هستند"
+
+#: uninstall-hyprland.sh:21
+msgid "Removing the lines Skaynex added"
+msgstr "در حال حذف خط‌هایی که Skaynex افزوده بود"
+
+#: uninstall-hyprland.sh:30
+msgid "Restoring your files"
+msgstr "در حال بازگرداندن فایل‌های شما"
+
+#: uninstall-hyprland.sh:68
+msgid "Skaynex removed. Restart Waybar and mako if they look unchanged."
+msgstr "Skaynex حذف شد. اگر Waybar و mako تغییری نکرده‌اند، آن‌ها را دوباره راه‌اندازی کنید."
+
+#: uninstall-gnome.sh:28
+msgid "Restoring GNOME settings"
+msgstr "در حال بازگرداندن تنظیمات GNOME"
+
+#: uninstall-gnome.sh:36
+msgid "Restoring GTK and fastfetch files"
+msgstr "در حال بازگرداندن فایل‌های GTK و fastfetch"
+
+#: uninstall-gnome.sh:73
+msgid "Skaynex removed. Close all GNOME Terminal windows and reopen apps to see your old look."
+msgstr "Skaynex حذف شد. برای دیدن ظاهر قبلی، همهٔ پنجره‌های GNOME Terminal را ببندید و برنامه‌ها را دوباره باز کنید."
+
+#: bin/skaynex:2
+msgid ""
+"skaynex: Skaynex on Omarchy, on Hyprland without Omarchy, or on GNOME.\n"
+"\n"
+"  skaynex                          show the active accent\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             more lights, built on demand: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         any colour: builds and applies Skaynex in it\n"
+"  skaynex accent next              cycle the built-in accents\n"
+"  skaynex list                     list the accents\n"
+"  skaynex wallpaper new [scene]    a new variation of the scenes, never seen before\n"
+"                                   (scene: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      open Skaynex Settings (the same, with a window)\n"
+"  skaynex settings                 show your settings (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         glass: off, soft, balanced, strong\n"
+"  skaynex set motion calm          motion: lively, calm, off\n"
+"  skaynex set gaps wide            gaps: compact, normal, wide\n"
+"  skaynex set corners 18           corners: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost by day and night after dark (auto), or one always\n"
+"  skaynex apply                    rebuild and re-apply after editing the file by hand\n"
+"  skaynex editors                  Neovim, btop and VS Code themes in every light\n"
+"  skaynex icons                    put every installed app on a Skaynex tile (after installing apps)\n"
+"  skaynex auto on | off            change light with the time of day (schedule in the config)\n"
+"  skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back\n"
+"  skaynex update                   pull the latest Skaynex and re-apply it\n"
+"  skaynex doctor                   what this system still needs, with the install command\n"
+"  skaynex setup                    install for the desktop you are running (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     this text"
+msgstr ""
+"skaynex: Skaynex روی Omarchy، روی Hyprland بدون Omarchy، یا روی GNOME.\n"
+"\n"
+"  skaynex                          نمایش رنگ تأکیدی فعال\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             رنگ‌های بیشتر، ساخته‌شده در صورت نیاز: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         هر رنگی: Skaynex را با آن می‌سازد و اعمال می‌کند\n"
+"  skaynex accent next              چرخش میان رنگ‌های تأکیدی داخلی\n"
+"  skaynex list                     فهرست رنگ‌های تأکیدی\n"
+"  skaynex wallpaper new [scene]    نسخه‌ای تازه از صحنه‌ها، که پیش‌تر دیده نشده\n"
+"                                   (صحنه: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      باز کردن تنظیمات Skaynex (همین کارها، در یک پنجره)\n"
+"  skaynex settings                 نمایش تنظیمات شما (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         شیشه: off, soft, balanced, strong\n"
+"  skaynex set motion calm          حرکت: lively, calm, off\n"
+"  skaynex set gaps wide            فاصله‌ها: compact, normal, wide\n"
+"  skaynex set corners 18           گوشه‌ها: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost در روز و شب پس از تاریکی (auto)، یا همیشه یکی\n"
+"  skaynex apply                    ساخت و اعمال دوباره پس از ویرایش دستی فایل\n"
+"  skaynex editors                  پوسته‌های Neovim، btop و VS Code در همهٔ رنگ‌ها\n"
+"  skaynex icons                    گذاشتن هر برنامهٔ نصب‌شده روی کاشی Skaynex (پس از نصب برنامه‌ها)\n"
+"  skaynex auto on | off            تغییر رنگ با ساعت روز (زمان‌بندی در پیکربندی)\n"
+"  skaynex bar | bar reset          Omarchy: پیش‌تنظیم نوار شیشه‌ای، یا بازگشت نوار شما\n"
+"  skaynex update                   دریافت آخرین Skaynex و اعمال دوباره\n"
+"  skaynex doctor                   آنچه این سیستم هنوز لازم دارد، همراه با فرمان نصب\n"
+"  skaynex setup                    نصب برای میزکاری که اجرا می‌کنید (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     همین متن"
+
+#: bin/skaynex (launcher entry)
+msgid "Skaynex Settings"
+msgstr "تنظیمات Skaynex"
+
+#: bin/skaynex (launcher entry)
+msgid "Accent, glass, motion, corners and wallpapers"
+msgstr "رنگ تأکیدی، شیشه، حرکت، گوشه‌ها و پس‌زمینه‌ها"

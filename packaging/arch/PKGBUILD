@@ -37,7 +37,7 @@ package() {
   cd "$_reponame"
   install -d "$pkgdir/usr/share/skaynex"
   # Everything a user's machine needs; the maintainer tooling and tests stay out.
-  cp -r bin hooks icons cursors sounds plymouth editors templates tools variants gnome hyprland backgrounds docs \
+  cp -r bin lib locale po hooks icons cursors sounds plymouth editors templates tools variants gnome hyprland backgrounds docs \
     setup.sh install.sh install-gnome.sh install-hyprland.sh install-plymouth.sh \
     uninstall.sh uninstall-gnome.sh uninstall-hyprland.sh \
     colors.toml shell.toml preview.png README.md \

@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: skaynex\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: el\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+""
+
+#: tools/skaynex_settings.py:36
+msgid "Off"
+msgstr "Ανενεργό"
+
+#: tools/skaynex_settings.py:36
+msgid "Soft"
+msgstr "Ήπιο"
+
+#: tools/skaynex_settings.py:36
+#: tools/skaynex_settings.py:53
+msgid "Balanced"
+msgstr "Ισορροπημένο"
+
+#: tools/skaynex_settings.py:36
+msgid "Strong"
+msgstr "Έντονο"
+
+#: tools/skaynex_settings.py:37
+msgid "Lively"
+msgstr "Ζωηρό"
+
+#: tools/skaynex_settings.py:37
+msgid "Calm"
+msgstr "Ήρεμο"
+
+#: tools/skaynex_settings.py:38
+msgid "Compact"
+msgstr "Συμπαγές"
+
+#: tools/skaynex_settings.py:38
+msgid "Normal"
+msgstr "Κανονικό"
+
+#: tools/skaynex_settings.py:38
+msgid "Wide"
+msgstr "Ευρύ"
+
+#: tools/skaynex_settings.py:39
+msgid "Follow the system"
+msgstr "Όπως το σύστημα"
+
+#: tools/skaynex_settings.py:39
+msgid "Night"
+msgstr "Νύχτα"
+
+#: tools/skaynex_settings.py:39
+msgid "Frost"
+msgstr "Frost"
+
+#: tools/skaynex_settings.py:40
+msgid "Any"
+msgstr "Οποιαδήποτε"
+
+#: tools/skaynex_settings.py:43
+msgid "Solid surfaces, no blur"
+msgstr "Συμπαγείς επιφάνειες, χωρίς θόλωμα"
+
+#: tools/skaynex_settings.py:44
+msgid "A light frost"
+msgstr "Ελαφριά πάχνη"
+
+#: tools/skaynex_settings.py:45
+msgid "Frosted glass, as designed"
+msgstr "Θαμπό γυαλί, όπως σχεδιάστηκε"
+
+#: tools/skaynex_settings.py:46
+msgid "Deep glass, most see-through"
+msgstr "Βαθύ γυαλί, το πιο διάφανο"
+
+#: tools/skaynex_settings.py:49
+msgid "Windows rise with a little bounce"
+msgstr "Τα παράθυρα εμφανίζονται με ένα μικρό αναπήδημα"
+
+#: tools/skaynex_settings.py:50
+msgid "Slower, gentler transitions"
+msgstr "Πιο αργές, πιο ήπιες μεταβάσεις"
+
+#: tools/skaynex_settings.py:51
+msgid "No animation"
+msgstr "Χωρίς κίνηση"
+
+#: tools/skaynex_settings.py:53
+msgid "Tight"
+msgstr "Σφιχτό"
+
+#: tools/skaynex_settings.py:53
+msgid "Airy"
+msgstr "Ευάερο"
+
+#: tools/skaynex_settings.py:55
+msgid "Frost while the system is light, night while it is dark"
+msgstr "Frost όσο το σύστημα είναι φωτεινό, νύχτα όσο είναι σκοτεινό"
+
+#: tools/skaynex_settings.py:56
+msgid "Always night"
+msgstr "Πάντα νύχτα"
+
+#: tools/skaynex_settings.py:57
+msgid "Always Frost, Skaynex by day"
+msgstr "Πάντα Frost, το Skaynex της ημέρας"
+
+#: tools/skaynex_settings.py:198
+msgid "Corner radius"
+msgstr "Ακτίνα γωνιών"
+
+#: tools/skaynex_settings.py:199
+msgid "Windows, bar and menus share it"
+msgstr "Κοινή για παράθυρα, γραμμή και μενού"
+
+#: tools/skaynex_settings.py:282
+msgid "New wallpaper"
+msgstr "Νέα ταπετσαρία"
+
+#: tools/skaynex_settings.py:142
+msgid "Light"
+msgstr "Φως"
+
+#: tools/skaynex_settings.py:142
+msgid "The one colour of Skaynex: rims, focus, selection"
+msgstr "Το ένα χρώμα του Skaynex: περιγράμματα, εστίαση, επιλογή"
+
+#: tools/skaynex_settings.py:143
+msgid "Accent"
+msgstr "Χρώμα έμφασης"
+
+#: tools/skaynex_settings.py:153
+msgid "Any colour…"
+msgstr "Οποιοδήποτε χρώμα…"
+
+#: tools/skaynex_settings.py:160
+msgid "More lights"
+msgstr "Περισσότερα φώτα"
+
+#: tools/skaynex_settings.py:160
+msgid "Built for you on demand"
+msgstr "Δημιουργούνται για εσάς κατ' απαίτηση"
+
+#: tools/skaynex_settings.py:171
+msgid "Follow the time of day"
+msgstr "Ανάλογα με την ώρα της ημέρας"
+
+#: tools/skaynex_settings.py:183
+msgid "Night and day"
+msgstr "Νύχτα και μέρα"
+
+#: tools/skaynex_settings.py:184
+msgid "Frost is Skaynex by day, on frosted white (GNOME)"
+msgstr "Το Frost είναι το Skaynex της ημέρας, σε θαμπό λευκό (GNOME)"
+
+#: tools/skaynex_settings.py:185
+msgid "Mode"
+msgstr "Λειτουργία"
+
+#: tools/skaynex_settings.py:189
+msgid "Glass and motion"
+msgstr "Γυαλί και κίνηση"
+
+#: tools/skaynex_settings.py:190
+msgid "Glass"
+msgstr "Γυαλί"
+
+#: tools/skaynex_settings.py:191
+msgid "Motion"
+msgstr "Κίνηση"
+
+#: tools/skaynex_settings.py:195
+msgid "Layout"
+msgstr "Διάταξη"
+
+#: tools/skaynex_settings.py:195
+msgid "Omarchy uses gaps; both desktops use corners"
+msgstr "Το Omarchy χρησιμοποιεί κενά· και τα δύο περιβάλλοντα χρησιμοποιούν γωνίες"
+
+#: tools/skaynex_settings.py:196
+msgid "Gaps between windows"
+msgstr "Κενά μεταξύ παραθύρων"
+
+#: tools/skaynex_settings.py:206
+msgid "Wallpaper"
+msgstr "Ταπετσαρία"
+
+#: tools/skaynex_settings.py:207
+msgid "Every variation is new, drawn for you in your light"
+msgstr "Κάθε παραλλαγή είναι νέα, σχεδιασμένη για εσάς στο φως σας"
+
+#: tools/skaynex_settings.py:208
+msgid "Scene"
+msgstr "Σκηνή"
+
+#: tools/skaynex_settings.py:210
+msgid "New variation"
+msgstr "Νέα παραλλαγή"
+
+#: tools/skaynex_settings.py:210
+msgid "Takes a few seconds"
+msgstr "Διαρκεί λίγα δευτερόλεπτα"
+
+#: tools/skaynex_settings.py:211
+msgid "Create"
+msgstr "Δημιουργία"
+
+#: tools/skaynex_settings.py:233
+msgid "Skaynex follows the time of day"
+msgstr "Το Skaynex ακολουθεί την ώρα της ημέρας"
+
+#: tools/skaynex_settings.py:235
+msgid "Skaynex keeps the light you choose"
+msgstr "Το Skaynex κρατά το φως που επιλέγετε"
+
+#: tools/skaynex_settings.py:243
+msgid "Choose your light"
+msgstr "Επιλέξτε το φως σας"
+
+#: tools/skaynex_settings.py:261
+msgid "{setting}: {value}"
+msgstr "{setting}: {value}"
+
+#: tools/skaynex_settings.py:97
+msgid "Something went wrong"
+msgstr "Κάτι πήγε στραβά"
+
+#: tools/skaynex_settings.py:229
+#: tools/skaynex_settings.py:240
+msgid "Skaynex {light}"
+msgstr "Skaynex {light}"
+
+#: tools/skaynex_settings.py:239
+msgid "Building Skaynex {light}…"
+msgstr "Δημιουργία Skaynex {light}…"
+
+#: tools/skaynex_settings.py:253
+msgid "Building Skaynex in {colour}…"
+msgstr "Δημιουργία Skaynex σε {colour}…"
+
+#: tools/skaynex_settings.py:254
+msgid "Skaynex in {colour}"
+msgstr "Skaynex σε {colour}"
+
+#: tools/skaynex_settings.py:276
+msgid "Corners: {value}"
+msgstr "Γωνίες: {value}"
+
+#: tools/skaynex_settings.py:299
+msgid "Could not apply: {message}"
+msgstr "Αδυναμία εφαρμογής: {message}"
+
+#: tools/skaynex_doctor.py:140
+msgid "builds themes from your settings"
+msgstr "δημιουργεί θέματα από τις ρυθμίσεις σας"
+
+#: tools/skaynex_doctor.py:142
+msgid "custom colours and new wallpapers"
+msgstr "προσαρμοσμένα χρώματα και νέες ταπετσαρίες"
+
+#: tools/skaynex_doctor.py:144
+msgid "the Skaynex Settings window"
+msgstr "το παράθυρο Ρυθμίσεις Skaynex"
+
+#: tools/skaynex_doctor.py:147
+msgid "the prompt, bar and greeting icons"
+msgstr "τα εικονίδια της γραμμής εντολών, της γραμμής και του χαιρετισμού"
+
+#: tools/skaynex_doctor.py:150
+msgid "the Skaynex prompt (Omarchy and Hyprland)"
+msgstr "η γραμμή εντολών του Skaynex (Omarchy και Hyprland)"
+
+#: tools/skaynex_doctor.py:153
+msgid "the greeting"
+msgstr "ο χαιρετισμός"
+
+#: tools/skaynex_doctor.py:157
+msgid "the glass bar"
+msgstr "η γυάλινη γραμμή"
+
+#: tools/skaynex_doctor.py:159
+msgid "the launcher (rofi 1.7.6+ or 2.x, with Wayland)"
+msgstr "ο εκκινητής (rofi 1.7.6+ ή 2.x, με Wayland)"
+
+#: tools/skaynex_doctor.py:161
+msgid "notifications"
+msgstr "οι ειδοποιήσεις"
+
+#: tools/skaynex_doctor.py:163
+msgid "the lock screen"
+msgstr "η οθόνη κλειδώματος"
+
+#: tools/skaynex_doctor.py:166
+msgid "wallpapers with transitions (hyprpaper or swaybg also work)"
+msgstr "ταπετσαρίες με μεταβάσεις (λειτουργούν και τα hyprpaper ή swaybg)"
+
+#: tools/skaynex_doctor.py:169
+msgid "the glass top bar on GNOME"
+msgstr "η γυάλινη πάνω γραμμή στο GNOME"
+
+#: tools/skaynex_doctor.py:171
+msgid "blur behind the bar and the terminal on GNOME"
+msgstr "θόλωμα πίσω από τη γραμμή και το τερματικό στο GNOME"
+
+#: tools/skaynex_doctor.py:73
+msgid "unknown desktop"
+msgstr "άγνωστο περιβάλλον εργασίας"
+
+#: tools/skaynex_doctor.py:233
+msgid "(no supported desktop found)"
+msgstr "(δεν βρέθηκε υποστηριζόμενο περιβάλλον εργασίας)"
+
+#: tools/skaynex_doctor.py:213
+msgid "No Omarchy, Hyprland or GNOME found: Skaynex supports those three."
+msgstr "Δεν βρέθηκε Omarchy, Hyprland ή GNOME: το Skaynex υποστηρίζει αυτά τα τρία."
+
+#: tools/skaynex_doctor.py:72
+msgid "not the running session"
+msgstr "δεν είναι η τρέχουσα συνεδρία"
+
+#: tools/skaynex_doctor.py:218
+msgid "Everything Skaynex uses is here."
+msgstr "Υπάρχουν όλα όσα χρησιμοποιεί το Skaynex."
+
+#: tools/skaynex_doctor.py:224
+msgid "Install the missing packages:"
+msgstr "Εγκαταστήστε τα πακέτα που λείπουν:"
+
+#: tools/skaynex_doctor.py:201
+msgid "Install with: {command}"
+msgstr "Εγκατάσταση με: {command}"
+
+#: tools/skaynex_doctor.py:209
+msgid "Hyprland {version} is too old: Skaynex needs {minimum}+ (Lua config). Update Hyprland, or use GNOME."
+msgstr "Το Hyprland {version} είναι πολύ παλιό: το Skaynex χρειάζεται {minimum}+ (ρυθμίσεις σε Lua). Ενημερώστε το Hyprland ή χρησιμοποιήστε το GNOME."
+
+#: tools/skaynex_doctor.py:227
+msgid "{name}: not packaged here, see {url}"
+msgstr "{name}: δεν υπάρχει πακέτο εδώ, δείτε {url}"
+
+#: bin/skaynex:77
+msgid "Skaynex is not installed: run install.sh (Omarchy), install-hyprland.sh (Hyprland) or install-gnome.sh (GNOME)."
+msgstr "Το Skaynex δεν είναι εγκατεστημένο: εκτελέστε install.sh (Omarchy), install-hyprland.sh (Hyprland) ή install-gnome.sh (GNOME)."
+
+#: bin/skaynex:82
+msgid "this command is for Omarchy."
+msgstr "αυτή η εντολή είναι για το Omarchy."
+
+#: bin/skaynex:86
+#: bin/skaynex:228
+msgid "Python 3 is needed for this."
+msgstr "Για αυτό χρειάζεται Python 3."
+
+#: bin/skaynex:89
+msgid "Pillow is needed: sudo pacman -S python-pillow"
+msgstr "Χρειάζεται το Pillow: sudo pacman -S python-pillow"
+
+#: bin/skaynex:91
+msgid "Pillow is needed: sudo apt install python3-pil"
+msgstr "Χρειάζεται το Pillow: sudo apt install python3-pil"
+
+#: bin/skaynex:119
+msgid "Skaynex is not the active theme; try: skaynex accent crimson"
+msgstr "Το Skaynex δεν είναι το ενεργό θέμα· δοκιμάστε: skaynex accent crimson"
+
+#: bin/skaynex:185
+#, c-format
+msgid "%s is not built; run: skaynex rebuild"
+msgstr "%s: δεν έχει δημιουργηθεί· εκτελέστε: skaynex rebuild"
+
+#: bin/skaynex:223
+#, c-format
+msgid "No wallpaper tool found (swww, hyprpaper or swaybg); set %s yourself."
+msgstr "Δεν βρέθηκε εργαλείο ταπετσαρίας (swww, hyprpaper ή swaybg)· ορίστε μόνοι σας το %s."
+
+#: bin/skaynex:274
+msgid "Skaynex settings applied."
+msgstr "Οι ρυθμίσεις του Skaynex εφαρμόστηκαν."
+
+#: bin/skaynex:282
+msgid "Skaynex Settings needs PyGObject with libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+msgstr "Οι Ρυθμίσεις Skaynex χρειάζονται PyGObject με libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+
+#: bin/skaynex:307
+msgid "usage: skaynex set <glass|motion|gaps|corners|accent> <value>"
+msgstr "χρήση: skaynex set <glass|motion|gaps|corners|accent> <value>"
+
+#: bin/skaynex:329
+msgid "Skaynex is installed but not active. Try: skaynex accent crimson"
+msgstr "Το Skaynex είναι εγκατεστημένο αλλά όχι ενεργό. Δοκιμάστε: skaynex accent crimson"
+
+#: bin/skaynex:342
+#, c-format
+msgid "  more lights: %s"
+msgstr "  περισσότερα φώτα: %s"
+
+#: bin/skaynex:343
+msgid "  or any colour: skaynex accent \"#rrggbb\""
+msgstr "  ή οποιοδήποτε χρώμα: skaynex accent \"#rrggbb\""
+
+#: bin/skaynex:349
+#, c-format
+msgid "Building Skaynex in %s (wallpapers take a minute)…"
+msgstr "Δημιουργία Skaynex σε %s (οι ταπετσαρίες θέλουν ένα λεπτό)…"
+
+#: bin/skaynex:366
+#, c-format
+msgid "%s exists and is not Skaynex's"
+msgstr "Το %s υπάρχει ήδη και δεν ανήκει στο Skaynex"
+
+#: bin/skaynex:376
+#: bin/skaynex:391
+#, c-format
+msgid "Skaynex %s"
+msgstr "Skaynex %s"
+
+#: bin/skaynex:387
+msgid "Skaynex Custom"
+msgstr "Skaynex Προσαρμοσμένο"
+
+#: bin/skaynex:388
+#, c-format
+msgid "unknown accent '%s' (choose: %s, or a colour like \"#ff8800\")"
+msgstr "άγνωστο χρώμα έμφασης '%s' (επιλέξτε: %s ή ένα χρώμα όπως \"#ff8800\")"
+
+#: bin/skaynex:395
+msgid "usage: skaynex wallpaper new [scene] [--size WxH]"
+msgstr "χρήση: skaynex wallpaper new [scene] [--size WxH]"
+
+#: bin/skaynex:406
+msgid "size must look like 3840x2160"
+msgstr "το μέγεθος πρέπει να μοιάζει με 3840x2160"
+
+#: bin/skaynex:416
+#, c-format
+msgid "Rendering a new %s in %s…"
+msgstr "Σχεδίαση νέας σκηνής %s σε %s…"
+
+#: bin/skaynex:430
+#, c-format
+msgid "New wallpaper: %s"
+msgstr "Νέα ταπετσαρία: %s"
+
+#: bin/skaynex:444
+msgid "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+msgstr "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+
+#: bin/skaynex:451
+#, c-format
+msgid "VS Code (%s): Preferences > Color Theme > Skaynex"
+msgstr "VS Code (%s): Preferences > Color Theme > Skaynex"
+
+#: bin/skaynex:455
+#, c-format
+msgid "VS Code not found; to add the theme later: code --install-extension %s"
+msgstr "Το VS Code δεν βρέθηκε· για να προσθέσετε το θέμα αργότερα: code --install-extension %s"
+
+#: bin/skaynex:463
+msgid "this needs PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+msgstr "χρειάζεται PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+
+#: bin/skaynex:473
+msgid "usage: skaynex icons [build|remove]"
+msgstr "χρήση: skaynex icons [build|remove]"
+
+#: bin/skaynex:496
+msgid "gsettings not found"
+msgstr "δεν βρέθηκε το gsettings"
+
+#: bin/skaynex:536
+msgid "Frost is on GNOME for now; Omarchy and Hyprland stay night."
+msgstr "Το Frost υπάρχει προς το παρόν μόνο στο GNOME· τα Omarchy και Hyprland μένουν σε νύχτα."
+
+#: bin/skaynex:539
+msgid "Skaynex follows the system: Frost when it is light, night when it is dark."
+msgstr "Το Skaynex ακολουθεί το σύστημα: Frost όταν είναι φωτεινό, νύχτα όταν είναι σκοτεινό."
+
+#: bin/skaynex:540
+msgid "Skaynex stays night."
+msgstr "Το Skaynex μένει σε νύχτα."
+
+#: bin/skaynex:541
+msgid "Skaynex stays Frost."
+msgstr "Το Skaynex μένει σε Frost."
+
+#: bin/skaynex:547
+#, c-format
+msgid "mode: %s"
+msgstr "λειτουργία: %s"
+
+#: bin/skaynex:548
+msgid "usage: skaynex mode auto|night|frost"
+msgstr "χρήση: skaynex mode auto|night|frost"
+
+#: bin/skaynex:580
+#, c-format
+msgid "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick"
+msgstr "Δεν υπάρχει systemd: προσθέστε αντί γι' αυτό στο crontab:  */15 * * * * %s/bin/skaynex auto tick"
+
+#: bin/skaynex:583
+#, c-format
+msgid "Skaynex follows the time of day: %s"
+msgstr "Το Skaynex ακολουθεί την ώρα της ημέρας: %s"
+
+#: bin/skaynex:590
+msgid "Skaynex keeps the light you choose."
+msgstr "Το Skaynex κρατά το φως που επιλέγετε."
+
+#: bin/skaynex:594
+#, c-format
+msgid "auto: on (%s)"
+msgstr "auto: ενεργό (%s)"
+
+#: bin/skaynex:594
+msgid "auto: off"
+msgstr "auto: ανενεργό"
+
+#: bin/skaynex:596
+msgid "usage: skaynex auto on|off"
+msgstr "χρήση: skaynex auto on|off"
+
+#: bin/skaynex:625
+msgid "Skaynex bar applied. Undo with: skaynex bar reset"
+msgstr "Η γραμμή Skaynex εφαρμόστηκε. Αναίρεση με: skaynex bar reset"
+
+#: bin/skaynex:628
+msgid "no saved bar to restore"
+msgstr "δεν υπάρχει αποθηκευμένη γραμμή για επαναφορά"
+
+#: bin/skaynex:632
+msgid "Your previous bar is back."
+msgstr "Η προηγούμενη γραμμή σας επανήλθε."
+
+#: bin/skaynex:634
+msgid "usage: skaynex bar [reset]"
+msgstr "χρήση: skaynex bar [reset]"
+
+#: bin/skaynex:641
+msgid "Skaynex was installed from a package; update it with your package manager, then: skaynex apply"
+msgstr "Το Skaynex εγκαταστάθηκε από πακέτο· ενημερώστε το με τον διαχειριστή πακέτων και μετά: skaynex apply"
+
+#: bin/skaynex:657
+msgid "Skaynex is up to date."
+msgstr "Το Skaynex είναι ενημερωμένο."
+
+#: bin/skaynex:662
+msgid "install Python 3 first"
+msgstr "εγκαταστήστε πρώτα την Python 3"
+
+#: install.sh:58
+#: install-hyprland.sh:76
+#: install-gnome.sh:89
+#, c-format
+msgid "unknown accent '%s' (choose: %s)"
+msgstr "άγνωστο χρώμα έμφασης '%s' (επιλέξτε: %s)"
+
+#: install.sh:62
+#: install-hyprland.sh:100
+#: install-gnome.sh:93
+msgid "run this as your user, not root"
+msgstr "εκτελέστε το ως ο χρήστης σας, όχι ως root"
+
+#: install.sh:63
+msgid "Omarchy not found. Skaynex is an Omarchy theme: https://omarchy.org"
+msgstr "Δεν βρέθηκε το Omarchy. Το Skaynex είναι θέμα για το Omarchy: https://omarchy.org"
+
+#: install.sh:64
+#: install-hyprland.sh:102
+#: install-gnome.sh:97
+msgid "run this from a Skaynex checkout"
+msgstr "εκτελέστε το μέσα από ένα αντίγραφο του Skaynex"
+
+#: install.sh:76
+#, c-format
+msgid "moved existing %s to %s"
+msgstr "το υπάρχον %s μετακινήθηκε στο %s"
+
+#: install.sh:104
+#, c-format
+msgid "Built the four Skaynex themes from your settings and linked them into %s"
+msgstr "Τα τέσσερα θέματα Skaynex δημιουργήθηκαν από τις ρυθμίσεις σας και συνδέθηκαν στο %s"
+
+#: install.sh:110
+msgid "Python 3 not found: installed with default settings (skaynex set needs Python)"
+msgstr "Δεν βρέθηκε Python 3: εγκαταστάθηκε με τις προεπιλεγμένες ρυθμίσεις (το skaynex set χρειάζεται Python)"
+
+#: install.sh:118
+#, c-format
+msgid "Linked the Skaynex icon and cursor themes into %s"
+msgstr "Τα θέματα εικονιδίων και δείκτη του Skaynex συνδέθηκαν στο %s"
+
+#: install.sh:125
+#: install-hyprland.sh:237
+msgid "could not put your apps on Skaynex tiles (needs PyGObject); later: skaynex icons"
+msgstr "δεν ήταν δυνατή η τοποθέτηση των εφαρμογών σε πλακίδια Skaynex (χρειάζεται PyGObject)· αργότερα: skaynex icons"
+
+#: install.sh:126
+msgid "Installed the skaynex command, Skaynex Settings and the prompt hook"
+msgstr "Εγκαταστάθηκαν η εντολή skaynex, οι Ρυθμίσεις Skaynex και το άγκιστρο της γραμμής εντολών"
+
+#: install.sh:136
+#, c-format
+msgid "Switching to Skaynex %s"
+msgstr "Εναλλαγή σε Skaynex %s"
+
+#: install.sh:144
+msgid "Skaynex is installed."
+msgstr "Το Skaynex εγκαταστάθηκε."
+
+#: install.sh:145
+#: install-gnome.sh:409
+msgid "switch accent (crimson, ice, emerald, violet)"
+msgstr "αλλαγή χρώματος έμφασης (crimson, ice, emerald, violet)"
+
+#: install.sh:146
+#: install-gnome.sh:410
+msgid "cycle accents"
+msgstr "κυκλική εναλλαγή χρωμάτων έμφασης"
+
+#: install.sh:147
+msgid "glass bar and Skaynex clock"
+msgstr "γυάλινη γραμμή και ρολόι Skaynex"
+
+#: install.sh:148
+msgid "next wallpaper (Omarchy)"
+msgstr "επόμενη ταπετσαρία (Omarchy)"
+
+#: install.sh:149
+msgid "remove Skaynex and go back to your previous theme"
+msgstr "αφαίρεση του Skaynex και επιστροφή στο προηγούμενο θέμα"
+
+#: install.sh:152
+msgid "~/.local/bin is not on your PATH; open a new terminal or add it to use 'skaynex'."
+msgstr "Το ~/.local/bin δεν είναι στο PATH· ανοίξτε νέο τερματικό ή προσθέστε το για να χρησιμοποιήσετε το 'skaynex'."
+
+#: install-hyprland.sh:101
+msgid "Python 3 is needed (see: skaynex doctor)"
+msgstr "Χρειάζεται Python 3 (δείτε: skaynex doctor)"
+
+#: install-hyprland.sh:106
+#, c-format
+msgid "Hyprland not found; installing anyway (it needs Hyprland %s+ to take effect)"
+msgstr "Δεν βρέθηκε το Hyprland· η εγκατάσταση συνεχίζεται (χρειάζεται Hyprland %s+ για να λειτουργήσει)"
+
+#: install-hyprland.sh:108
+#, c-format
+msgid "Hyprland %s found; Skaynex needs %s or newer (Lua config). Update Hyprland first."
+msgstr "Βρέθηκε Hyprland %s· το Skaynex χρειάζεται %s ή νεότερο (ρυθμίσεις σε Lua). Ενημερώστε πρώτα το Hyprland."
+
+#: install-hyprland.sh:111
+#, c-format
+msgid "~/.config/hypr/hyprland.lua not found: Hyprland %s+ reads its config from there"
+msgstr "Δεν βρέθηκε το ~/.config/hypr/hyprland.lua: το Hyprland %s+ διαβάζει τις ρυθμίσεις του από εκεί"
+
+#: install-hyprland.sh:115
+#, c-format
+msgid "%s is not installed; its Skaynex config is installed for when it is (see: skaynex doctor)"
+msgstr "Το %s δεν είναι εγκατεστημένο· οι ρυθμίσεις Skaynex του εγκαταστάθηκαν για όταν θα είναι (δείτε: skaynex doctor)"
+
+#: install-hyprland.sh:124
+#, c-format
+msgid "Saving your current setup to %s"
+msgstr "Αποθήκευση της τρέχουσας διαμόρφωσης στο %s"
+
+#: install-hyprland.sh:202
+#, c-format
+msgid "alacritty.toml already imports files; add \"%s/alacritty.toml\" to general.import yourself"
+msgstr "Το alacritty.toml εισάγει ήδη αρχεία· προσθέστε μόνοι σας το \"%s/alacritty.toml\" στο general.import"
+
+#: install-hyprland.sh:218
+#: install-gnome.sh:385
+msgid "Building the four Skaynex accents from your settings"
+msgstr "Δημιουργία των τεσσάρων χρωμάτων έμφασης Skaynex από τις ρυθμίσεις σας"
+
+#: install-hyprland.sh:231
+msgid "Wiring Hyprland, the bar, launcher, notifications, lock screen and terminals"
+msgstr "Σύνδεση του Hyprland, της γραμμής, του εκκινητή, των ειδοποιήσεων, της οθόνης κλειδώματος και των τερματικών"
+
+#: install-hyprland.sh:242
+msgid "Skaynex is installed for Hyprland."
+msgstr "Το Skaynex εγκαταστάθηκε για το Hyprland."
+
+#: install-hyprland.sh:243
+msgid "switch accent, or any colour: skaynex accent \"#ff8800\""
+msgstr "αλλαγή χρώματος έμφασης ή οποιοδήποτε χρώμα: skaynex accent \"#ff8800\""
+
+#: install-hyprland.sh:244
+msgid "glass, motion, gaps, corners (or: skaynex app)"
+msgstr "γυαλί, κίνηση, κενά, γωνίες (ή: skaynex app)"
+
+#: install-hyprland.sh:245
+msgid "a never-seen wallpaper"
+msgstr "μια ταπετσαρία που δεν έχετε ξαναδεί"
+
+#: install-hyprland.sh:246
+msgid "check what is missing on this system"
+msgstr "έλεγχος του τι λείπει σε αυτό το σύστημα"
+
+#: install-hyprland.sh:247
+msgid "put your previous setup back"
+msgstr "επαναφορά της προηγούμενης διαμόρφωσης"
+
+#: install-hyprland.sh:249
+msgid "Restart Waybar and mako (or log out and in) if they were not running."
+msgstr "Επανεκκινήστε τα Waybar και mako (ή αποσυνδεθείτε και συνδεθείτε ξανά) αν δεν εκτελούνταν."
+
+#: install-gnome.sh:82
+#, c-format
+msgid "%s is not a Skaynex package"
+msgstr "Το %s δεν είναι πακέτο Skaynex"
+
+#: install-gnome.sh:94
+msgid "dconf not found; this installer is for GNOME"
+msgstr "δεν βρέθηκε το dconf· αυτό το πρόγραμμα εγκατάστασης είναι για το GNOME"
+
+#: install-gnome.sh:95
+msgid "Python 3 is needed (sudo apt install python3)"
+msgstr "Χρειάζεται Python 3 (sudo apt install python3)"
+
+#: install-gnome.sh:96
+msgid "this does not look like a GNOME session; continuing anyway"
+msgstr "δεν μοιάζει με συνεδρία GNOME· συνέχεια παρ' όλα αυτά"
+
+#: install-gnome.sh:121
+#, c-format
+msgid "Saving your current look to %s"
+msgstr "Αποθήκευση της τρέχουσας εμφάνισης στο %s"
+
+#: install-gnome.sh:250
+#, c-format
+msgid "keeping your own %s/%s"
+msgstr "διατηρείται το δικό σας %s/%s"
+
+#: install-gnome.sh:324
+msgid "Shaping the top bar into a floating pane of glass"
+msgstr "Η πάνω γραμμή γίνεται ένα αιωρούμενο γυάλινο πλαίσιο"
+
+#: install-gnome.sh:393
+msgid "Installing your custom accent"
+msgstr "Εγκατάσταση του προσαρμοσμένου χρώματος έμφασης"
+
+#: install-gnome.sh:399
+msgid "could not put your apps on Skaynex tiles (needs PyGObject)"
+msgstr "δεν ήταν δυνατή η τοποθέτηση των εφαρμογών σε πλακίδια Skaynex (χρειάζεται PyGObject)"
+
+#: install-gnome.sh:404
+msgid "could not start the day/night watcher"
+msgstr "δεν ήταν δυνατή η εκκίνηση της παρακολούθησης μέρας/νύχτας"
+
+#: install-gnome.sh:408
+msgid "Skaynex is installed for GNOME."
+msgstr "Το Skaynex εγκαταστάθηκε για το GNOME."
+
+#: install-gnome.sh:411
+msgid "Frost by day, night after dark (or: night, frost)"
+msgstr "Frost τη μέρα, νύχτα μετά το σούρουπο (ή: night, frost)"
+
+#: install-gnome.sh:412
+msgid "back to the look you had before"
+msgstr "επιστροφή στην εμφάνιση που είχατε πριν"
+
+#: install-gnome.sh:414
+msgid "Close every GNOME Terminal window and open a new one, and reopen other apps: they read fonts and styles only when they start."
+msgstr "Κλείστε όλα τα παράθυρα του GNOME Terminal και ανοίξτε ένα νέο, και ανοίξτε ξανά τις άλλες εφαρμογές: διαβάζουν γραμματοσειρές και στιλ μόνο κατά την εκκίνηση."
+
+#: install-gnome.sh:416
+#, c-format
+msgid "%s is not installed; the prompt icons need it."
+msgstr "Το %s δεν είναι εγκατεστημένο· το χρειάζονται τα εικονίδια της γραμμής εντολών."
+
+#: install-plymouth.sh:28
+msgid "Plymouth is not installed on this system."
+msgstr "Το Plymouth δεν είναι εγκατεστημένο σε αυτό το σύστημα."
+
+#: install-plymouth.sh:30
+msgid "Omarchy already themes its boot splash from Skaynex's colours; nothing to do."
+msgstr "Το Omarchy ήδη προσαρμόζει την οθόνη εκκίνησης στα χρώματα του Skaynex· δεν χρειάζεται κάτι."
+
+#: install-plymouth.sh:53
+msgid "Install the splash first."
+msgstr "Εγκαταστήστε πρώτα την οθόνη εκκίνησης."
+
+#: install-plymouth.sh:54
+msgid "Showing the splash for 8 seconds on a spare virtual console (press nothing)…"
+msgstr "Εμφάνιση της οθόνης εκκίνησης για 8 δευτερόλεπτα σε μια ελεύθερη εικονική κονσόλα (μην πατήσετε τίποτα)…"
+
+#: install-plymouth.sh:64
+msgid "Done. If you saw the planet and the password box, it is safe to reboot."
+msgstr "Έγινε. Αν είδατε τον πλανήτη και το πλαίσιο κωδικού, μπορείτε να κάνετε επανεκκίνηση με ασφάλεια."
+
+#: install-plymouth.sh:69
+msgid "No previous splash saved."
+msgstr "Δεν υπάρχει αποθηκευμένη προηγούμενη οθόνη εκκίνησης."
+
+#: install-plymouth.sh:76
+msgid "Done."
+msgstr "Έγινε."
+
+#: install-plymouth.sh:81
+#, c-format
+msgid "unknown light '%s' (crimson, ice, emerald, violet)"
+msgstr "άγνωστο φως '%s' (crimson, ice, emerald, violet)"
+
+#: install-plymouth.sh:83
+#, c-format
+msgid "This copies the Skaynex %s splash to %s, makes it the default and rebuilds the initramfs."
+msgstr "Η οθόνη εκκίνησης Skaynex %s θα αντιγραφεί στο %s, θα γίνει προεπιλογή και το initramfs θα δημιουργηθεί ξανά."
+
+#: install-plymouth.sh:91
+msgid "Skaynex splash installed. Check it with ./install-plymouth.sh --preview; undo with --remove."
+msgstr "Η οθόνη εκκίνησης Skaynex εγκαταστάθηκε. Ελέγξτε τη με ./install-plymouth.sh --preview· αναίρεση με --remove."
+
+#: uninstall.sh:26
+#, c-format
+msgid "Switching back to %s"
+msgstr "Επιστροφή σε %s"
+
+#: uninstall.sh:59
+#, c-format
+msgid "Skaynex removed. Backups, if any, are in %s/backup"
+msgstr "Το Skaynex αφαιρέθηκε. Τα αντίγραφα ασφαλείας, αν υπάρχουν, βρίσκονται στο %s/backup"
+
+#: uninstall-hyprland.sh:21
+msgid "Removing the lines Skaynex added"
+msgstr "Αφαίρεση των γραμμών που πρόσθεσε το Skaynex"
+
+#: uninstall-hyprland.sh:30
+msgid "Restoring your files"
+msgstr "Επαναφορά των αρχείων σας"
+
+#: uninstall-hyprland.sh:68
+msgid "Skaynex removed. Restart Waybar and mako if they look unchanged."
+msgstr "Το Skaynex αφαιρέθηκε. Επανεκκινήστε τα Waybar και mako αν δεν φαίνονται αλλαγμένα."
+
+#: uninstall-gnome.sh:28
+msgid "Restoring GNOME settings"
+msgstr "Επαναφορά ρυθμίσεων GNOME"
+
+#: uninstall-gnome.sh:36
+msgid "Restoring GTK and fastfetch files"
+msgstr "Επαναφορά αρχείων GTK και fastfetch"
+
+#: uninstall-gnome.sh:73
+msgid "Skaynex removed. Close all GNOME Terminal windows and reopen apps to see your old look."
+msgstr "Το Skaynex αφαιρέθηκε. Κλείστε όλα τα παράθυρα του GNOME Terminal και ανοίξτε ξανά τις εφαρμογές για να δείτε την παλιά εμφάνιση."
+
+#: bin/skaynex:2
+msgid ""
+"skaynex: Skaynex on Omarchy, on Hyprland without Omarchy, or on GNOME.\n"
+"\n"
+"  skaynex                          show the active accent\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             more lights, built on demand: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         any colour: builds and applies Skaynex in it\n"
+"  skaynex accent next              cycle the built-in accents\n"
+"  skaynex list                     list the accents\n"
+"  skaynex wallpaper new [scene]    a new variation of the scenes, never seen before\n"
+"                                   (scene: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      open Skaynex Settings (the same, with a window)\n"
+"  skaynex settings                 show your settings (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         glass: off, soft, balanced, strong\n"
+"  skaynex set motion calm          motion: lively, calm, off\n"
+"  skaynex set gaps wide            gaps: compact, normal, wide\n"
+"  skaynex set corners 18           corners: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost by day and night after dark (auto), or one always\n"
+"  skaynex apply                    rebuild and re-apply after editing the file by hand\n"
+"  skaynex editors                  Neovim, btop and VS Code themes in every light\n"
+"  skaynex icons                    put every installed app on a Skaynex tile (after installing apps)\n"
+"  skaynex auto on | off            change light with the time of day (schedule in the config)\n"
+"  skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back\n"
+"  skaynex update                   pull the latest Skaynex and re-apply it\n"
+"  skaynex doctor                   what this system still needs, with the install command\n"
+"  skaynex setup                    install for the desktop you are running (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     this text"
+msgstr ""
+"skaynex: Skaynex στο Omarchy, στο Hyprland χωρίς Omarchy ή στο GNOME.\n"
+"\n"
+"  skaynex                          εμφάνιση του ενεργού χρώματος έμφασης\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             περισσότερα φώτα, κατ' απαίτηση: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         οποιοδήποτε χρώμα: δημιουργεί και εφαρμόζει το Skaynex σε αυτό\n"
+"  skaynex accent next              κυκλική εναλλαγή των ενσωματωμένων χρωμάτων\n"
+"  skaynex list                     λίστα των χρωμάτων έμφασης\n"
+"  skaynex wallpaper new [scene]    μια νέα, πρωτόγνωρη παραλλαγή των σκηνών\n"
+"                                   (scene: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      άνοιγμα των Ρυθμίσεων Skaynex (το ίδιο, σε παράθυρο)\n"
+"  skaynex settings                 εμφάνιση των ρυθμίσεών σας (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         γυαλί: off, soft, balanced, strong\n"
+"  skaynex set motion calm          κίνηση: lively, calm, off\n"
+"  skaynex set gaps wide            κενά: compact, normal, wide\n"
+"  skaynex set corners 18           γωνίες: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost τη μέρα, νύχτα μετά το σούρουπο (auto) ή πάντα ένα\n"
+"  skaynex apply                    νέα δημιουργία και εφαρμογή μετά από χειροκίνητη επεξεργασία\n"
+"  skaynex editors                  θέματα Neovim, btop και VS Code σε κάθε φως\n"
+"  skaynex icons                    κάθε εγκατεστημένη εφαρμογή σε πλακίδιο Skaynex (μετά από εγκαταστάσεις)\n"
+"  skaynex auto on | off            αλλαγή φωτός με την ώρα της ημέρας (πρόγραμμα στις ρυθμίσεις)\n"
+"  skaynex bar | bar reset          Omarchy: έτοιμη γυάλινη γραμμή ή επαναφορά της δικής σας\n"
+"  skaynex update                   λήψη του νεότερου Skaynex και νέα εφαρμογή του\n"
+"  skaynex doctor                   τι χρειάζεται ακόμη το σύστημα, με την εντολή εγκατάστασης\n"
+"  skaynex setup                    εγκατάσταση για το τρέχον περιβάλλον (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     αυτό το κείμενο"
+
+#: bin/skaynex (launcher entry)
+msgid "Skaynex Settings"
+msgstr "Ρυθμίσεις Skaynex"
+
+#: bin/skaynex (launcher entry)
+msgid "Accent, glass, motion, corners and wallpapers"
+msgstr "Χρώμα έμφασης, γυαλί, κίνηση, γωνίες και ταπετσαρίες"

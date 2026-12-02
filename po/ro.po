@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: skaynex\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ro\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
+""
+
+#: tools/skaynex_settings.py:36
+msgid "Off"
+msgstr "Oprit"
+
+#: tools/skaynex_settings.py:36
+msgid "Soft"
+msgstr "Discret"
+
+#: tools/skaynex_settings.py:36
+#: tools/skaynex_settings.py:53
+msgid "Balanced"
+msgstr "Echilibrat"
+
+#: tools/skaynex_settings.py:36
+msgid "Strong"
+msgstr "Intens"
+
+#: tools/skaynex_settings.py:37
+msgid "Lively"
+msgstr "Vioi"
+
+#: tools/skaynex_settings.py:37
+msgid "Calm"
+msgstr "Calm"
+
+#: tools/skaynex_settings.py:38
+msgid "Compact"
+msgstr "Compact"
+
+#: tools/skaynex_settings.py:38
+msgid "Normal"
+msgstr "Normal"
+
+#: tools/skaynex_settings.py:38
+msgid "Wide"
+msgstr "Larg"
+
+#: tools/skaynex_settings.py:39
+msgid "Follow the system"
+msgstr "Ca sistemul"
+
+#: tools/skaynex_settings.py:39
+msgid "Night"
+msgstr "Noapte"
+
+#: tools/skaynex_settings.py:39
+msgid "Frost"
+msgstr "Frost"
+
+#: tools/skaynex_settings.py:40
+msgid "Any"
+msgstr "Oricare"
+
+#: tools/skaynex_settings.py:43
+msgid "Solid surfaces, no blur"
+msgstr "Suprafețe opace, fără estompare"
+
+#: tools/skaynex_settings.py:44
+msgid "A light frost"
+msgstr "Un îngheț ușor"
+
+#: tools/skaynex_settings.py:45
+msgid "Frosted glass, as designed"
+msgstr "Sticlă mată, așa cum a fost gândită"
+
+#: tools/skaynex_settings.py:46
+msgid "Deep glass, most see-through"
+msgstr "Sticlă adâncă, cea mai transparentă"
+
+#: tools/skaynex_settings.py:49
+msgid "Windows rise with a little bounce"
+msgstr "Ferestrele apar cu un mic salt"
+
+#: tools/skaynex_settings.py:50
+msgid "Slower, gentler transitions"
+msgstr "Tranziții mai lente și mai blânde"
+
+#: tools/skaynex_settings.py:51
+msgid "No animation"
+msgstr "Fără animații"
+
+#: tools/skaynex_settings.py:53
+msgid "Tight"
+msgstr "Strâns"
+
+#: tools/skaynex_settings.py:53
+msgid "Airy"
+msgstr "Aerisit"
+
+#: tools/skaynex_settings.py:55
+msgid "Frost while the system is light, night while it is dark"
+msgstr "Frost cât sistemul e luminos, noapte cât e întunecat"
+
+#: tools/skaynex_settings.py:56
+msgid "Always night"
+msgstr "Mereu noapte"
+
+#: tools/skaynex_settings.py:57
+msgid "Always Frost, Skaynex by day"
+msgstr "Mereu Frost, Skaynex de zi"
+
+#: tools/skaynex_settings.py:198
+msgid "Corner radius"
+msgstr "Rotunjirea colțurilor"
+
+#: tools/skaynex_settings.py:199
+msgid "Windows, bar and menus share it"
+msgstr "Comună ferestrelor, barei și meniurilor"
+
+#: tools/skaynex_settings.py:282
+msgid "New wallpaper"
+msgstr "Fundal nou"
+
+#: tools/skaynex_settings.py:142
+msgid "Light"
+msgstr "Lumină"
+
+#: tools/skaynex_settings.py:142
+msgid "The one colour of Skaynex: rims, focus, selection"
+msgstr "Singura culoare din Skaynex: margini, focalizare, selecție"
+
+#: tools/skaynex_settings.py:143
+msgid "Accent"
+msgstr "Accent"
+
+#: tools/skaynex_settings.py:153
+msgid "Any colour…"
+msgstr "Orice culoare…"
+
+#: tools/skaynex_settings.py:160
+msgid "More lights"
+msgstr "Mai multe lumini"
+
+#: tools/skaynex_settings.py:160
+msgid "Built for you on demand"
+msgstr "Create pentru tine la cerere"
+
+#: tools/skaynex_settings.py:171
+msgid "Follow the time of day"
+msgstr "Urmează ora din zi"
+
+#: tools/skaynex_settings.py:183
+msgid "Night and day"
+msgstr "Noapte și zi"
+
+#: tools/skaynex_settings.py:184
+msgid "Frost is Skaynex by day, on frosted white (GNOME)"
+msgstr "Frost este Skaynex de zi, pe alb mat (GNOME)"
+
+#: tools/skaynex_settings.py:185
+msgid "Mode"
+msgstr "Mod"
+
+#: tools/skaynex_settings.py:189
+msgid "Glass and motion"
+msgstr "Sticlă și animații"
+
+#: tools/skaynex_settings.py:190
+msgid "Glass"
+msgstr "Sticlă"
+
+#: tools/skaynex_settings.py:191
+msgid "Motion"
+msgstr "Animații"
+
+#: tools/skaynex_settings.py:195
+msgid "Layout"
+msgstr "Aranjare"
+
+#: tools/skaynex_settings.py:195
+msgid "Omarchy uses gaps; both desktops use corners"
+msgstr "Omarchy folosește spațiile; ambele desktopuri folosesc colțurile"
+
+#: tools/skaynex_settings.py:196
+msgid "Gaps between windows"
+msgstr "Spațiu între ferestre"
+
+#: tools/skaynex_settings.py:206
+msgid "Wallpaper"
+msgstr "Fundal"
+
+#: tools/skaynex_settings.py:207
+msgid "Every variation is new, drawn for you in your light"
+msgstr "Fiecare variantă e nouă, desenată pentru tine în lumina ta"
+
+#: tools/skaynex_settings.py:208
+msgid "Scene"
+msgstr "Scenă"
+
+#: tools/skaynex_settings.py:210
+msgid "New variation"
+msgstr "Variantă nouă"
+
+#: tools/skaynex_settings.py:210
+msgid "Takes a few seconds"
+msgstr "Durează câteva secunde"
+
+#: tools/skaynex_settings.py:211
+msgid "Create"
+msgstr "Creează"
+
+#: tools/skaynex_settings.py:233
+msgid "Skaynex follows the time of day"
+msgstr "Skaynex urmează ora din zi"
+
+#: tools/skaynex_settings.py:235
+msgid "Skaynex keeps the light you choose"
+msgstr "Skaynex păstrează lumina aleasă"
+
+#: tools/skaynex_settings.py:243
+msgid "Choose your light"
+msgstr "Alege-ți lumina"
+
+#: tools/skaynex_settings.py:261
+msgid "{setting}: {value}"
+msgstr "{setting}: {value}"
+
+#: tools/skaynex_settings.py:97
+msgid "Something went wrong"
+msgstr "Ceva nu a mers bine"
+
+#: tools/skaynex_settings.py:229
+#: tools/skaynex_settings.py:240
+msgid "Skaynex {light}"
+msgstr "Skaynex {light}"
+
+#: tools/skaynex_settings.py:239
+msgid "Building Skaynex {light}…"
+msgstr "Se construiește Skaynex {light}…"
+
+#: tools/skaynex_settings.py:253
+msgid "Building Skaynex in {colour}…"
+msgstr "Se construiește Skaynex în {colour}…"
+
+#: tools/skaynex_settings.py:254
+msgid "Skaynex in {colour}"
+msgstr "Skaynex în {colour}"
+
+#: tools/skaynex_settings.py:276
+msgid "Corners: {value}"
+msgstr "Colțuri: {value}"
+
+#: tools/skaynex_settings.py:299
+msgid "Could not apply: {message}"
+msgstr "Nu s-a putut aplica: {message}"
+
+#: tools/skaynex_doctor.py:140
+msgid "builds themes from your settings"
+msgstr "construiește temele din setările tale"
+
+#: tools/skaynex_doctor.py:142
+msgid "custom colours and new wallpapers"
+msgstr "culori personalizate și fundaluri noi"
+
+#: tools/skaynex_doctor.py:144
+msgid "the Skaynex Settings window"
+msgstr "fereastra Setări Skaynex"
+
+#: tools/skaynex_doctor.py:147
+msgid "the prompt, bar and greeting icons"
+msgstr "pictogramele pentru prompt, bară și salut"
+
+#: tools/skaynex_doctor.py:150
+msgid "the Skaynex prompt (Omarchy and Hyprland)"
+msgstr "promptul Skaynex (Omarchy și Hyprland)"
+
+#: tools/skaynex_doctor.py:153
+msgid "the greeting"
+msgstr "salutul"
+
+#: tools/skaynex_doctor.py:157
+msgid "the glass bar"
+msgstr "bara de sticlă"
+
+#: tools/skaynex_doctor.py:159
+msgid "the launcher (rofi 1.7.6+ or 2.x, with Wayland)"
+msgstr "lansatorul (rofi 1.7.6+ sau 2.x, cu Wayland)"
+
+#: tools/skaynex_doctor.py:161
+msgid "notifications"
+msgstr "notificările"
+
+#: tools/skaynex_doctor.py:163
+msgid "the lock screen"
+msgstr "ecranul de blocare"
+
+#: tools/skaynex_doctor.py:166
+msgid "wallpapers with transitions (hyprpaper or swaybg also work)"
+msgstr "fundaluri cu tranziții (merg și hyprpaper sau swaybg)"
+
+#: tools/skaynex_doctor.py:169
+msgid "the glass top bar on GNOME"
+msgstr "bara de sus din sticlă în GNOME"
+
+#: tools/skaynex_doctor.py:171
+msgid "blur behind the bar and the terminal on GNOME"
+msgstr "estompare în spatele barei și a terminalului în GNOME"
+
+#: tools/skaynex_doctor.py:73
+msgid "unknown desktop"
+msgstr "desktop necunoscut"
+
+#: tools/skaynex_doctor.py:233
+msgid "(no supported desktop found)"
+msgstr "(nu s-a găsit niciun desktop compatibil)"
+
+#: tools/skaynex_doctor.py:213
+msgid "No Omarchy, Hyprland or GNOME found: Skaynex supports those three."
+msgstr "Nu s-a găsit Omarchy, Hyprland sau GNOME: Skaynex le suportă doar pe acestea trei."
+
+#: tools/skaynex_doctor.py:72
+msgid "not the running session"
+msgstr "nu este sesiunea curentă"
+
+#: tools/skaynex_doctor.py:218
+msgid "Everything Skaynex uses is here."
+msgstr "Tot ce folosește Skaynex este aici."
+
+#: tools/skaynex_doctor.py:224
+msgid "Install the missing packages:"
+msgstr "Instalează pachetele lipsă:"
+
+#: tools/skaynex_doctor.py:201
+msgid "Install with: {command}"
+msgstr "Instalează cu: {command}"
+
+#: tools/skaynex_doctor.py:209
+msgid "Hyprland {version} is too old: Skaynex needs {minimum}+ (Lua config). Update Hyprland, or use GNOME."
+msgstr "Hyprland {version} este prea vechi: Skaynex are nevoie de {minimum}+ (configurare Lua). Actualizează Hyprland sau folosește GNOME."
+
+#: tools/skaynex_doctor.py:227
+msgid "{name}: not packaged here, see {url}"
+msgstr "{name}: nu există pachet aici, vezi {url}"
+
+#: bin/skaynex:77
+msgid "Skaynex is not installed: run install.sh (Omarchy), install-hyprland.sh (Hyprland) or install-gnome.sh (GNOME)."
+msgstr "Skaynex nu este instalat: rulează install.sh (Omarchy), install-hyprland.sh (Hyprland) sau install-gnome.sh (GNOME)."
+
+#: bin/skaynex:82
+msgid "this command is for Omarchy."
+msgstr "această comandă este pentru Omarchy."
+
+#: bin/skaynex:86
+#: bin/skaynex:228
+msgid "Python 3 is needed for this."
+msgstr "Pentru asta este nevoie de Python 3."
+
+#: bin/skaynex:89
+msgid "Pillow is needed: sudo pacman -S python-pillow"
+msgstr "Este nevoie de Pillow: sudo pacman -S python-pillow"
+
+#: bin/skaynex:91
+msgid "Pillow is needed: sudo apt install python3-pil"
+msgstr "Este nevoie de Pillow: sudo apt install python3-pil"
+
+#: bin/skaynex:119
+msgid "Skaynex is not the active theme; try: skaynex accent crimson"
+msgstr "Skaynex nu este tema activă; încearcă: skaynex accent crimson"
+
+#: bin/skaynex:185
+#, c-format
+msgid "%s is not built; run: skaynex rebuild"
+msgstr "%s nu este construit; rulează: skaynex rebuild"
+
+#: bin/skaynex:223
+#, c-format
+msgid "No wallpaper tool found (swww, hyprpaper or swaybg); set %s yourself."
+msgstr "Nu s-a găsit niciun utilitar pentru fundal (swww, hyprpaper sau swaybg); setează %s manual."
+
+#: bin/skaynex:274
+msgid "Skaynex settings applied."
+msgstr "Setările Skaynex au fost aplicate."
+
+#: bin/skaynex:282
+msgid "Skaynex Settings needs PyGObject with libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+msgstr "Setări Skaynex are nevoie de PyGObject cu libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+
+#: bin/skaynex:307
+msgid "usage: skaynex set <glass|motion|gaps|corners|accent> <value>"
+msgstr "utilizare: skaynex set <glass|motion|gaps|corners|accent> <value>"
+
+#: bin/skaynex:329
+msgid "Skaynex is installed but not active. Try: skaynex accent crimson"
+msgstr "Skaynex este instalat, dar nu este activ. Încearcă: skaynex accent crimson"
+
+#: bin/skaynex:342
+#, c-format
+msgid "  more lights: %s"
+msgstr "  mai multe lumini: %s"
+
+#: bin/skaynex:343
+msgid "  or any colour: skaynex accent \"#rrggbb\""
+msgstr "  sau orice culoare: skaynex accent \"#rrggbb\""
+
+#: bin/skaynex:349
+#, c-format
+msgid "Building Skaynex in %s (wallpapers take a minute)…"
+msgstr "Se construiește Skaynex în %s (fundalurile durează un minut)…"
+
+#: bin/skaynex:366
+#, c-format
+msgid "%s exists and is not Skaynex's"
+msgstr "%s există și nu aparține Skaynex"
+
+#: bin/skaynex:376
+#: bin/skaynex:391
+#, c-format
+msgid "Skaynex %s"
+msgstr "Skaynex %s"
+
+#: bin/skaynex:387
+msgid "Skaynex Custom"
+msgstr "Skaynex personalizat"
+
+#: bin/skaynex:388
+#, c-format
+msgid "unknown accent '%s' (choose: %s, or a colour like \"#ff8800\")"
+msgstr "accent necunoscut '%s' (alege: %s sau o culoare precum \"#ff8800\")"
+
+#: bin/skaynex:395
+msgid "usage: skaynex wallpaper new [scene] [--size WxH]"
+msgstr "utilizare: skaynex wallpaper new [scene] [--size WxH]"
+
+#: bin/skaynex:406
+msgid "size must look like 3840x2160"
+msgstr "dimensiunea trebuie să arate ca 3840x2160"
+
+#: bin/skaynex:416
+#, c-format
+msgid "Rendering a new %s in %s…"
+msgstr "Se desenează o nouă scenă %s în %s…"
+
+#: bin/skaynex:430
+#, c-format
+msgid "New wallpaper: %s"
+msgstr "Fundal nou: %s"
+
+#: bin/skaynex:444
+msgid "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+msgstr "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+
+#: bin/skaynex:451
+#, c-format
+msgid "VS Code (%s): Preferences > Color Theme > Skaynex"
+msgstr "VS Code (%s): Preferences > Color Theme > Skaynex"
+
+#: bin/skaynex:455
+#, c-format
+msgid "VS Code not found; to add the theme later: code --install-extension %s"
+msgstr "VS Code nu a fost găsit; pentru a adăuga tema mai târziu: code --install-extension %s"
+
+#: bin/skaynex:463
+msgid "this needs PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+msgstr "este nevoie de PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+
+#: bin/skaynex:473
+msgid "usage: skaynex icons [build|remove]"
+msgstr "utilizare: skaynex icons [build|remove]"
+
+#: bin/skaynex:496
+msgid "gsettings not found"
+msgstr "gsettings nu a fost găsit"
+
+#: bin/skaynex:536
+msgid "Frost is on GNOME for now; Omarchy and Hyprland stay night."
+msgstr "Deocamdată Frost există doar în GNOME; Omarchy și Hyprland rămân pe noapte."
+
+#: bin/skaynex:539
+msgid "Skaynex follows the system: Frost when it is light, night when it is dark."
+msgstr "Skaynex urmează sistemul: Frost când e luminos, noapte când e întunecat."
+
+#: bin/skaynex:540
+msgid "Skaynex stays night."
+msgstr "Skaynex rămâne pe noapte."
+
+#: bin/skaynex:541
+msgid "Skaynex stays Frost."
+msgstr "Skaynex rămâne pe Frost."
+
+#: bin/skaynex:547
+#, c-format
+msgid "mode: %s"
+msgstr "mod: %s"
+
+#: bin/skaynex:548
+msgid "usage: skaynex mode auto|night|frost"
+msgstr "utilizare: skaynex mode auto|night|frost"
+
+#: bin/skaynex:580
+#, c-format
+msgid "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick"
+msgstr "Fără systemd: adaugă în schimb asta în crontab:  */15 * * * * %s/bin/skaynex auto tick"
+
+#: bin/skaynex:583
+#, c-format
+msgid "Skaynex follows the time of day: %s"
+msgstr "Skaynex urmează ora din zi: %s"
+
+#: bin/skaynex:590
+msgid "Skaynex keeps the light you choose."
+msgstr "Skaynex păstrează lumina aleasă."
+
+#: bin/skaynex:594
+#, c-format
+msgid "auto: on (%s)"
+msgstr "auto: pornit (%s)"
+
+#: bin/skaynex:594
+msgid "auto: off"
+msgstr "auto: oprit"
+
+#: bin/skaynex:596
+msgid "usage: skaynex auto on|off"
+msgstr "utilizare: skaynex auto on|off"
+
+#: bin/skaynex:625
+msgid "Skaynex bar applied. Undo with: skaynex bar reset"
+msgstr "Bara Skaynex a fost aplicată. Anulează cu: skaynex bar reset"
+
+#: bin/skaynex:628
+msgid "no saved bar to restore"
+msgstr "nu există nicio bară salvată de restaurat"
+
+#: bin/skaynex:632
+msgid "Your previous bar is back."
+msgstr "Bara anterioară a revenit."
+
+#: bin/skaynex:634
+msgid "usage: skaynex bar [reset]"
+msgstr "utilizare: skaynex bar [reset]"
+
+#: bin/skaynex:641
+msgid "Skaynex was installed from a package; update it with your package manager, then: skaynex apply"
+msgstr "Skaynex a fost instalat dintr-un pachet; actualizează-l cu managerul de pachete, apoi: skaynex apply"
+
+#: bin/skaynex:657
+msgid "Skaynex is up to date."
+msgstr "Skaynex este la zi."
+
+#: bin/skaynex:662
+msgid "install Python 3 first"
+msgstr "instalează mai întâi Python 3"
+
+#: install.sh:58
+#: install-hyprland.sh:76
+#: install-gnome.sh:89
+#, c-format
+msgid "unknown accent '%s' (choose: %s)"
+msgstr "accent necunoscut '%s' (alege: %s)"
+
+#: install.sh:62
+#: install-hyprland.sh:100
+#: install-gnome.sh:93
+msgid "run this as your user, not root"
+msgstr "rulează asta ca utilizatorul tău, nu ca root"
+
+#: install.sh:63
+msgid "Omarchy not found. Skaynex is an Omarchy theme: https://omarchy.org"
+msgstr "Omarchy nu a fost găsit. Skaynex este o temă pentru Omarchy: https://omarchy.org"
+
+#: install.sh:64
+#: install-hyprland.sh:102
+#: install-gnome.sh:97
+msgid "run this from a Skaynex checkout"
+msgstr "rulează asta dintr-o copie a depozitului Skaynex"
+
+#: install.sh:76
+#, c-format
+msgid "moved existing %s to %s"
+msgstr "%s existent a fost mutat în %s"
+
+#: install.sh:104
+#, c-format
+msgid "Built the four Skaynex themes from your settings and linked them into %s"
+msgstr "Cele patru teme Skaynex au fost construite din setările tale și legate în %s"
+
+#: install.sh:110
+msgid "Python 3 not found: installed with default settings (skaynex set needs Python)"
+msgstr "Python 3 nu a fost găsit: instalat cu setările implicite (skaynex set are nevoie de Python)"
+
+#: install.sh:118
+#, c-format
+msgid "Linked the Skaynex icon and cursor themes into %s"
+msgstr "Temele de pictograme și cursor Skaynex au fost legate în %s"
+
+#: install.sh:125
+#: install-hyprland.sh:237
+msgid "could not put your apps on Skaynex tiles (needs PyGObject); later: skaynex icons"
+msgstr "aplicațiile nu au putut fi puse pe plăci Skaynex (e nevoie de PyGObject); mai târziu: skaynex icons"
+
+#: install.sh:126
+msgid "Installed the skaynex command, Skaynex Settings and the prompt hook"
+msgstr "Au fost instalate comanda skaynex, Setări Skaynex și cârligul pentru prompt"
+
+#: install.sh:136
+#, c-format
+msgid "Switching to Skaynex %s"
+msgstr "Se comută la Skaynex %s"
+
+#: install.sh:144
+msgid "Skaynex is installed."
+msgstr "Skaynex este instalat."
+
+#: install.sh:145
+#: install-gnome.sh:409
+msgid "switch accent (crimson, ice, emerald, violet)"
+msgstr "schimbă accentul (crimson, ice, emerald, violet)"
+
+#: install.sh:146
+#: install-gnome.sh:410
+msgid "cycle accents"
+msgstr "trece prin accente"
+
+#: install.sh:147
+msgid "glass bar and Skaynex clock"
+msgstr "bara de sticlă și ceasul Skaynex"
+
+#: install.sh:148
+msgid "next wallpaper (Omarchy)"
+msgstr "fundalul următor (Omarchy)"
+
+#: install.sh:149
+msgid "remove Skaynex and go back to your previous theme"
+msgstr "elimină Skaynex și revino la tema anterioară"
+
+#: install.sh:152
+msgid "~/.local/bin is not on your PATH; open a new terminal or add it to use 'skaynex'."
+msgstr "~/.local/bin nu este în PATH; deschide un terminal nou sau adaugă-l pentru a folosi 'skaynex'."
+
+#: install-hyprland.sh:101
+msgid "Python 3 is needed (see: skaynex doctor)"
+msgstr "Este nevoie de Python 3 (vezi: skaynex doctor)"
+
+#: install-hyprland.sh:106
+#, c-format
+msgid "Hyprland not found; installing anyway (it needs Hyprland %s+ to take effect)"
+msgstr "Hyprland nu a fost găsit; se instalează oricum (e nevoie de Hyprland %s+ pentru a avea efect)"
+
+#: install-hyprland.sh:108
+#, c-format
+msgid "Hyprland %s found; Skaynex needs %s or newer (Lua config). Update Hyprland first."
+msgstr "S-a găsit Hyprland %s; Skaynex are nevoie de %s sau mai nou (configurare Lua). Actualizează mai întâi Hyprland."
+
+#: install-hyprland.sh:111
+#, c-format
+msgid "~/.config/hypr/hyprland.lua not found: Hyprland %s+ reads its config from there"
+msgstr "~/.config/hypr/hyprland.lua nu a fost găsit: Hyprland %s+ își citește configurarea de acolo"
+
+#: install-hyprland.sh:115
+#, c-format
+msgid "%s is not installed; its Skaynex config is installed for when it is (see: skaynex doctor)"
+msgstr "%s nu este instalat; configurarea sa Skaynex este instalată pentru când va fi (vezi: skaynex doctor)"
+
+#: install-hyprland.sh:124
+#, c-format
+msgid "Saving your current setup to %s"
+msgstr "Se salvează configurarea curentă în %s"
+
+#: install-hyprland.sh:202
+#, c-format
+msgid "alacritty.toml already imports files; add \"%s/alacritty.toml\" to general.import yourself"
+msgstr "alacritty.toml importă deja fișiere; adaugă manual \"%s/alacritty.toml\" în general.import"
+
+#: install-hyprland.sh:218
+#: install-gnome.sh:385
+msgid "Building the four Skaynex accents from your settings"
+msgstr "Se construiesc cele patru accente Skaynex din setările tale"
+
+#: install-hyprland.sh:231
+msgid "Wiring Hyprland, the bar, launcher, notifications, lock screen and terminals"
+msgstr "Se conectează Hyprland, bara, lansatorul, notificările, ecranul de blocare și terminalele"
+
+#: install-hyprland.sh:242
+msgid "Skaynex is installed for Hyprland."
+msgstr "Skaynex este instalat pentru Hyprland."
+
+#: install-hyprland.sh:243
+msgid "switch accent, or any colour: skaynex accent \"#ff8800\""
+msgstr "schimbă accentul sau orice culoare: skaynex accent \"#ff8800\""
+
+#: install-hyprland.sh:244
+msgid "glass, motion, gaps, corners (or: skaynex app)"
+msgstr "sticlă, animații, spații, colțuri (sau: skaynex app)"
+
+#: install-hyprland.sh:245
+msgid "a never-seen wallpaper"
+msgstr "un fundal nemaivăzut"
+
+#: install-hyprland.sh:246
+msgid "check what is missing on this system"
+msgstr "verifică ce lipsește pe acest sistem"
+
+#: install-hyprland.sh:247
+msgid "put your previous setup back"
+msgstr "pune la loc configurarea anterioară"
+
+#: install-hyprland.sh:249
+msgid "Restart Waybar and mako (or log out and in) if they were not running."
+msgstr "Repornește Waybar și mako (sau ieși și intră din nou în sesiune) dacă nu rulau."
+
+#: install-gnome.sh:82
+#, c-format
+msgid "%s is not a Skaynex package"
+msgstr "%s nu este un pachet Skaynex"
+
+#: install-gnome.sh:94
+msgid "dconf not found; this installer is for GNOME"
+msgstr "dconf nu a fost găsit; acest instalator este pentru GNOME"
+
+#: install-gnome.sh:95
+msgid "Python 3 is needed (sudo apt install python3)"
+msgstr "Este nevoie de Python 3 (sudo apt install python3)"
+
+#: install-gnome.sh:96
+msgid "this does not look like a GNOME session; continuing anyway"
+msgstr "aceasta nu pare o sesiune GNOME; se continuă oricum"
+
+#: install-gnome.sh:121
+#, c-format
+msgid "Saving your current look to %s"
+msgstr "Se salvează aspectul curent în %s"
+
+#: install-gnome.sh:250
+#, c-format
+msgid "keeping your own %s/%s"
+msgstr "se păstrează %s/%s al tău"
+
+#: install-gnome.sh:324
+msgid "Shaping the top bar into a floating pane of glass"
+msgstr "Bara de sus devine un panou de sticlă plutitor"
+
+#: install-gnome.sh:393
+msgid "Installing your custom accent"
+msgstr "Se instalează accentul personalizat"
+
+#: install-gnome.sh:399
+msgid "could not put your apps on Skaynex tiles (needs PyGObject)"
+msgstr "aplicațiile nu au putut fi puse pe plăci Skaynex (e nevoie de PyGObject)"
+
+#: install-gnome.sh:404
+msgid "could not start the day/night watcher"
+msgstr "nu s-a putut porni urmăritorul zi/noapte"
+
+#: install-gnome.sh:408
+msgid "Skaynex is installed for GNOME."
+msgstr "Skaynex este instalat pentru GNOME."
+
+#: install-gnome.sh:411
+msgid "Frost by day, night after dark (or: night, frost)"
+msgstr "Frost ziua, noapte după lăsarea întunericului (sau: night, frost)"
+
+#: install-gnome.sh:412
+msgid "back to the look you had before"
+msgstr "revino la aspectul de dinainte"
+
+#: install-gnome.sh:414
+msgid "Close every GNOME Terminal window and open a new one, and reopen other apps: they read fonts and styles only when they start."
+msgstr "Închide toate ferestrele GNOME Terminal și deschide una nouă, apoi redeschide celelalte aplicații: ele citesc fonturile și stilurile doar la pornire."
+
+#: install-gnome.sh:416
+#, c-format
+msgid "%s is not installed; the prompt icons need it."
+msgstr "%s nu este instalat; pictogramele promptului au nevoie de el."
+
+#: install-plymouth.sh:28
+msgid "Plymouth is not installed on this system."
+msgstr "Plymouth nu este instalat pe acest sistem."
+
+#: install-plymouth.sh:30
+msgid "Omarchy already themes its boot splash from Skaynex's colours; nothing to do."
+msgstr "Omarchy își tematizează deja ecranul de pornire în culorile Skaynex; nu e nimic de făcut."
+
+#: install-plymouth.sh:53
+msgid "Install the splash first."
+msgstr "Instalează mai întâi ecranul de pornire."
+
+#: install-plymouth.sh:54
+msgid "Showing the splash for 8 seconds on a spare virtual console (press nothing)…"
+msgstr "Se afișează ecranul de pornire 8 secunde pe o consolă virtuală liberă (nu apăsa nimic)…"
+
+#: install-plymouth.sh:64
+msgid "Done. If you saw the planet and the password box, it is safe to reboot."
+msgstr "Gata. Dacă ai văzut planeta și caseta pentru parolă, poți reporni în siguranță."
+
+#: install-plymouth.sh:69
+msgid "No previous splash saved."
+msgstr "Nu există niciun ecran de pornire anterior salvat."
+
+#: install-plymouth.sh:76
+msgid "Done."
+msgstr "Gata."
+
+#: install-plymouth.sh:81
+#, c-format
+msgid "unknown light '%s' (crimson, ice, emerald, violet)"
+msgstr "lumină necunoscută '%s' (crimson, ice, emerald, violet)"
+
+#: install-plymouth.sh:83
+#, c-format
+msgid "This copies the Skaynex %s splash to %s, makes it the default and rebuilds the initramfs."
+msgstr "Se copiază ecranul de pornire Skaynex %s în %s, devine implicit și se reconstruiește initramfs."
+
+#: install-plymouth.sh:91
+msgid "Skaynex splash installed. Check it with ./install-plymouth.sh --preview; undo with --remove."
+msgstr "Ecranul de pornire Skaynex a fost instalat. Verifică-l cu ./install-plymouth.sh --preview; anulează cu --remove."
+
+#: uninstall.sh:26
+#, c-format
+msgid "Switching back to %s"
+msgstr "Se revine la %s"
+
+#: uninstall.sh:59
+#, c-format
+msgid "Skaynex removed. Backups, if any, are in %s/backup"
+msgstr "Skaynex a fost eliminat. Copiile de rezervă, dacă există, sunt în %s/backup"
+
+#: uninstall-hyprland.sh:21
+msgid "Removing the lines Skaynex added"
+msgstr "Se elimină liniile adăugate de Skaynex"
+
+#: uninstall-hyprland.sh:30
+msgid "Restoring your files"
+msgstr "Se restaurează fișierele tale"
+
+#: uninstall-hyprland.sh:68
+msgid "Skaynex removed. Restart Waybar and mako if they look unchanged."
+msgstr "Skaynex a fost eliminat. Repornește Waybar și mako dacă par neschimbate."
+
+#: uninstall-gnome.sh:28
+msgid "Restoring GNOME settings"
+msgstr "Se restaurează setările GNOME"
+
+#: uninstall-gnome.sh:36
+msgid "Restoring GTK and fastfetch files"
+msgstr "Se restaurează fișierele GTK și fastfetch"
+
+#: uninstall-gnome.sh:73
+msgid "Skaynex removed. Close all GNOME Terminal windows and reopen apps to see your old look."
+msgstr "Skaynex a fost eliminat. Închide toate ferestrele GNOME Terminal și redeschide aplicațiile pentru a vedea aspectul vechi."
+
+#: bin/skaynex:2
+msgid ""
+"skaynex: Skaynex on Omarchy, on Hyprland without Omarchy, or on GNOME.\n"
+"\n"
+"  skaynex                          show the active accent\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             more lights, built on demand: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         any colour: builds and applies Skaynex in it\n"
+"  skaynex accent next              cycle the built-in accents\n"
+"  skaynex list                     list the accents\n"
+"  skaynex wallpaper new [scene]    a new variation of the scenes, never seen before\n"
+"                                   (scene: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      open Skaynex Settings (the same, with a window)\n"
+"  skaynex settings                 show your settings (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         glass: off, soft, balanced, strong\n"
+"  skaynex set motion calm          motion: lively, calm, off\n"
+"  skaynex set gaps wide            gaps: compact, normal, wide\n"
+"  skaynex set corners 18           corners: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost by day and night after dark (auto), or one always\n"
+"  skaynex apply                    rebuild and re-apply after editing the file by hand\n"
+"  skaynex editors                  Neovim, btop and VS Code themes in every light\n"
+"  skaynex icons                    put every installed app on a Skaynex tile (after installing apps)\n"
+"  skaynex auto on | off            change light with the time of day (schedule in the config)\n"
+"  skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back\n"
+"  skaynex update                   pull the latest Skaynex and re-apply it\n"
+"  skaynex doctor                   what this system still needs, with the install command\n"
+"  skaynex setup                    install for the desktop you are running (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     this text"
+msgstr ""
+"skaynex: Skaynex pe Omarchy, pe Hyprland fără Omarchy sau pe GNOME.\n"
+"\n"
+"  skaynex                          arată accentul activ\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             mai multe lumini, construite la cerere: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         orice culoare: construiește și aplică Skaynex în ea\n"
+"  skaynex accent next              trece prin accentele incluse\n"
+"  skaynex list                     listează accentele\n"
+"  skaynex wallpaper new [scene]    o variantă nouă a scenelor, nemaivăzută\n"
+"                                   (scene: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      deschide Setări Skaynex (același lucru, într-o fereastră)\n"
+"  skaynex settings                 arată setările (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         sticlă: off, soft, balanced, strong\n"
+"  skaynex set motion calm          animații: lively, calm, off\n"
+"  skaynex set gaps wide            spații: compact, normal, wide\n"
+"  skaynex set corners 18           colțuri: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost ziua și noapte după întuneric (auto) sau mereu unul\n"
+"  skaynex apply                    reconstruiește și reaplică după editarea manuală a fișierului\n"
+"  skaynex editors                  teme Neovim, btop și VS Code în fiecare lumină\n"
+"  skaynex icons                    pune fiecare aplicație instalată pe o placă Skaynex (după instalări)\n"
+"  skaynex auto on | off            schimbă lumina după ora din zi (programul e în configurare)\n"
+"  skaynex bar | bar reset          Omarchy: bara de sticlă predefinită sau bara ta înapoi\n"
+"  skaynex update                   descarcă cel mai nou Skaynex și reaplică-l\n"
+"  skaynex doctor                   ce îi mai lipsește sistemului, cu comanda de instalare\n"
+"  skaynex setup                    instalează pentru desktopul curent (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     acest text"
+
+#: bin/skaynex (launcher entry)
+msgid "Skaynex Settings"
+msgstr "Setări Skaynex"
+
+#: bin/skaynex (launcher entry)
+msgid "Accent, glass, motion, corners and wallpapers"
+msgstr "Accent, sticlă, animații, colțuri și fundaluri"

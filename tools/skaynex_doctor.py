@@ -16,6 +16,9 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from skaynex_i18n import N_, _  # noqa: E402
+
 MIN_HYPRLAND = (0, 55)
 
 
@@ -66,8 +69,8 @@ def desktop() -> tuple[str, str]:
         return "hyprland", f"Hyprland {'.'.join(map(str, version))}"
     current = os.environ.get("XDG_CURRENT_DESKTOP", "")
     if "GNOME" in current or shutil.which("gnome-shell"):
-        return "gnome", f"GNOME ({current or 'not the running session'})"
-    return "other", current or "unknown desktop"
+        return "gnome", f"GNOME ({current or _('not the running session')})"
+    return "other", current or _("unknown desktop")
 
 
 def hyprland_version() -> tuple[int, ...] | None:
@@ -134,38 +137,38 @@ def has_extension(uuid: str):
 
 
 REQUIREMENTS = (
-    Requirement("python3", "builds themes from your settings", has("python3"),
+    Requirement("python3", N_("builds themes from your settings"), has("python3"),
                 {"arch": "python", "debian": "python3", "fedora": "python3", "suse": "python3"}, essential=True),
-    Requirement("Pillow", "custom colours and new wallpapers", has_module("PIL"),
+    Requirement("Pillow", N_("custom colours and new wallpapers"), has_module("PIL"),
                 {"arch": "python-pillow", "debian": "python3-pil", "fedora": "python3-pillow", "suse": "python3-Pillow"}),
-    Requirement("PyGObject + libadwaita", "the Skaynex Settings window", has_gi("Adw", "1"),
+    Requirement("PyGObject + libadwaita", N_("the Skaynex Settings window"), has_gi("Adw", "1"),
                 {"arch": "python-gobject libadwaita", "debian": "python3-gi gir1.2-adw-1",
                  "fedora": "python3-gobject libadwaita", "suse": "python3-gobject typelib-1_0-Adw-1"}),
-    Requirement("JetBrainsMono Nerd Font", "the prompt, bar and greeting icons", has_font("JetBrainsMono Nerd Font"),
+    Requirement("JetBrainsMono Nerd Font", N_("the prompt, bar and greeting icons"), has_font("JetBrainsMono Nerd Font"),
                 {"arch": "ttf-jetbrains-mono-nerd", "debian": "", "fedora": "", "suse": ""},
                 "https://www.nerdfonts.com/font-downloads"),
-    Requirement("starship", "the Skaynex prompt (Omarchy and Hyprland)", has("starship"),
+    Requirement("starship", N_("the Skaynex prompt (Omarchy and Hyprland)"), has("starship"),
                 {"arch": "starship", "debian": "", "fedora": "", "suse": "starship"}, "https://starship.rs",
                 needed_for=("omarchy", "hyprland")),
-    Requirement("fastfetch", "the greeting", has("fastfetch"),
+    Requirement("fastfetch", N_("the greeting"), has("fastfetch"),
                 # Not in Ubuntu 24.04 or Debian 12 (it is in Ubuntu 24.10+): point to the project.
                 {"arch": "fastfetch", "debian": "", "fedora": "fastfetch", "suse": "fastfetch"},
                 "https://github.com/fastfetch-cli/fastfetch#installation"),
-    Requirement("waybar", "the glass bar", has("waybar"),
+    Requirement("waybar", N_("the glass bar"), has("waybar"),
                 {"arch": "waybar", "debian": "waybar", "fedora": "waybar", "suse": "waybar"}, needed_for=("hyprland",)),
-    Requirement("rofi", "the launcher (rofi 1.7.6+ or 2.x, with Wayland)", has("rofi"),
+    Requirement("rofi", N_("the launcher (rofi 1.7.6+ or 2.x, with Wayland)"), has("rofi"),
                 {"arch": "rofi", "debian": "rofi", "fedora": "rofi-wayland", "suse": "rofi-wayland"}, needed_for=("hyprland",)),
-    Requirement("mako", "notifications", has("mako"),
+    Requirement("mako", N_("notifications"), has("mako"),
                 {"arch": "mako", "debian": "mako-notifier", "fedora": "mako", "suse": "mako"}, needed_for=("hyprland",)),
-    Requirement("hyprlock", "the lock screen", has("hyprlock"),
+    Requirement("hyprlock", N_("the lock screen"), has("hyprlock"),
                 {"arch": "hyprlock", "debian": "", "fedora": "hyprlock", "suse": "hyprlock"},
                 "https://github.com/hyprwm/hyprlock", needed_for=("hyprland",)),
-    Requirement("swww", "wallpapers with transitions (hyprpaper or swaybg also work)",
+    Requirement("swww", N_("wallpapers with transitions (hyprpaper or swaybg also work)"),
                 lambda: any(shutil.which(tool) for tool in ("swww", "hyprpaper", "swaybg")),
                 {"arch": "swww", "debian": "swaybg", "fedora": "swaybg", "suse": "swww"}, needed_for=("hyprland",)),
-    Requirement("Open Bar", "the glass top bar on GNOME", has_extension("openbar@neuromorph"),
+    Requirement("Open Bar", N_("the glass top bar on GNOME"), has_extension("openbar@neuromorph"),
                 {}, "https://extensions.gnome.org/extension/6580/open-bar/", needed_for=("gnome",)),
-    Requirement("Blur my Shell", "blur behind the bar and the terminal on GNOME", has_extension("blur-my-shell@aunetx"),
+    Requirement("Blur my Shell", N_("blur behind the bar and the terminal on GNOME"), has_extension("blur-my-shell@aunetx"),
                 {}, "https://extensions.gnome.org/extension/3193/blur-my-shell/", needed_for=("gnome",)),
 )
 
@@ -188,14 +191,14 @@ class Report:
         for requirement in relevant:
             present = requirement.present()
             mark = self.OK if present else self.MISSING
-            print(f"  {mark} {requirement.name:<26} {requirement.why}")
+            print(f"  {mark} {requirement.name:<26} {_(requirement.why)}")
             if not present:
                 missing.append(requirement)
         print()
         for problem in problems:
             print(f"  \033[31m!\033[0m {problem}")
         self.print_fixes(missing)
-        print(f"  Install with: {self.installer()}\n")
+        print("  " + _("Install with: {command}").format(command=self.installer()) + "\n")
         essential_missing = any(r.essential for r in missing)
         return 1 if problems or essential_missing else 0
 
@@ -203,30 +206,31 @@ class Report:
         if self.where == "hyprland":
             version = hyprland_version()
             if version and version[:2] < MIN_HYPRLAND:
-                return [f"Hyprland {'.'.join(map(str, version))} is too old: Skaynex needs "
-                        f"{MIN_HYPRLAND[0]}.{MIN_HYPRLAND[1]}+ (Lua config). Update Hyprland, or use GNOME."]
+                return [_("Hyprland {version} is too old: Skaynex needs {minimum}+ (Lua config). "
+                          "Update Hyprland, or use GNOME.").format(
+                    version=".".join(map(str, version)), minimum=f"{MIN_HYPRLAND[0]}.{MIN_HYPRLAND[1]}")]
         if self.where == "other":
-            return ["No Omarchy, Hyprland or GNOME found: Skaynex supports those three."]
+            return [_("No Omarchy, Hyprland or GNOME found: Skaynex supports those three.")]
         return []
 
     def print_fixes(self, missing: list[Requirement]) -> None:
         if not missing:
-            print("  Everything Skaynex uses is here.\n")
+            print("  " + _("Everything Skaynex uses is here.") + "\n")
             return
         template = INSTALL_COMMAND.get(self.distro.family)
         packaged = [r.packages.get(self.distro.family, "") for r in missing]
         names = " ".join(name for name in packaged if name)
         if template and names:
-            print(f"  Install the missing packages:\n    {template.format(names)}\n")
+            print("  " + _("Install the missing packages:") + f"\n    {template.format(names)}\n")
         for requirement, package in zip(missing, packaged):
             if not package and requirement.url:
-                print(f"  {requirement.name}: not packaged here, see {requirement.url}")
+                print("  " + _("{name}: not packaged here, see {url}").format(name=requirement.name, url=requirement.url))
         if any(not p and r.url for r, p in zip(missing, packaged)):
             print()
 
     def installer(self) -> str:
         return {"omarchy": "./install.sh", "hyprland": "./install-hyprland.sh",
-                "gnome": "./install-gnome.sh"}.get(self.where, "(no supported desktop found)")
+                "gnome": "./install-gnome.sh"}.get(self.where, _("(no supported desktop found)"))
 
 
 def main() -> int:

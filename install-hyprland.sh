@@ -50,9 +50,11 @@ declare -A COMPONENT_OF=(
 # Backed up but not linked: a Waybar "config" without extension would shadow ours.
 EXTRA_BACKUP=(".config/waybar/config" ".config/rofi/config.rasi" ".config/gtk-3.0/gtk.css" ".config/gtk-3.0/settings.ini")
 
-say()  { printf '\033[1;38;2;255;46;85m::\033[0m %s\n' "$*" >&2; }
-warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
-fail() { printf '\033[1;31mxx\033[0m %s\n' "$*" >&2; exit 1; }
+# shellcheck source=lib/i18n.sh
+source "$REPO_DIR/lib/i18n.sh"
+say()  { printf '\033[1;38;2;255;46;85m::\033[0m %s\n' "$(tr_ "$@")" >&2; }
+warn() { printf '\033[1;33m!!\033[0m %s\n' "$(tr_ "$@")" >&2; }
+fail() { printf '\033[1;31mxx\033[0m %s\n' "$(tr_ "$@")" >&2; exit 1; }
 
 parse_args() {
   while (($#)); do
@@ -71,7 +73,7 @@ parse_args() {
   done
   local known
   for known in "${ACCENTS[@]}"; do [[ $accent == "$known" ]] && return; done
-  fail "unknown accent '$accent' (choose: ${ACCENTS[*]})"
+  fail "unknown accent '%s' (choose: %s)" "$accent" "${ACCENTS[*]}"
 }
 
 version_at_least() {
@@ -101,16 +103,16 @@ preflight() {
   local version
   version=$(hyprland_version)
   if [[ -z $version ]]; then
-    warn "Hyprland not found; installing anyway (it needs Hyprland $MIN_HYPRLAND+ to take effect)"
+    warn "Hyprland not found; installing anyway (it needs Hyprland %s+ to take effect)" "$MIN_HYPRLAND"
   elif ! version_at_least "$version" "$MIN_HYPRLAND"; then
-    fail "Hyprland $version found; Skaynex needs $MIN_HYPRLAND or newer (Lua config). Update Hyprland first."
+    fail "Hyprland %s found; Skaynex needs %s or newer (Lua config). Update Hyprland first." "$version" "$MIN_HYPRLAND"
   fi
   [[ -f $HOME/.config/hypr/hyprland.lua ]] ||
-    fail "~/.config/hypr/hyprland.lua not found: Hyprland $MIN_HYPRLAND+ reads its config from there"
+    fail "~/.config/hypr/hyprland.lua not found: Hyprland %s+ reads its config from there" "$MIN_HYPRLAND"
   local tool
   for tool in waybar rofi mako hyprlock; do
     if [[ ${want[$tool]} == 1 ]] && ! command -v "$tool" >/dev/null; then
-      warn "$tool is not installed; its Skaynex config is installed for when it is (see: skaynex doctor)"
+      warn "%s is not installed; its Skaynex config is installed for when it is (see: skaynex doctor)" "$tool"
     fi
   done
 }
@@ -119,7 +121,7 @@ preflight() {
 
 backup_original() {
   [[ -d $BACKUP ]] && return 0
-  say "Saving your current setup to ${BACKUP/#$HOME/~}"
+  say "Saving your current setup to %s" "${BACKUP/#$HOME/~}"
   mkdir -p "$BACKUP/files"
   : >"$BACKUP/present"
   local path
@@ -197,7 +199,7 @@ wire_terminals() {
   if [[ -f $config/alacritty/alacritty.toml ]] || command -v alacritty >/dev/null; then
     if [[ -f $config/alacritty/alacritty.toml ]] && grep -qE '^\[general\]|^import|general\.import' "$config/alacritty/alacritty.toml" \
       && ! grep -qF "$INCLUDE_MARK" "$config/alacritty/alacritty.toml"; then
-      warn "alacritty.toml already imports files; add \"$LIVE/alacritty.toml\" to general.import yourself"
+      warn "alacritty.toml already imports files; add \"%s/alacritty.toml\" to general.import yourself" "$LIVE"
     else
       add_line "$config/alacritty/alacritty.toml" "general.import = [\"$LIVE/alacritty.toml\"]" start
     fi
@@ -236,19 +238,16 @@ main() {
   touch "$STATE_DIR/installed"
   "$REPO_DIR/bin/skaynex" hypr-switch "skaynex-$accent"
 
-  cat <<EOF
-
-  Skaynex is installed for Hyprland.
-
-    skaynex accent ice          switch accent, or any colour: skaynex accent "#ff8800"
-    skaynex set glass strong    glass, motion, gaps, corners (or: skaynex app)
-    skaynex wallpaper new       a never-seen wallpaper
-    skaynex doctor              check what is missing on this system
-    ./uninstall-hyprland.sh     put your previous setup back
-
-  Restart Waybar and mako (or log out and in) if they were not running.
-
-EOF
+  local row_format="    %-26s %s\n"
+  printf "\n  %s\n\n" "$(tr_ "Skaynex is installed for Hyprland.")"
+  printf "$row_format" 'skaynex accent ice' "$(tr_ "switch accent, or any colour: skaynex accent \"#ff8800\"")"
+  printf "$row_format" 'skaynex set glass strong' "$(tr_ "glass, motion, gaps, corners (or: skaynex app)")"
+  printf "$row_format" 'skaynex wallpaper new' "$(tr_ "a never-seen wallpaper")"
+  printf "$row_format" 'skaynex doctor' "$(tr_ "check what is missing on this system")"
+  printf "$row_format" './uninstall-hyprland.sh' "$(tr_ "put your previous setup back")"
+  printf "\n"
+  printf "  %s\n" "$(tr_ "Restart Waybar and mako (or log out and in) if they were not running.")"
+  printf "\n"
 }
 
 main "$@"

@@ -54,9 +54,11 @@ custom_dir=""
 set_bar=true
 set_shell=true
 
-say()  { printf '\033[1;38;2;255;46;85m::\033[0m %s\n' "$*" >&2; }
-warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
-fail() { printf '\033[1;31mxx\033[0m %s\n' "$*" >&2; exit 1; }
+# shellcheck source=lib/i18n.sh
+source "$REPO_DIR/lib/i18n.sh"
+say()  { printf '\033[1;38;2;255;46;85m::\033[0m %s\n' "$(tr_ "$@")" >&2; }
+warn() { printf '\033[1;33m!!\033[0m %s\n' "$(tr_ "$@")" >&2; }
+fail() { printf '\033[1;31mxx\033[0m %s\n' "$(tr_ "$@")" >&2; exit 1; }
 
 # Not `grep -q`: it exits early, fc-list gets SIGPIPE and pipefail reports failure.
 has_font() { fc-list : family | grep -F "$FONT_FAMILY" >/dev/null; }
@@ -77,14 +79,14 @@ parse_args() {
     shift
   done
   if [[ -n $custom_dir ]]; then
-    [[ -f $custom_dir/gnome/theme.env ]] || fail "$custom_dir is not a Skaynex package"
+    [[ -f $custom_dir/gnome/theme.env ]] || fail "%s is not a Skaynex package" "$custom_dir"
     return
   fi
   local known
   for known in "${ACCENTS[@]}"; do
     [[ $accent == "$known" ]] && return
   done
-  fail "unknown accent '$accent' (choose: ${ACCENTS[*]})"
+  fail "unknown accent '%s' (choose: %s)" "$accent" "${ACCENTS[*]}"
 }
 
 preflight() {
@@ -116,7 +118,7 @@ backup_original() {
     backup_new_settings
     return 0
   fi
-  say "Saving your current look to ${ORIGINAL_BACKUP/#$HOME/~}"
+  say "Saving your current look to %s" "${ORIGINAL_BACKUP/#$HOME/~}"
   mkdir -p "$ORIGINAL_BACKUP/dconf" "$ORIGINAL_BACKUP/files"
   local path name
   for path in "${MANAGED_DCONF[@]}"; do
@@ -245,7 +247,7 @@ link_icons() {
   name=$(basename "$source")
   mkdir -p "$ICONS_DIR"
   if [[ -e $ICONS_DIR/$name && ! -L $ICONS_DIR/$name ]]; then
-    warn "keeping your own ${ICONS_DIR/#$HOME/~}/$name"
+    warn "keeping your own %s/%s" "${ICONS_DIR/#$HOME/~}" "$name"
     return
   fi
   ln -sfn "$source" "$ICONS_DIR/$name"
@@ -402,20 +404,16 @@ main() {
   "$REPO_DIR/bin/skaynex" mode service || warn "could not start the day/night watcher"
   # switch.sh sets the icon theme from theme.env; nothing else to do.
 
-  cat <<EOF
-
-  Skaynex is installed for GNOME.
-
-    skaynex accent ice     switch accent (crimson, ice, emerald, violet)
-    skaynex accent next    cycle accents
-    skaynex mode auto      Frost by day, night after dark (or: night, frost)
-    ./uninstall-gnome.sh   back to the look you had before
-
-  Close every GNOME Terminal window and open a new one, and reopen other apps:
-  they read fonts and styles only when they start.
-
-EOF
-  has_font || warn "$FONT_FAMILY is not installed; the prompt icons need it."
+  local row_format="    %-26s %s\n"
+  printf "\n  %s\n\n" "$(tr_ "Skaynex is installed for GNOME.")"
+  printf "$row_format" 'skaynex accent ice' "$(tr_ "switch accent (crimson, ice, emerald, violet)")"
+  printf "$row_format" 'skaynex accent next' "$(tr_ "cycle accents")"
+  printf "$row_format" 'skaynex mode auto' "$(tr_ "Frost by day, night after dark (or: night, frost)")"
+  printf "$row_format" './uninstall-gnome.sh' "$(tr_ "back to the look you had before")"
+  printf "\n"
+  printf "  %s\n" "$(tr_ "Close every GNOME Terminal window and open a new one, and reopen other apps: they read fonts and styles only when they start.")"
+  printf "\n"
+  has_font || warn "%s is not installed; the prompt icons need it." "$FONT_FAMILY"
 }
 
 main "$@"

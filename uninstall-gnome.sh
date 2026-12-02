@@ -11,7 +11,10 @@ BACKUP="$STATE_DIR/original"
 BIN_PATH="$HOME/.local/bin/skaynex"
 MARK="# skaynex-theme"
 
-say() { printf '\033[1m::\033[0m %s\n' "$*"; }
+REPO_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+# shellcheck source=lib/i18n.sh
+source "$REPO_DIR/lib/i18n.sh"
+say() { printf '\033[1m::\033[0m %s\n' "$(tr_ "$@")"; }
 
 [[ -d $BACKUP ]] || { echo "No backup in $BACKUP; nothing to restore." >&2; exit 1; }
 

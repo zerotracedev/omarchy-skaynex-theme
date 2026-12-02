@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: skaynex\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+""
+
+#: tools/skaynex_settings.py:36
+msgid "Off"
+msgstr "Вимк."
+
+#: tools/skaynex_settings.py:36
+msgid "Soft"
+msgstr "Слабко"
+
+#: tools/skaynex_settings.py:36
+#: tools/skaynex_settings.py:53
+msgid "Balanced"
+msgstr "Помірно"
+
+#: tools/skaynex_settings.py:36
+msgid "Strong"
+msgstr "Сильно"
+
+#: tools/skaynex_settings.py:37
+msgid "Lively"
+msgstr "Жваво"
+
+#: tools/skaynex_settings.py:37
+msgid "Calm"
+msgstr "Спокійно"
+
+#: tools/skaynex_settings.py:38
+msgid "Compact"
+msgstr "Компактно"
+
+#: tools/skaynex_settings.py:38
+msgid "Normal"
+msgstr "Звичайно"
+
+#: tools/skaynex_settings.py:38
+msgid "Wide"
+msgstr "Широко"
+
+#: tools/skaynex_settings.py:39
+msgid "Follow the system"
+msgstr "Як у системі"
+
+#: tools/skaynex_settings.py:39
+msgid "Night"
+msgstr "Ніч"
+
+#: tools/skaynex_settings.py:39
+msgid "Frost"
+msgstr "Frost"
+
+#: tools/skaynex_settings.py:40
+msgid "Any"
+msgstr "Будь-яка"
+
+#: tools/skaynex_settings.py:43
+msgid "Solid surfaces, no blur"
+msgstr "Суцільні поверхні без розмиття"
+
+#: tools/skaynex_settings.py:44
+msgid "A light frost"
+msgstr "Легкий іній"
+
+#: tools/skaynex_settings.py:45
+msgid "Frosted glass, as designed"
+msgstr "Матове скло, як задумано"
+
+#: tools/skaynex_settings.py:46
+msgid "Deep glass, most see-through"
+msgstr "Глибоке скло, найпрозоріше"
+
+#: tools/skaynex_settings.py:49
+msgid "Windows rise with a little bounce"
+msgstr "Вікна з'являються з легким пружинням"
+
+#: tools/skaynex_settings.py:50
+msgid "Slower, gentler transitions"
+msgstr "Повільніші, м'якші переходи"
+
+#: tools/skaynex_settings.py:51
+msgid "No animation"
+msgstr "Без анімації"
+
+#: tools/skaynex_settings.py:53
+msgid "Tight"
+msgstr "Щільно"
+
+#: tools/skaynex_settings.py:53
+msgid "Airy"
+msgstr "Просторо"
+
+#: tools/skaynex_settings.py:55
+msgid "Frost while the system is light, night while it is dark"
+msgstr "Frost, коли система світла, ніч — коли темна"
+
+#: tools/skaynex_settings.py:56
+msgid "Always night"
+msgstr "Завжди ніч"
+
+#: tools/skaynex_settings.py:57
+msgid "Always Frost, Skaynex by day"
+msgstr "Завжди Frost — денний Skaynex"
+
+#: tools/skaynex_settings.py:198
+msgid "Corner radius"
+msgstr "Радіус заокруглення"
+
+#: tools/skaynex_settings.py:199
+msgid "Windows, bar and menus share it"
+msgstr "Спільний для вікон, панелі та меню"
+
+#: tools/skaynex_settings.py:282
+msgid "New wallpaper"
+msgstr "Нові шпалери"
+
+#: tools/skaynex_settings.py:142
+msgid "Light"
+msgstr "Підсвітка"
+
+#: tools/skaynex_settings.py:142
+msgid "The one colour of Skaynex: rims, focus, selection"
+msgstr "Єдиний колір Skaynex: обідки, фокус, виділення"
+
+#: tools/skaynex_settings.py:143
+msgid "Accent"
+msgstr "Акцент"
+
+#: tools/skaynex_settings.py:153
+msgid "Any colour…"
+msgstr "Будь-який колір…"
+
+#: tools/skaynex_settings.py:160
+msgid "More lights"
+msgstr "Інші підсвітки"
+
+#: tools/skaynex_settings.py:160
+msgid "Built for you on demand"
+msgstr "Створюються на запит"
+
+#: tools/skaynex_settings.py:171
+msgid "Follow the time of day"
+msgstr "Відповідно до часу доби"
+
+#: tools/skaynex_settings.py:183
+msgid "Night and day"
+msgstr "Ніч і день"
+
+#: tools/skaynex_settings.py:184
+msgid "Frost is Skaynex by day, on frosted white (GNOME)"
+msgstr "Frost — це денний Skaynex на матово-білому тлі (GNOME)"
+
+#: tools/skaynex_settings.py:185
+msgid "Mode"
+msgstr "Режим"
+
+#: tools/skaynex_settings.py:189
+msgid "Glass and motion"
+msgstr "Скло й анімація"
+
+#: tools/skaynex_settings.py:190
+msgid "Glass"
+msgstr "Скло"
+
+#: tools/skaynex_settings.py:191
+msgid "Motion"
+msgstr "Анімація"
+
+#: tools/skaynex_settings.py:195
+msgid "Layout"
+msgstr "Компонування"
+
+#: tools/skaynex_settings.py:195
+msgid "Omarchy uses gaps; both desktops use corners"
+msgstr "Відступи використовує Omarchy, заокруглення — обидва робочі столи"
+
+#: tools/skaynex_settings.py:196
+msgid "Gaps between windows"
+msgstr "Відступи між вікнами"
+
+#: tools/skaynex_settings.py:206
+msgid "Wallpaper"
+msgstr "Шпалери"
+
+#: tools/skaynex_settings.py:207
+msgid "Every variation is new, drawn for you in your light"
+msgstr "Кожен варіант новий і намальований у вашій підсвітці"
+
+#: tools/skaynex_settings.py:208
+msgid "Scene"
+msgstr "Сцена"
+
+#: tools/skaynex_settings.py:210
+msgid "New variation"
+msgstr "Новий варіант"
+
+#: tools/skaynex_settings.py:210
+msgid "Takes a few seconds"
+msgstr "Займе кілька секунд"
+
+#: tools/skaynex_settings.py:211
+msgid "Create"
+msgstr "Створити"
+
+#: tools/skaynex_settings.py:233
+msgid "Skaynex follows the time of day"
+msgstr "Skaynex змінюється з часом доби"
+
+#: tools/skaynex_settings.py:235
+msgid "Skaynex keeps the light you choose"
+msgstr "Skaynex зберігає вибрану підсвітку"
+
+#: tools/skaynex_settings.py:243
+msgid "Choose your light"
+msgstr "Виберіть підсвітку"
+
+#: tools/skaynex_settings.py:261
+msgid "{setting}: {value}"
+msgstr "{setting}: {value}"
+
+#: tools/skaynex_settings.py:97
+msgid "Something went wrong"
+msgstr "Щось пішло не так"
+
+#: tools/skaynex_settings.py:229
+#: tools/skaynex_settings.py:240
+msgid "Skaynex {light}"
+msgstr "Skaynex {light}"
+
+#: tools/skaynex_settings.py:239
+msgid "Building Skaynex {light}…"
+msgstr "Збирання Skaynex {light}…"
+
+#: tools/skaynex_settings.py:253
+msgid "Building Skaynex in {colour}…"
+msgstr "Збирання Skaynex у кольорі {colour}…"
+
+#: tools/skaynex_settings.py:254
+msgid "Skaynex in {colour}"
+msgstr "Skaynex у кольорі {colour}"
+
+#: tools/skaynex_settings.py:276
+msgid "Corners: {value}"
+msgstr "Заокруглення: {value}"
+
+#: tools/skaynex_settings.py:299
+msgid "Could not apply: {message}"
+msgstr "Не вдалося застосувати: {message}"
+
+#: tools/skaynex_doctor.py:140
+msgid "builds themes from your settings"
+msgstr "збирає теми з ваших налаштувань"
+
+#: tools/skaynex_doctor.py:142
+msgid "custom colours and new wallpapers"
+msgstr "власні кольори й нові шпалери"
+
+#: tools/skaynex_doctor.py:144
+msgid "the Skaynex Settings window"
+msgstr "вікно «Налаштування Skaynex»"
+
+#: tools/skaynex_doctor.py:147
+msgid "the prompt, bar and greeting icons"
+msgstr "значки запрошення, панелі та привітання"
+
+#: tools/skaynex_doctor.py:150
+msgid "the Skaynex prompt (Omarchy and Hyprland)"
+msgstr "запрошення Skaynex (Omarchy і Hyprland)"
+
+#: tools/skaynex_doctor.py:153
+msgid "the greeting"
+msgstr "привітання"
+
+#: tools/skaynex_doctor.py:157
+msgid "the glass bar"
+msgstr "скляна панель"
+
+#: tools/skaynex_doctor.py:159
+msgid "the launcher (rofi 1.7.6+ or 2.x, with Wayland)"
+msgstr "меню запуску (rofi 1.7.6+ або 2.x, з Wayland)"
+
+#: tools/skaynex_doctor.py:161
+msgid "notifications"
+msgstr "сповіщення"
+
+#: tools/skaynex_doctor.py:163
+msgid "the lock screen"
+msgstr "екран блокування"
+
+#: tools/skaynex_doctor.py:166
+msgid "wallpapers with transitions (hyprpaper or swaybg also work)"
+msgstr "шпалери з переходами (підійдуть і hyprpaper або swaybg)"
+
+#: tools/skaynex_doctor.py:169
+msgid "the glass top bar on GNOME"
+msgstr "скляна верхня панель у GNOME"
+
+#: tools/skaynex_doctor.py:171
+msgid "blur behind the bar and the terminal on GNOME"
+msgstr "розмиття за панеллю й терміналом у GNOME"
+
+#: tools/skaynex_doctor.py:73
+msgid "unknown desktop"
+msgstr "невідомий робочий стіл"
+
+#: tools/skaynex_doctor.py:233
+msgid "(no supported desktop found)"
+msgstr "(підтримуваний робочий стіл не знайдено)"
+
+#: tools/skaynex_doctor.py:213
+msgid "No Omarchy, Hyprland or GNOME found: Skaynex supports those three."
+msgstr "Не знайдено Omarchy, Hyprland чи GNOME: Skaynex підтримує лише їх."
+
+#: tools/skaynex_doctor.py:72
+msgid "not the running session"
+msgstr "не поточний сеанс"
+
+#: tools/skaynex_doctor.py:218
+msgid "Everything Skaynex uses is here."
+msgstr "Усе, що потрібно Skaynex, на місці."
+
+#: tools/skaynex_doctor.py:224
+msgid "Install the missing packages:"
+msgstr "Встановіть пакунки, яких бракує:"
+
+#: tools/skaynex_doctor.py:201
+msgid "Install with: {command}"
+msgstr "Встановлення: {command}"
+
+#: tools/skaynex_doctor.py:209
+msgid "Hyprland {version} is too old: Skaynex needs {minimum}+ (Lua config). Update Hyprland, or use GNOME."
+msgstr "Hyprland {version} застарий: Skaynex потрібна версія {minimum}+ (конфігурація на Lua). Оновіть Hyprland або скористайтеся GNOME."
+
+#: tools/skaynex_doctor.py:227
+msgid "{name}: not packaged here, see {url}"
+msgstr "{name}: тут немає пакунка, див. {url}"
+
+#: bin/skaynex:77
+msgid "Skaynex is not installed: run install.sh (Omarchy), install-hyprland.sh (Hyprland) or install-gnome.sh (GNOME)."
+msgstr "Skaynex не встановлено: запустіть install.sh (Omarchy), install-hyprland.sh (Hyprland) або install-gnome.sh (GNOME)."
+
+#: bin/skaynex:82
+msgid "this command is for Omarchy."
+msgstr "ця команда для Omarchy."
+
+#: bin/skaynex:86
+#: bin/skaynex:228
+msgid "Python 3 is needed for this."
+msgstr "Для цього потрібен Python 3."
+
+#: bin/skaynex:89
+msgid "Pillow is needed: sudo pacman -S python-pillow"
+msgstr "Потрібен Pillow: sudo pacman -S python-pillow"
+
+#: bin/skaynex:91
+msgid "Pillow is needed: sudo apt install python3-pil"
+msgstr "Потрібен Pillow: sudo apt install python3-pil"
+
+#: bin/skaynex:119
+msgid "Skaynex is not the active theme; try: skaynex accent crimson"
+msgstr "Skaynex не є активною темою; спробуйте: skaynex accent crimson"
+
+#: bin/skaynex:185
+#, c-format
+msgid "%s is not built; run: skaynex rebuild"
+msgstr "%s: тему не зібрано; виконайте: skaynex rebuild"
+
+#: bin/skaynex:223
+#, c-format
+msgid "No wallpaper tool found (swww, hyprpaper or swaybg); set %s yourself."
+msgstr "Не знайдено програми для шпалер (swww, hyprpaper або swaybg); встановіть %s самостійно."
+
+#: bin/skaynex:274
+msgid "Skaynex settings applied."
+msgstr "Налаштування Skaynex застосовано."
+
+#: bin/skaynex:282
+msgid "Skaynex Settings needs PyGObject with libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+msgstr "Для «Налаштувань Skaynex» потрібен PyGObject з libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+
+#: bin/skaynex:307
+msgid "usage: skaynex set <glass|motion|gaps|corners|accent> <value>"
+msgstr "використання: skaynex set <glass|motion|gaps|corners|accent> <value>"
+
+#: bin/skaynex:329
+msgid "Skaynex is installed but not active. Try: skaynex accent crimson"
+msgstr "Skaynex встановлено, але не активовано. Спробуйте: skaynex accent crimson"
+
+#: bin/skaynex:342
+#, c-format
+msgid "  more lights: %s"
+msgstr "  інші підсвітки: %s"
+
+#: bin/skaynex:343
+msgid "  or any colour: skaynex accent \"#rrggbb\""
+msgstr "  або будь-який колір: skaynex accent \"#rrggbb\""
+
+#: bin/skaynex:349
+#, c-format
+msgid "Building Skaynex in %s (wallpapers take a minute)…"
+msgstr "Збирання Skaynex у кольорі %s (шпалери займуть близько хвилини)…"
+
+#: bin/skaynex:366
+#, c-format
+msgid "%s exists and is not Skaynex's"
+msgstr "%s уже існує і не належить Skaynex"
+
+#: bin/skaynex:376
+#: bin/skaynex:391
+#, c-format
+msgid "Skaynex %s"
+msgstr "Skaynex %s"
+
+#: bin/skaynex:387
+msgid "Skaynex Custom"
+msgstr "Skaynex (власний колір)"
+
+#: bin/skaynex:388
+#, c-format
+msgid "unknown accent '%s' (choose: %s, or a colour like \"#ff8800\")"
+msgstr "невідомий акцент '%s' (виберіть: %s або колір на зразок \"#ff8800\")"
+
+#: bin/skaynex:395
+msgid "usage: skaynex wallpaper new [scene] [--size WxH]"
+msgstr "використання: skaynex wallpaper new [scene] [--size WxH]"
+
+#: bin/skaynex:406
+msgid "size must look like 3840x2160"
+msgstr "розмір має бути на зразок 3840x2160"
+
+#: bin/skaynex:416
+#, c-format
+msgid "Rendering a new %s in %s…"
+msgstr "Малюю нову сцену %s у кольорі %s…"
+
+#: bin/skaynex:430
+#, c-format
+msgid "New wallpaper: %s"
+msgstr "Нові шпалери: %s"
+
+#: bin/skaynex:444
+msgid "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+msgstr "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
+
+#: bin/skaynex:451
+#, c-format
+msgid "VS Code (%s): Preferences > Color Theme > Skaynex"
+msgstr "VS Code (%s): Preferences > Color Theme > Skaynex"
+
+#: bin/skaynex:455
+#, c-format
+msgid "VS Code not found; to add the theme later: code --install-extension %s"
+msgstr "VS Code не знайдено; щоб додати тему пізніше: code --install-extension %s"
+
+#: bin/skaynex:463
+msgid "this needs PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+msgstr "потрібен PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+
+#: bin/skaynex:473
+msgid "usage: skaynex icons [build|remove]"
+msgstr "використання: skaynex icons [build|remove]"
+
+#: bin/skaynex:496
+msgid "gsettings not found"
+msgstr "gsettings не знайдено"
+
+#: bin/skaynex:536
+msgid "Frost is on GNOME for now; Omarchy and Hyprland stay night."
+msgstr "Frost поки що є лише в GNOME; Omarchy і Hyprland лишаються в нічному режимі."
+
+#: bin/skaynex:539
+msgid "Skaynex follows the system: Frost when it is light, night when it is dark."
+msgstr "Skaynex слідує за системою: Frost у світлому режимі, ніч — у темному."
+
+#: bin/skaynex:540
+msgid "Skaynex stays night."
+msgstr "Skaynex лишається в нічному режимі."
+
+#: bin/skaynex:541
+msgid "Skaynex stays Frost."
+msgstr "Skaynex лишається в режимі Frost."
+
+#: bin/skaynex:547
+#, c-format
+msgid "mode: %s"
+msgstr "режим: %s"
+
+#: bin/skaynex:548
+msgid "usage: skaynex mode auto|night|frost"
+msgstr "використання: skaynex mode auto|night|frost"
+
+#: bin/skaynex:580
+#, c-format
+msgid "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick"
+msgstr "Немає systemd: додайте до crontab такий рядок:  */15 * * * * %s/bin/skaynex auto tick"
+
+#: bin/skaynex:583
+#, c-format
+msgid "Skaynex follows the time of day: %s"
+msgstr "Skaynex змінюється з часом доби: %s"
+
+#: bin/skaynex:590
+msgid "Skaynex keeps the light you choose."
+msgstr "Skaynex зберігає вибрану підсвітку."
+
+#: bin/skaynex:594
+#, c-format
+msgid "auto: on (%s)"
+msgstr "auto: увімк. (%s)"
+
+#: bin/skaynex:594
+msgid "auto: off"
+msgstr "auto: вимк."
+
+#: bin/skaynex:596
+msgid "usage: skaynex auto on|off"
+msgstr "використання: skaynex auto on|off"
+
+#: bin/skaynex:625
+msgid "Skaynex bar applied. Undo with: skaynex bar reset"
+msgstr "Панель Skaynex застосовано. Скасувати: skaynex bar reset"
+
+#: bin/skaynex:628
+msgid "no saved bar to restore"
+msgstr "немає збереженої панелі для відновлення"
+
+#: bin/skaynex:632
+msgid "Your previous bar is back."
+msgstr "Попередню панель повернуто."
+
+#: bin/skaynex:634
+msgid "usage: skaynex bar [reset]"
+msgstr "використання: skaynex bar [reset]"
+
+#: bin/skaynex:641
+msgid "Skaynex was installed from a package; update it with your package manager, then: skaynex apply"
+msgstr "Skaynex встановлено з пакунка; оновіть його менеджером пакунків, потім виконайте: skaynex apply"
+
+#: bin/skaynex:657
+msgid "Skaynex is up to date."
+msgstr "Skaynex має найновішу версію."
+
+#: bin/skaynex:662
+msgid "install Python 3 first"
+msgstr "спершу встановіть Python 3"
+
+#: install.sh:58
+#: install-hyprland.sh:76
+#: install-gnome.sh:89
+#, c-format
+msgid "unknown accent '%s' (choose: %s)"
+msgstr "невідомий акцент '%s' (виберіть: %s)"
+
+#: install.sh:62
+#: install-hyprland.sh:100
+#: install-gnome.sh:93
+msgid "run this as your user, not root"
+msgstr "запускайте від свого користувача, не від root"
+
+#: install.sh:63
+msgid "Omarchy not found. Skaynex is an Omarchy theme: https://omarchy.org"
+msgstr "Omarchy не знайдено. Skaynex — це тема для Omarchy: https://omarchy.org"
+
+#: install.sh:64
+#: install-hyprland.sh:102
+#: install-gnome.sh:97
+msgid "run this from a Skaynex checkout"
+msgstr "запускайте з копії репозиторію Skaynex"
+
+#: install.sh:76
+#, c-format
+msgid "moved existing %s to %s"
+msgstr "наявний %s переміщено до %s"
+
+#: install.sh:104
+#, c-format
+msgid "Built the four Skaynex themes from your settings and linked them into %s"
+msgstr "Чотири теми Skaynex зібрано з ваших налаштувань і пов'язано з %s"
+
+#: install.sh:110
+msgid "Python 3 not found: installed with default settings (skaynex set needs Python)"
+msgstr "Python 3 не знайдено: встановлено з типовими налаштуваннями (для skaynex set потрібен Python)"
+
+#: install.sh:118
+#, c-format
+msgid "Linked the Skaynex icon and cursor themes into %s"
+msgstr "Теми значків і курсора Skaynex пов'язано з %s"
+
+#: install.sh:125
+#: install-hyprland.sh:237
+msgid "could not put your apps on Skaynex tiles (needs PyGObject); later: skaynex icons"
+msgstr "не вдалося розмістити значки програм на плитках Skaynex (потрібен PyGObject); пізніше: skaynex icons"
+
+#: install.sh:126
+msgid "Installed the skaynex command, Skaynex Settings and the prompt hook"
+msgstr "Встановлено команду skaynex, «Налаштування Skaynex» і обробник запрошення"
+
+#: install.sh:136
+#, c-format
+msgid "Switching to Skaynex %s"
+msgstr "Перемикання на Skaynex %s"
+
+#: install.sh:144
+msgid "Skaynex is installed."
+msgstr "Skaynex встановлено."
+
+#: install.sh:145
+#: install-gnome.sh:409
+msgid "switch accent (crimson, ice, emerald, violet)"
+msgstr "змінити акцент (crimson, ice, emerald, violet)"
+
+#: install.sh:146
+#: install-gnome.sh:410
+msgid "cycle accents"
+msgstr "перебрати акценти"
+
+#: install.sh:147
+msgid "glass bar and Skaynex clock"
+msgstr "скляна панель і годинник Skaynex"
+
+#: install.sh:148
+msgid "next wallpaper (Omarchy)"
+msgstr "наступні шпалери (Omarchy)"
+
+#: install.sh:149
+msgid "remove Skaynex and go back to your previous theme"
+msgstr "вилучити Skaynex і повернути попередню тему"
+
+#: install.sh:152
+msgid "~/.local/bin is not on your PATH; open a new terminal or add it to use 'skaynex'."
+msgstr "~/.local/bin немає в PATH; відкрийте новий термінал або додайте його, щоб користуватися 'skaynex'."
+
+#: install-hyprland.sh:101
+msgid "Python 3 is needed (see: skaynex doctor)"
+msgstr "Потрібен Python 3 (див.: skaynex doctor)"
+
+#: install-hyprland.sh:106
+#, c-format
+msgid "Hyprland not found; installing anyway (it needs Hyprland %s+ to take effect)"
+msgstr "Hyprland не знайдено; встановлення все одно триває (для роботи потрібен Hyprland %s+)"
+
+#: install-hyprland.sh:108
+#, c-format
+msgid "Hyprland %s found; Skaynex needs %s or newer (Lua config). Update Hyprland first."
+msgstr "Знайдено Hyprland %s; Skaynex потрібна версія %s або новіша (конфігурація на Lua). Спершу оновіть Hyprland."
+
+#: install-hyprland.sh:111
+#, c-format
+msgid "~/.config/hypr/hyprland.lua not found: Hyprland %s+ reads its config from there"
+msgstr "~/.config/hypr/hyprland.lua не знайдено: Hyprland %s+ читає конфігурацію звідти"
+
+#: install-hyprland.sh:115
+#, c-format
+msgid "%s is not installed; its Skaynex config is installed for when it is (see: skaynex doctor)"
+msgstr "%s не встановлено; його конфігурацію Skaynex уже встановлено на майбутнє (див.: skaynex doctor)"
+
+#: install-hyprland.sh:124
+#, c-format
+msgid "Saving your current setup to %s"
+msgstr "Збереження поточного налаштування до %s"
+
+#: install-hyprland.sh:202
+#, c-format
+msgid "alacritty.toml already imports files; add \"%s/alacritty.toml\" to general.import yourself"
+msgstr "alacritty.toml уже імпортує файли; додайте \"%s/alacritty.toml\" до general.import самостійно"
+
+#: install-hyprland.sh:218
+#: install-gnome.sh:385
+msgid "Building the four Skaynex accents from your settings"
+msgstr "Збирання чотирьох акцентів Skaynex з ваших налаштувань"
+
+#: install-hyprland.sh:231
+msgid "Wiring Hyprland, the bar, launcher, notifications, lock screen and terminals"
+msgstr "Під'єднання Hyprland, панелі, меню запуску, сповіщень, екрана блокування й терміналів"
+
+#: install-hyprland.sh:242
+msgid "Skaynex is installed for Hyprland."
+msgstr "Skaynex встановлено для Hyprland."
+
+#: install-hyprland.sh:243
+msgid "switch accent, or any colour: skaynex accent \"#ff8800\""
+msgstr "змінити акцент або будь-який колір: skaynex accent \"#ff8800\""
+
+#: install-hyprland.sh:244
+msgid "glass, motion, gaps, corners (or: skaynex app)"
+msgstr "скло, анімація, відступи, заокруглення (або: skaynex app)"
+
+#: install-hyprland.sh:245
+msgid "a never-seen wallpaper"
+msgstr "ще небачені шпалери"
+
+#: install-hyprland.sh:246
+msgid "check what is missing on this system"
+msgstr "перевірити, чого бракує в системі"
+
+#: install-hyprland.sh:247
+msgid "put your previous setup back"
+msgstr "повернути попереднє налаштування"
+
+#: install-hyprland.sh:249
+msgid "Restart Waybar and mako (or log out and in) if they were not running."
+msgstr "Перезапустіть Waybar і mako (або вийдіть і увійдіть знову), якщо вони не працювали."
+
+#: install-gnome.sh:82
+#, c-format
+msgid "%s is not a Skaynex package"
+msgstr "%s не є пакунком Skaynex"
+
+#: install-gnome.sh:94
+msgid "dconf not found; this installer is for GNOME"
+msgstr "dconf не знайдено; цей встановлювач для GNOME"
+
+#: install-gnome.sh:95
+msgid "Python 3 is needed (sudo apt install python3)"
+msgstr "Потрібен Python 3 (sudo apt install python3)"
+
+#: install-gnome.sh:96
+msgid "this does not look like a GNOME session; continuing anyway"
+msgstr "це не схоже на сеанс GNOME; продовжую все одно"
+
+#: install-gnome.sh:121
+#, c-format
+msgid "Saving your current look to %s"
+msgstr "Збереження поточного вигляду до %s"
+
+#: install-gnome.sh:250
+#, c-format
+msgid "keeping your own %s/%s"
+msgstr "залишаю ваш власний %s/%s"
+
+#: install-gnome.sh:324
+msgid "Shaping the top bar into a floating pane of glass"
+msgstr "Верхня панель перетворюється на плаваючу скляну пластину"
+
+#: install-gnome.sh:393
+msgid "Installing your custom accent"
+msgstr "Встановлення вашого акценту"
+
+#: install-gnome.sh:399
+msgid "could not put your apps on Skaynex tiles (needs PyGObject)"
+msgstr "не вдалося розмістити значки програм на плитках Skaynex (потрібен PyGObject)"
+
+#: install-gnome.sh:404
+msgid "could not start the day/night watcher"
+msgstr "не вдалося запустити стеження за днем і ніччю"
+
+#: install-gnome.sh:408
+msgid "Skaynex is installed for GNOME."
+msgstr "Skaynex встановлено для GNOME."
+
+#: install-gnome.sh:411
+msgid "Frost by day, night after dark (or: night, frost)"
+msgstr "Frost удень, ніч після заходу сонця (або: night, frost)"
+
+#: install-gnome.sh:412
+msgid "back to the look you had before"
+msgstr "повернути попередній вигляд"
+
+#: install-gnome.sh:414
+msgid "Close every GNOME Terminal window and open a new one, and reopen other apps: they read fonts and styles only when they start."
+msgstr "Закрийте всі вікна GNOME Terminal і відкрийте нове, а також перезапустіть інші програми: шрифти й стилі вони читають лише під час запуску."
+
+#: install-gnome.sh:416
+#, c-format
+msgid "%s is not installed; the prompt icons need it."
+msgstr "%s не встановлено; він потрібен для значків запрошення."
+
+#: install-plymouth.sh:28
+msgid "Plymouth is not installed on this system."
+msgstr "Plymouth не встановлено в цій системі."
+
+#: install-plymouth.sh:30
+msgid "Omarchy already themes its boot splash from Skaynex's colours; nothing to do."
+msgstr "Omarchy вже оформлює заставку завантаження в кольорах Skaynex; нічого робити не потрібно."
+
+#: install-plymouth.sh:53
+msgid "Install the splash first."
+msgstr "Спершу встановіть заставку."
+
+#: install-plymouth.sh:54
+msgid "Showing the splash for 8 seconds on a spare virtual console (press nothing)…"
+msgstr "Заставку буде показано 8 секунд на вільній віртуальній консолі (нічого не натискайте)…"
+
+#: install-plymouth.sh:64
+msgid "Done. If you saw the planet and the password box, it is safe to reboot."
+msgstr "Готово. Якщо ви бачили планету й поле пароля, можна перезавантажуватися."
+
+#: install-plymouth.sh:69
+msgid "No previous splash saved."
+msgstr "Збереженої попередньої заставки немає."
+
+#: install-plymouth.sh:76
+msgid "Done."
+msgstr "Готово."
+
+#: install-plymouth.sh:81
+#, c-format
+msgid "unknown light '%s' (crimson, ice, emerald, violet)"
+msgstr "невідома підсвітка '%s' (crimson, ice, emerald, violet)"
+
+#: install-plymouth.sh:83
+#, c-format
+msgid "This copies the Skaynex %s splash to %s, makes it the default and rebuilds the initramfs."
+msgstr "Заставку Skaynex %s буде скопійовано до %s, призначено типовою, а initramfs буде перезібрано."
+
+#: install-plymouth.sh:91
+msgid "Skaynex splash installed. Check it with ./install-plymouth.sh --preview; undo with --remove."
+msgstr "Заставку Skaynex встановлено. Перевірка: ./install-plymouth.sh --preview; скасування: --remove."
+
+#: uninstall.sh:26
+#, c-format
+msgid "Switching back to %s"
+msgstr "Повернення до %s"
+
+#: uninstall.sh:59
+#, c-format
+msgid "Skaynex removed. Backups, if any, are in %s/backup"
+msgstr "Skaynex вилучено. Резервні копії, якщо є, лежать у %s/backup"
+
+#: uninstall-hyprland.sh:21
+msgid "Removing the lines Skaynex added"
+msgstr "Вилучення рядків, доданих Skaynex"
+
+#: uninstall-hyprland.sh:30
+msgid "Restoring your files"
+msgstr "Відновлення ваших файлів"
+
+#: uninstall-hyprland.sh:68
+msgid "Skaynex removed. Restart Waybar and mako if they look unchanged."
+msgstr "Skaynex вилучено. Перезапустіть Waybar і mako, якщо вони не змінилися."
+
+#: uninstall-gnome.sh:28
+msgid "Restoring GNOME settings"
+msgstr "Відновлення налаштувань GNOME"
+
+#: uninstall-gnome.sh:36
+msgid "Restoring GTK and fastfetch files"
+msgstr "Відновлення файлів GTK і fastfetch"
+
+#: uninstall-gnome.sh:73
+msgid "Skaynex removed. Close all GNOME Terminal windows and reopen apps to see your old look."
+msgstr "Skaynex вилучено. Закрийте всі вікна GNOME Terminal і перезапустіть програми, щоб побачити попередній вигляд."
+
+#: bin/skaynex:2
+msgid ""
+"skaynex: Skaynex on Omarchy, on Hyprland without Omarchy, or on GNOME.\n"
+"\n"
+"  skaynex                          show the active accent\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             more lights, built on demand: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         any colour: builds and applies Skaynex in it\n"
+"  skaynex accent next              cycle the built-in accents\n"
+"  skaynex list                     list the accents\n"
+"  skaynex wallpaper new [scene]    a new variation of the scenes, never seen before\n"
+"                                   (scene: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      open Skaynex Settings (the same, with a window)\n"
+"  skaynex settings                 show your settings (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         glass: off, soft, balanced, strong\n"
+"  skaynex set motion calm          motion: lively, calm, off\n"
+"  skaynex set gaps wide            gaps: compact, normal, wide\n"
+"  skaynex set corners 18           corners: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost by day and night after dark (auto), or one always\n"
+"  skaynex apply                    rebuild and re-apply after editing the file by hand\n"
+"  skaynex editors                  Neovim, btop and VS Code themes in every light\n"
+"  skaynex icons                    put every installed app on a Skaynex tile (after installing apps)\n"
+"  skaynex auto on | off            change light with the time of day (schedule in the config)\n"
+"  skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back\n"
+"  skaynex update                   pull the latest Skaynex and re-apply it\n"
+"  skaynex doctor                   what this system still needs, with the install command\n"
+"  skaynex setup                    install for the desktop you are running (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     this text"
+msgstr ""
+"skaynex: Skaynex в Omarchy, у Hyprland без Omarchy або в GNOME.\n"
+"\n"
+"  skaynex                          показати активний акцент\n"
+"  skaynex accent <name>            crimson, ice, emerald, violet\n"
+"  skaynex accent amber             інші підсвітки, збираються на запит: amber, rose, ocean, lime, coral, mono\n"
+"  skaynex accent \"#ff8800\"         будь-який колір: збирає й застосовує Skaynex у ньому\n"
+"  skaynex accent next              перебрати вбудовані акценти\n"
+"  skaynex list                     список акцентів\n"
+"  skaynex wallpaper new [scene]    новий, ще небачений варіант сцен\n"
+"                                   (scene: horizon, aurora, drift, refraction)\n"
+"  skaynex wallpaper new --size 5120x1440\n"
+"  skaynex app                      відкрити «Налаштування Skaynex» (те саме, у вікні)\n"
+"  skaynex settings                 показати налаштування (~/.config/skaynex/config)\n"
+"  skaynex set glass strong         скло: off, soft, balanced, strong\n"
+"  skaynex set motion calm          анімація: lively, calm, off\n"
+"  skaynex set gaps wide            відступи: compact, normal, wide\n"
+"  skaynex set corners 18           заокруглення: 0 - 24\n"
+"  skaynex mode auto|night|frost    GNOME: Frost удень і ніч після заходу (auto) або завжди один\n"
+"  skaynex apply                    перезібрати й застосувати після ручного редагування файлу\n"
+"  skaynex editors                  теми Neovim, btop і VS Code у всіх підсвітках\n"
+"  skaynex icons                    розмістити всі встановлені програми на плитках Skaynex (після встановлення)\n"
+"  skaynex auto on | off            змінювати підсвітку з часом доби (розклад у конфігурації)\n"
+"  skaynex bar | bar reset          Omarchy: готова скляна панель або повернення вашої\n"
+"  skaynex update                   завантажити найновіший Skaynex і застосувати його\n"
+"  skaynex doctor                   чого ще бракує системі, з командою встановлення\n"
+"  skaynex setup                    встановити для поточного робочого столу (Omarchy, Hyprland, GNOME)\n"
+"  skaynex help                     цей текст"
+
+#: bin/skaynex (launcher entry)
+msgid "Skaynex Settings"
+msgstr "Налаштування Skaynex"
+
+#: bin/skaynex (launcher entry)
+msgid "Accent, glass, motion, corners and wallpapers"
+msgstr "Акцент, скло, анімація, заокруглення та шпалери"
