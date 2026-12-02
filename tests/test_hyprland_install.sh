@@ -83,6 +83,7 @@ check "new wallpaper outside the checkout" bash -c "ls \"$HOME/.local/share/skay
 SKAYNEX_SIZE=320x180 skaynex accent amber >/dev/null 2>&1
 check "named light: status says Amber" bash -c "skaynex | grep -q 'Skaynex Amber'"
 check "named light saved" grep -q "^accent = amber" "$HOME/.config/skaynex/config"
+check "named light icons asked for" grep -q "icon-theme Skaynex-Amber" "$HOME/calls.log"
 
 echo "reinstall"
 bash "$REPO_DIR/install-hyprland.sh" --accent ice >/dev/null 2>&1

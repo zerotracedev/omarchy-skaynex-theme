@@ -38,7 +38,10 @@ remove_link() {
 
 for accent in "${ACCENTS[@]}"; do
   remove_link "$THEMES_DIR/skaynex-$accent"
-  remove_link "$HOME/.local/share/icons/Skaynex-${accent^}"
+done
+# Every Skaynex icon theme link (shipped lights, named lights, custom).
+for link in "$HOME"/.local/share/icons/Skaynex-*; do
+  [[ -L $link && $(readlink "$link") == *skaynex* ]] && rm -f "$link"
 done
 remove_link "$HOOK_PATH"
 remove_link "$BIN_PATH"

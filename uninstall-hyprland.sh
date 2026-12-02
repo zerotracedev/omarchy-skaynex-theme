@@ -5,7 +5,6 @@
 # the terminal configs. Your settings in ~/.config/skaynex stay.
 set -euo pipefail
 
-ACCENTS=(crimson ice emerald violet custom)
 STATE_DIR="$HOME/.local/share/skaynex-hypr"
 BACKUP="$STATE_DIR/original"
 CURRENT="$HOME/.config/skaynex/current"
@@ -44,9 +43,9 @@ if [[ -s $BACKUP/icon-theme ]] && command -v gsettings >/dev/null; then
   gsettings set org.gnome.desktop.interface icon-theme "$(tr -d "'" <"$BACKUP/icon-theme")" 2>/dev/null || true
 fi
 
-for accent in "${ACCENTS[@]}"; do
-  link="$HOME/.local/share/icons/Skaynex-${accent^}"
-  [[ -L $link ]] && rm -f "$link"
+# Every Skaynex icon theme link (shipped lights, named lights, custom).
+for link in "$HOME"/.local/share/icons/Skaynex-*; do
+  [[ -L $link && $(readlink "$link") == *skaynex* ]] && rm -f "$link"
 done
 rm -f "$CURRENT" "$HOME/.local/share/applications/skaynex-settings.desktop"
 [[ -L $HOME/.local/share/icons/hicolor/scalable/apps/skaynex.svg ]] && rm -f "$HOME/.local/share/icons/hicolor/scalable/apps/skaynex.svg"

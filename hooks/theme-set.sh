@@ -47,8 +47,13 @@ restore_user_prompt() {
 # Omarchy sets the Adwaita icons on every switch (omarchy-theme-set-gnome) and
 # runs this hook after that, so the Skaynex icons win while Skaynex is active.
 use_skaynex_icons() {
-  local accent=${theme_name#skaynex-}
-  local icons="Skaynex-${accent^}"
+  local accent=${theme_name#skaynex-} icons
+  if [[ $accent == custom ]]; then
+    # Skaynex-Custom, or Skaynex-<Light> for a named light such as amber.
+    icons=$(basename "$(find "$HOME/.local/share/skaynex/custom/icons" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | head -1)")
+  else
+    icons="Skaynex-${accent^}"
+  fi
   [[ -d $HOME/.local/share/icons/$icons ]] || return 0
   command -v gsettings >/dev/null || return 0
   gsettings set org.gnome.desktop.interface icon-theme "$icons" 2>/dev/null || true

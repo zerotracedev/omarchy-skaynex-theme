@@ -125,21 +125,35 @@ backup_original() {
 # Themes, icons, terminal profiles
 # --------------------------------------------------------------------------- #
 
+SHIPPED_PROFILE_NAMES=("'Skaynex Crimson'" "'Skaynex Ice'" "'Skaynex Emerald'" "'Skaynex Violet'")
+
+# find_profile <name> [custom]: the profile with that name; for the custom slot,
+# any Skaynex profile that is not one of the shipped lights, so trying another
+# colour or named light renames the one profile instead of adding another.
 find_profile() {
-  local name=$1 id
+  local name=$1 slot=${2:-} id current shipped
   for id in $(dconf list "$TERMINAL_PROFILES/" | grep '^:' | tr -d ':/'); do
-    if [[ $(dconf read "$TERMINAL_PROFILES/:$id/visible-name") == "'$name'" ]]; then
+    current=$(dconf read "$TERMINAL_PROFILES/:$id/visible-name")
+    if [[ $current == "'$name'" ]]; then
       echo "$id"
       return
+    fi
+    if [[ $slot == custom && $current == "'Skaynex "* ]]; then
+      shipped=false
+      for known in "${SHIPPED_PROFILE_NAMES[@]}"; do [[ $current == "$known" ]] && shipped=true; done
+      if [[ $shipped == false ]]; then
+        echo "$id"
+        return
+      fi
     fi
   done
 }
 
 terminal_profile() {
-  local source_dir=$1 id list
+  local source_dir=$1 slot=${2:-} id list
   # shellcheck source=/dev/null
   source "$source_dir/theme.env"
-  id=$(find_profile "$TERMINAL_NAME")
+  id=$(find_profile "$TERMINAL_NAME" "$slot")
   if [[ -z $id ]]; then
     id=$(cat /proc/sys/kernel/random/uuid)
     list=$(dconf read "$TERMINAL_PROFILES/list")
@@ -191,7 +205,7 @@ install_theme() {
   cp "$source/terminal.css" "$dir/gnome-terminal.css"
   cp "$source/prompt.zsh" "$source/logo.txt" "$dir/"
   sed "s|__THEME_DIR__|$dir|g" "$source/fastfetch.jsonc" >"$dir/fastfetch.jsonc"
-  profile=$(terminal_profile "$source")
+  profile=$(terminal_profile "$source" "$([[ $key == custom ]] && echo custom)")
   sed -e "s|__THEME_DIR__|$dir|g" -e "s|__TERMINAL_PROFILE__|$profile|g" \
     "$source/theme.env" >"$dir/theme.env"
 }
@@ -303,7 +317,7 @@ main() {
   if [[ -n $custom_dir ]]; then
     say "Installing your custom accent"
     install_theme custom "$custom_dir/gnome" "$custom_dir/omarchy/backgrounds"
-    link_icons "$custom_dir/icons/Skaynex-Custom"
+    link_icons "$(find "$custom_dir/icons" -mindepth 1 -maxdepth 1 -type d | head -1)"   # Skaynex-Custom or Skaynex-<Light>
   fi
   link_configs
   setup_shell

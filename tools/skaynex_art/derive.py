@@ -123,6 +123,6 @@ def resolve_palette(spec: str) -> Palette:
         return VARIANTS[key]
     if key in NAMED_LIGHTS:
         colour, tagline = NAMED_LIGHTS[key]
-        accent = AccentDeriver().derive(colour, title=key.title())
+        accent = AccentDeriver().derive(colour, key=key, title=key.title())
         return Palette(replace(accent, tagline=tagline))
     return Palette(AccentDeriver().derive(spec))

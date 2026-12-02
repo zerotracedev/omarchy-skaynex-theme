@@ -1,0 +1,80 @@
+{
+  "name": "skaynex-theme",
+  "displayName": "Skaynex",
+  "description": "Glass-dark themes in ten lights, matching the Skaynex desktop.",
+  "version": "1.0.0",
+  "publisher": "zerotracedev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zerotracedev/omarchy-skaynex-theme"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "dark",
+    "glass",
+    "skaynex",
+    "omarchy",
+    "hyprland"
+  ],
+  "icon": "icon.png",
+  "contributes": {
+    "themes": [
+      {
+        "label": "Skaynex Crimson",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-crimson.json"
+      },
+      {
+        "label": "Skaynex Ice",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-ice.json"
+      },
+      {
+        "label": "Skaynex Emerald",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-emerald.json"
+      },
+      {
+        "label": "Skaynex Violet",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-violet.json"
+      },
+      {
+        "label": "Skaynex Amber",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-amber.json"
+      },
+      {
+        "label": "Skaynex Rose",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-rose.json"
+      },
+      {
+        "label": "Skaynex Ocean",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-ocean.json"
+      },
+      {
+        "label": "Skaynex Lime",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-lime.json"
+      },
+      {
+        "label": "Skaynex Coral",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-coral.json"
+      },
+      {
+        "label": "Skaynex Mono",
+        "uiTheme": "vs-dark",
+        "path": "./themes/skaynex-mono.json"
+      }
+    ]
+  }
+}

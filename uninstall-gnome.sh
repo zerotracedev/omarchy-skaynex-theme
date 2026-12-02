@@ -46,8 +46,10 @@ fi
 
 for accent in "${ACCENTS[@]}"; do
   rm -rf "${THEMES_DIR:?}/skaynex-$accent"
-  link="$HOME/.local/share/icons/Skaynex-${accent^}"
-  [[ -L $link ]] && rm -f "$link"
+done
+# Every Skaynex icon theme link (shipped lights, named lights, custom).
+for link in "$HOME"/.local/share/icons/Skaynex-*; do
+  [[ -L $link && $(readlink "$link") == *skaynex* ]] && rm -f "$link"
 done
 [[ -L $BIN_PATH && $(readlink "$BIN_PATH") == *skaynex* ]] && rm -f "$BIN_PATH"
 rm -rf "$BACKUP"

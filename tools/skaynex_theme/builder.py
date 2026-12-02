@@ -8,6 +8,7 @@ of this repo gives a working (glass-less) Skaynex too.
 
 from __future__ import annotations
 
+import json
 import shutil
 from dataclasses import asdict
 from pathlib import Path
@@ -17,6 +18,7 @@ from skaynex_art.ascii import mark_text
 from skaynex_art.palette import DEFAULT_VARIANT, VARIANTS, Palette, hex_to_rgb
 
 from .settings import Settings
+from .vsix import build_vsix
 
 # Files every variant ships, rendered from templates/<name>.tpl.
 THEME_FILES = (
@@ -94,6 +96,7 @@ class ThemeBuilder:
             written += self.build_variant(palette)
             written += self.build_gnome(palette)
             written += self.build_hyprland(palette)
+        written += self.build_editors()
         written += self.build_root()
         return written
 
@@ -152,6 +155,47 @@ class ThemeBuilder:
         logo = target / "logo.txt"
         logo.write_text(mark_text(), encoding="utf-8")
         return written + [logo]
+
+    def build_editors(self) -> list[Path]:
+        """VS Code, Neovim and btop themes for every light, shipped and named."""
+        from skaynex_art.derive import NAMED_LIGHTS, resolve_palette
+
+        palettes = list(VARIANTS.values()) + [resolve_palette(name) for name in NAMED_LIGHTS]
+        root = self.root / "editors"
+        themes_dir = root / "vscode" / "themes"
+        for folder in (themes_dir, root / "nvim" / "colors", root / "btop"):
+            folder.mkdir(parents=True, exist_ok=True)
+        written, contributes = [], []
+        for palette in palettes:
+            context = TemplateContext(palette, self.settings).values()
+            outputs = {
+                themes_dir / f"skaynex-{palette.key}.json": "editors/vscode-theme.json",
+                root / "nvim" / "colors" / f"skaynex-{palette.key}.lua": "editors/nvim.lua",
+                root / "btop" / f"skaynex-{palette.key}.theme": "editors/btop.theme",
+            }
+            for path, template in outputs.items():
+                path.write_text(self.render(template, context), encoding="utf-8")
+                written.append(path)
+            contributes.append({"label": f"Skaynex {palette.accent.title}", "uiTheme": "vs-dark",
+                                "path": f"./themes/skaynex-{palette.key}.json"})
+        manifest = {
+            "name": "skaynex-theme",
+            "displayName": "Skaynex",
+            "description": "Glass-dark themes in ten lights, matching the Skaynex desktop.",
+            "version": "1.0.0",
+            "publisher": "zerotracedev",
+            "license": "MIT",
+            "repository": {"type": "git", "url": "https://github.com/zerotracedev/omarchy-skaynex-theme"},
+            "engines": {"vscode": "^1.80.0"},
+            "categories": ["Themes"],
+            "keywords": ["dark", "glass", "skaynex", "omarchy", "hyprland"],
+            "icon": "icon.png",
+            "contributes": {"themes": contributes},
+        }
+        manifest_path = root / "vscode" / "package.json"
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        vsix = build_vsix(root / "vscode", root / f"skaynex-theme-{manifest['version']}.vsix")
+        return written + [manifest_path, vsix]
 
     def build_root(self) -> list[Path]:
         """Mirror the default variant's colour files, backgrounds and preview at the repo root."""

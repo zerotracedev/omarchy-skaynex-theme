@@ -62,6 +62,10 @@ SKAYNEX_SIZE=320x180 skaynex wallpaper new drift >/dev/null 2>&1
 check "new wallpaper set" bash -c "dconf read /org/gnome/desktop/background/picture-uri | grep -q 'skaynex-custom/backgrounds/03-skaynex-drift-'"
 check "five terminal profiles now" test "$(dconf read /org/gnome/terminal/legacy/profiles:/list | grep -o "'" | wc -l)" -eq 12
 
+SKAYNEX_SIZE=320x180 skaynex accent ocean >/dev/null 2>&1
+check "named light icons" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Ocean'"
+check "named light icon theme linked" test -f "$HOME/.local/share/icons/Skaynex-Ocean/index.theme"
+
 echo "reinstall"
 "$REPO_DIR/install-gnome.sh" --accent violet >/dev/null 2>&1
 check "no duplicate profiles" test "$(dconf read /org/gnome/terminal/legacy/profiles:/list | grep -o "'" | wc -l)" -eq 12
@@ -76,6 +80,7 @@ check "zshrc clean" bash -c "! grep -q skaynex-theme \"$HOME/.zshrc\""
 check "themes removed" test ! -e "$HOME/.local/share/omarchy-themes/skaynex-ice"
 check "icon links removed" test ! -e "$HOME/.local/share/icons/Skaynex-Ice"
 check "custom theme removed" test ! -e "$HOME/.local/share/omarchy-themes/skaynex-custom"
+check "named light icon link removed" test ! -e "$HOME/.local/share/icons/Skaynex-Ocean"
 echo
 if ((failures)); then echo "$failures check(s) failed"; exit 1; fi
 echo "all checks passed"

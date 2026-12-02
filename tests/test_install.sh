@@ -118,6 +118,22 @@ check "bad colour rejected" bash -c "! skaynex accent '#zzzzzz' 2>/dev/null"
 SKAYNEX_SIZE=320x180 skaynex wallpaper new aurora >/dev/null 2>&1
 check "new wallpaper in Omarchy's user backgrounds" bash -c "ls \"$HOME/.config/omarchy/backgrounds/skaynex-custom\"/02-skaynex-aurora-*.jpg >/dev/null"
 
+SKAYNEX_SIZE=320x180 skaynex accent amber >/dev/null 2>&1
+check "named light active" grep -qx skaynex-custom "$HOME/.local/state/omarchy/current/theme.name"
+check "named light icons linked" test -f "$HOME/.local/share/icons/Skaynex-Amber/index.theme"
+check "hook asked for Skaynex-Amber icons" bash -c "tail -1 \"$HOME/gsettings.log\" | grep -q 'icon-theme Skaynex-Amber'"
+
+echo "editors"
+cat >"$SANDBOX/bin/code" <<'STUB'
+#!/bin/bash
+echo "code $*" >>"$HOME/code.log"
+STUB
+chmod +x "$SANDBOX/bin/code"
+skaynex editors >/dev/null 2>&1
+check "neovim colours linked" test -f "$HOME/.config/nvim/colors/skaynex-mono.lua"
+check "btop themes linked" test -f "$HOME/.config/btop/themes/skaynex-ice.theme"
+check "vs code extension installed with code" grep -q "install-extension .*skaynex-theme-.*\.vsix" "$HOME/code.log"
+
 echo "switch away"
 omarchy theme set tokyo-night
 check "user prompt restored" grep -q "my own prompt" "$HOME/.config/starship.toml"
@@ -135,6 +151,7 @@ check "back to previous theme" grep -qx tokyo-night "$HOME/.local/state/omarchy/
 check "user prompt restored after uninstall" grep -q "my own prompt" "$HOME/.config/starship.toml"
 check "theme links removed" test ! -e "$HOME/.config/omarchy/themes/skaynex-crimson"
 check "custom link removed" test ! -e "$HOME/.config/omarchy/themes/skaynex-custom"
+check "named light icon link removed" test ! -e "$HOME/.local/share/icons/Skaynex-Amber"
 check "hook removed" test ! -e "$HOME/.config/omarchy/hooks/theme-set.d/skaynex.sh"
 check "launcher entry removed" test ! -e "$HOME/.local/share/applications/skaynex-settings.desktop"
 check "command removed" test ! -e "$HOME/.local/bin/skaynex"
