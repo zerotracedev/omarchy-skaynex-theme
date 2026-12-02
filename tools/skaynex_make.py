@@ -29,14 +29,20 @@ sys.path.insert(0, str(TOOLS))
 
 from skaynex_art.derive import resolve_palette  # noqa: E402
 from skaynex_art.palette import Palette  # noqa: E402
-from skaynex_art.wallpapers import SCENES, Wallpaper  # noqa: E402
 from skaynex_icons.theme import IconThemeBuilder  # noqa: E402
 from skaynex_theme.builder import ThemeBuilder  # noqa: E402
 from skaynex_theme.settings import CONFIG_PATH, Settings  # noqa: E402
 
 
+SCENE_SLUGS = ("horizon", "aurora", "drift", "refraction")
+
+
 def render_wallpapers(palette: Palette, out: Path, width: int, height: int, seed: int,
-                      scenes: tuple[Wallpaper, ...] = SCENES) -> list[Path]:
+                      only: str | None = None) -> list[Path]:
+    # Imported here: wallpapers need Pillow, theme files and settings do not.
+    from skaynex_art.wallpapers import SCENES
+
+    scenes = tuple(scene for scene in SCENES if only in (None, scene.slug))
     out.mkdir(parents=True, exist_ok=True)
     written = []
     for scene in scenes:
@@ -107,7 +113,7 @@ def main() -> None:
     walls.add_argument("spec")
     walls.add_argument("--out", type=Path, required=True)
     walls.add_argument("--seed", type=int, default=None, help="default: a random one")
-    walls.add_argument("--scene", choices=[scene.slug for scene in SCENES], default=None)
+    walls.add_argument("--scene", choices=SCENE_SLUGS, default=None)
     walls.add_argument("--width", type=int, default=3840)
     walls.add_argument("--height", type=int, default=2160)
 
@@ -121,8 +127,7 @@ def main() -> None:
             make_accent(args.spec, args.out, args.width, args.height, Settings.load(args.config))
         else:
             seed = args.seed if args.seed is not None else random.randint(1, 999_999)
-            scenes = tuple(s for s in SCENES if args.scene in (None, s.slug))
-            render_wallpapers(resolve_palette(args.spec), args.out, args.width, args.height, seed, scenes)
+            render_wallpapers(resolve_palette(args.spec), args.out, args.width, args.height, seed, args.scene)
     except ValueError as error:
         sys.exit(f"skaynex: {error}")
 

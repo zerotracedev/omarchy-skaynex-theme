@@ -1,0 +1,40 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-install:
+    name: Build, Lua check and install tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dconf-cli dbus fontconfig
+          pip install lupa pillow
+      - name: Generated files match the templates
+        run: |
+          python3 tools/build.py >/dev/null
+          git diff --exit-code -- variants gnome hyprland colors.toml shell.toml
+      - name: Every generated hyprland.lua loads
+        run: python3 tests/check_hyprland_lua.py
+      - name: Omarchy install, switch and uninstall
+        run: bash tests/test_install.sh
+      - name: Hyprland install, switch and uninstall
+        run: bash tests/test_hyprland_install.sh
+      - name: GNOME install, switch and uninstall
+        run: bash tests/test_gnome_install.sh
+
+  real-programs:
+    name: Real Hyprland, foot, Alacritty, Rofi and Starship (Arch)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify generated files with the real programs
+        run: bash tests/verify_in_arch.sh
