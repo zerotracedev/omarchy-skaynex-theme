@@ -1,0 +1,331 @@
+#!/usr/bin/env bash
+# Install Skaynex on a GNOME desktop (tested on Ubuntu 24.04, GNOME 46).
+#
+#   ./install-gnome.sh                  install all four accents, switch to Crimson
+#   ./install-gnome.sh --accent ice     ...and switch to another accent
+#   ./install-gnome.sh --no-bar         keep your Open Bar layout (colours still follow)
+#   ./install-gnome.sh --no-shell       leave ~/.zshrc alone
+#   ./install-gnome.sh --custom DIR     install a package made by `skaynex accent #rrggbb`
+#
+# GNOME cannot blur behind ordinary app windows, so this port brings Skaynex's
+# colours, wallpapers, icons, GTK styling, a glass top bar and glass terminal,
+# and the prompt; the full window glass needs Omarchy (see install.sh).
+#
+# No sudo; only your home directory is touched. The first run saves your
+# current look to ~/.local/share/skaynex-gnome/original, and
+# ./uninstall-gnome.sh puts it back.
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+ACCENTS=(crimson ice emerald violet)
+THEMES_DIR="$HOME/.local/share/omarchy-themes"
+ICONS_DIR="$HOME/.local/share/icons"
+STATE_DIR="$HOME/.local/share/skaynex-gnome"
+BUILT_THEMES="$HOME/.local/share/skaynex/themes"   # written by `skaynex rebuild`
+ORIGINAL_BACKUP="$STATE_DIR/original"
+BIN_PATH="$HOME/.local/bin/skaynex"
+MARK="# skaynex-theme"
+FONT_FAMILY="JetBrainsMono Nerd Font Mono"
+TERMINAL_PROFILES="/org/gnome/terminal/legacy/profiles:"
+UBUNTU_DEFAULT_PROFILE="b1dcc9dd-5262-4d8d-a863-c897e6d979b9"
+OPENBAR=/org/gnome/shell/extensions/openbar
+
+MANAGED_FILES=(
+  ".config/gtk-4.0/gtk.css"
+  ".config/gtk-4.0/gtk-dark.css"
+  ".config/gtk-4.0/assets"
+  ".config/gtk-3.0/gtk.css"
+  ".config/fastfetch/config.jsonc"
+)
+MANAGED_DCONF=(
+  "/org/gnome/desktop/interface/"
+  "/org/gnome/desktop/background/"
+  "/org/gnome/desktop/screensaver/"
+  "/org/gnome/terminal/"
+  "/org/gnome/shell/extensions/openbar/"
+  "/org/gnome/shell/extensions/blur-my-shell/applications/"
+)
+
+accent="crimson"
+custom_dir=""
+set_bar=true
+set_shell=true
+
+say()  { printf '\033[1;38;2;255;46;85m::\033[0m %s\n' "$*" >&2; }
+warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
+fail() { printf '\033[1;31mxx\033[0m %s\n' "$*" >&2; exit 1; }
+
+# Not `grep -q`: it exits early, fc-list gets SIGPIPE and pipefail reports failure.
+has_font() { fc-list : family | grep -F "$FONT_FAMILY" >/dev/null; }
+extension_installed() {
+  [[ -d $HOME/.local/share/gnome-shell/extensions/$1 || -d /usr/share/gnome-shell/extensions/$1 ]]
+}
+
+parse_args() {
+  while (($#)); do
+    case $1 in
+      --accent) accent=${2:-}; shift ;;
+      --no-bar | --keep-bar) set_bar=false ;;
+      --no-shell) set_shell=false ;;
+      --custom) custom_dir=${2:-}; accent="custom"; shift ;;
+      -h | --help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+      *) fail "unknown option: $1 (see --help)" ;;
+    esac
+    shift
+  done
+  if [[ -n $custom_dir ]]; then
+    [[ -f $custom_dir/gnome/theme.env ]] || fail "$custom_dir is not a Skaynex package"
+    return
+  fi
+  local known
+  for known in "${ACCENTS[@]}"; do
+    [[ $accent == "$known" ]] && return
+  done
+  fail "unknown accent '$accent' (choose: ${ACCENTS[*]})"
+}
+
+preflight() {
+  [[ $EUID -ne 0 ]] || fail "run this as your user, not root"
+  command -v dconf >/dev/null || fail "dconf not found; this installer is for GNOME"
+  command -v python3 >/dev/null || fail "Python 3 is needed (sudo apt install python3)"
+  [[ ${XDG_CURRENT_DESKTOP:-} == *GNOME* ]] || warn "this does not look like a GNOME session; continuing anyway"
+  [[ -f $REPO_DIR/gnome/crimson/theme.env ]] || fail "run this from a Skaynex checkout"
+}
+
+# --------------------------------------------------------------------------- #
+# Backup, once: uninstall returns to the look you had before Skaynex.
+# --------------------------------------------------------------------------- #
+
+backup_original() {
+  [[ -d $ORIGINAL_BACKUP ]] && return 0
+  say "Saving your current look to ${ORIGINAL_BACKUP/#$HOME/~}"
+  mkdir -p "$ORIGINAL_BACKUP/dconf" "$ORIGINAL_BACKUP/files"
+  local path name
+  for path in "${MANAGED_DCONF[@]}"; do
+    name=$(echo "$path" | tr '/' '_')
+    dconf dump "$path" >"$ORIGINAL_BACKUP/dconf/$name.ini"
+    echo "$path" >>"$ORIGINAL_BACKUP/dconf/paths"
+  done
+  : >"$ORIGINAL_BACKUP/files/present"
+  for path in "${MANAGED_FILES[@]}"; do
+    if [[ -e $HOME/$path || -L $HOME/$path ]]; then
+      mkdir -p "$ORIGINAL_BACKUP/files/$(dirname "$path")"
+      cp -a "$HOME/$path" "$ORIGINAL_BACKUP/files/$path"
+      echo "$path" >>"$ORIGINAL_BACKUP/files/present"
+    fi
+  done
+  if [[ -L $THEMES_DIR/current ]]; then
+    readlink "$THEMES_DIR/current" >"$ORIGINAL_BACKUP/current-theme"
+  fi
+  [[ -f $HOME/.zshrc ]] && cp "$HOME/.zshrc" "$ORIGINAL_BACKUP/zshrc"
+  return 0
+}
+
+# --------------------------------------------------------------------------- #
+# Themes, icons, terminal profiles
+# --------------------------------------------------------------------------- #
+
+find_profile() {
+  local name=$1 id
+  for id in $(dconf list "$TERMINAL_PROFILES/" | grep '^:' | tr -d ':/'); do
+    if [[ $(dconf read "$TERMINAL_PROFILES/:$id/visible-name") == "'$name'" ]]; then
+      echo "$id"
+      return
+    fi
+  done
+}
+
+terminal_profile() {
+  local source_dir=$1 id list
+  # shellcheck source=/dev/null
+  source "$source_dir/theme.env"
+  id=$(find_profile "$TERMINAL_NAME")
+  if [[ -z $id ]]; then
+    id=$(cat /proc/sys/kernel/random/uuid)
+    list=$(dconf read "$TERMINAL_PROFILES/list")
+    [[ -n $list ]] || list="['$UBUNTU_DEFAULT_PROFILE']"
+    dconf write "$TERMINAL_PROFILES/list" "${list%]}, '$id']"
+  fi
+  local p="$TERMINAL_PROFILES/:$id"
+  dconf write "$p/visible-name" "'$TERMINAL_NAME'"
+  dconf write "$p/use-theme-colors" false
+  dconf write "$p/background-color" "'$TERMINAL_BACKGROUND'"
+  dconf write "$p/foreground-color" "'$TERMINAL_FOREGROUND'"
+  dconf write "$p/bold-color-same-as-fg" true
+  dconf write "$p/bold-is-bright" true
+  dconf write "$p/cursor-colors-set" true
+  dconf write "$p/cursor-background-color" "'$TERMINAL_CURSOR'"
+  dconf write "$p/cursor-foreground-color" "'$TERMINAL_BACKGROUND'"
+  dconf write "$p/highlight-colors-set" true
+  dconf write "$p/highlight-background-color" "'$TERMINAL_SELECTION'"
+  dconf write "$p/highlight-foreground-color" "'#ffffff'"
+  dconf write "$p/palette" "$TERMINAL_PALETTE"
+  dconf write "$p/use-system-font" false
+  if has_font; then
+    dconf write "$p/font" "'$FONT_FAMILY 11'"
+  else
+    dconf write "$p/font" "'Monospace 11'"
+  fi
+  dconf write "$p/cell-height-scale" 1.1
+  dconf write "$p/cursor-shape" "'block'"
+  dconf write "$p/cursor-blink-mode" "'on'"
+  dconf write "$p/scrollbar-policy" "'never'"
+  dconf write "$p/scrollback-unlimited" true
+  dconf write "$p/audible-bell" false
+  # Glass (from the glass setting), only where Blur my Shell can blur behind the window.
+  if extension_installed blur-my-shell@aunetx && ((${TERMINAL_TRANSPARENCY:-0} > 0)); then
+    dconf write "$p/use-transparent-background" true
+    dconf write "$p/background-transparency-percent" "$TERMINAL_TRANSPARENCY"
+  else
+    dconf write "$p/use-transparent-background" false
+  fi
+  echo "$id"
+}
+
+# install_theme <key> <gnome files> <backgrounds>
+install_theme() {
+  local key=$1 source=$2 backgrounds=$3 dir="$THEMES_DIR/skaynex-$1" profile
+  mkdir -p "$dir/backgrounds"
+  cp "$backgrounds"/*.jpg "$dir/backgrounds/"
+  cp "$source/gtk.css" "$dir/gnome-gtk.css"
+  cp "$source/terminal.css" "$dir/gnome-terminal.css"
+  cp "$source/prompt.zsh" "$source/logo.txt" "$dir/"
+  sed "s|__THEME_DIR__|$dir|g" "$source/fastfetch.jsonc" >"$dir/fastfetch.jsonc"
+  profile=$(terminal_profile "$source")
+  sed -e "s|__THEME_DIR__|$dir|g" -e "s|__TERMINAL_PROFILE__|$profile|g" \
+    "$source/theme.env" >"$dir/theme.env"
+}
+
+link_icons() {
+  local source=$1 name
+  name=$(basename "$source")
+  mkdir -p "$ICONS_DIR"
+  if [[ -e $ICONS_DIR/$name && ! -L $ICONS_DIR/$name ]]; then
+    warn "keeping your own ${ICONS_DIR/#$HOME/~}/$name"
+    return
+  fi
+  ln -sfn "$source" "$ICONS_DIR/$name"
+}
+
+install_icons() {
+  local key
+  for key in "${ACCENTS[@]}"; do
+    link_icons "$REPO_DIR/icons/Skaynex-${key^}"
+  done
+}
+
+# --------------------------------------------------------------------------- #
+# Config links, shell, top bar
+# --------------------------------------------------------------------------- #
+
+link_configs() {
+  mkdir -p "$HOME/.config/gtk-4.0" "$HOME/.config/gtk-3.0" "$HOME/.config/fastfetch"
+  # Leftovers of GTK 4 themes would override Skaynex in dark mode (they are in the backup).
+  rm -rf "$HOME/.config/gtk-4.0/gtk-dark.css" "$HOME/.config/gtk-4.0/assets"
+  ln -sfn "$THEMES_DIR/current/gnome-gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+  rm -f "$HOME/.config/gtk-3.0/gtk.css"
+  printf '@import url("file://%s/current/gnome-gtk.css");\n@import url("file://%s/current/gnome-terminal.css");\n' \
+    "$THEMES_DIR" "$THEMES_DIR" >"$HOME/.config/gtk-3.0/gtk.css"
+  ln -sfn "$THEMES_DIR/current/fastfetch.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+  install -m 755 "$REPO_DIR/gnome/switch.sh" "$THEMES_DIR/switch.sh"
+  "$REPO_DIR/bin/skaynex" install-app-entry
+  mkdir -p "$(dirname "$BIN_PATH")"
+  ln -sfn "$REPO_DIR/bin/skaynex" "$BIN_PATH"
+}
+
+setup_shell() {
+  [[ $set_shell == true && -f $HOME/.zshrc ]] || return 0
+  local zshrc="$HOME/.zshrc"
+  if ! grep -qF 'omarchy-themes/current/prompt.zsh' "$zshrc"; then
+    printf '\n[[ -f %s/current/prompt.zsh ]] && source %s/current/prompt.zsh %s\n' \
+      "$THEMES_DIR" "$THEMES_DIR" "$MARK" >>"$zshrc"
+  fi
+  if ! grep -qF '$+commands[fastfetch]' "$zshrc"; then
+    local greeting='if [[ -o interactive && $SHLVL -eq 1 && -z $TERM_PROGRAM ]] && (( $+commands[fastfetch] )); then fastfetch; fi'
+    sed -i "1i $greeting $MARK" "$zshrc"
+  fi
+}
+
+setup_glass() {
+  # Terminal glass: Blur my Shell blurs behind GNOME Terminal only.
+  if extension_installed blur-my-shell@aunetx; then
+    local apps=/org/gnome/shell/extensions/blur-my-shell/applications whitelist
+    whitelist=$(dconf read "$apps/whitelist")
+    if [[ $whitelist != *Gnome-terminal* ]]; then
+      if [[ -z $whitelist || $whitelist == "@as []" || $whitelist == "[]" ]]; then
+        whitelist="['Gnome-terminal', 'org.gnome.Terminal']"
+      else
+        whitelist="${whitelist%]}, 'Gnome-terminal', 'org.gnome.Terminal']"
+      fi
+      dconf write "$apps/whitelist" "$whitelist"
+    fi
+    dconf write "$apps/blur" true
+    dconf write "$apps/opacity" 255
+    dconf write /org/gnome/shell/extensions/blur-my-shell/panel/blur true
+  fi
+
+  # Top bar glass: a floating pane over the panel blur.
+  [[ $set_bar == true ]] && extension_installed openbar@neuromorph || return 0
+  say "Shaping the top bar into a floating pane of glass"
+  dconf write $OPENBAR/bartype "'Floating'"
+  dconf write $OPENBAR/height 32.0
+  dconf write $OPENBAR/margin 8.0
+  dconf write $OPENBAR/bradius 14.0
+  dconf write $OPENBAR/bwidth 1.0
+  dconf write $OPENBAR/width-top true
+  dconf write $OPENBAR/width-bottom true
+  dconf write $OPENBAR/width-left true
+  dconf write $OPENBAR/width-right true
+  dconf write $OPENBAR/balpha 0.35
+  dconf write $OPENBAR/bgalpha 0.55
+  dconf write $OPENBAR/neon false
+  dconf write $OPENBAR/shadow true
+  dconf write $OPENBAR/heffect false
+  dconf write $OPENBAR/menu-radius 14.0
+  dconf write $OPENBAR/notif-radius 14.0
+  dconf write $OPENBAR/qtoggle-radius 12.0
+  if has_font; then
+    dconf write $OPENBAR/font "'$FONT_FAMILY Bold 10'"
+  fi
+}
+
+main() {
+  parse_args "$@"
+  preflight
+  backup_original
+  say "Building the four Skaynex accents from your settings"
+  "$REPO_DIR/bin/skaynex" rebuild >/dev/null
+  local key
+  for key in "${ACCENTS[@]}"; do
+    install_theme "$key" "$BUILT_THEMES/skaynex-$key/gnome" "$REPO_DIR/variants/$key/backgrounds"
+  done
+  install_icons
+  if [[ -n $custom_dir ]]; then
+    say "Installing your custom accent"
+    install_theme custom "$custom_dir/gnome" "$custom_dir/omarchy/backgrounds"
+    link_icons "$custom_dir/icons/Skaynex-Custom"
+  fi
+  link_configs
+  setup_shell
+  setup_glass
+  dconf write /org/gnome/terminal/legacy/default-show-menubar false
+  dconf write /org/gnome/terminal/legacy/theme-variant "'dark'"
+  "$THEMES_DIR/switch.sh" "skaynex-$accent"
+  # switch.sh sets the icon theme from theme.env; nothing else to do.
+
+  cat <<EOF
+
+  Skaynex is installed for GNOME.
+
+    skaynex accent ice     switch accent (crimson, ice, emerald, violet)
+    skaynex accent next    cycle accents
+    ./uninstall-gnome.sh   back to the look you had before
+
+  Close every GNOME Terminal window and open a new one, and reopen other apps:
+  they read fonts and styles only when they start.
+
+EOF
+  has_font || warn "$FONT_FAMILY is not installed; the prompt icons need it."
+}
+
+main "$@"

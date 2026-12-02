@@ -1,0 +1,196 @@
+"""Build the Omarchy theme folders for every Skaynex variant from templates/.
+
+Each variant becomes a complete theme, variants/<accent>/, which install.sh
+links into ~/.config/omarchy/themes/skaynex-<accent>. The repository root also
+carries the default variant's colour-only files, so `omarchy theme install`
+of this repo gives a working (glass-less) Skaynex too.
+"""
+
+from __future__ import annotations
+
+import shutil
+from dataclasses import asdict
+from pathlib import Path
+from string import Template
+
+from skaynex_art.ascii import mark_text
+from skaynex_art.palette import DEFAULT_VARIANT, VARIANTS, Palette, hex_to_rgb
+
+from .settings import Settings
+
+# Files every variant ships, rendered from templates/<name>.tpl.
+THEME_FILES = (
+    "colors.toml",
+    "hyprland.lua",
+    "shell.toml",
+    "alacritty.toml",
+    "kitty.conf",
+    "ghostty.conf",
+    "foot.ini",
+    "starship.toml",
+)
+
+# The GNOME port (gnome/<accent>/), rendered from templates/gnome/<name>.tpl.
+GNOME_FILES = ("gtk.css", "terminal.css", "prompt.zsh", "fastfetch.jsonc", "theme.env")
+
+# Standalone Hyprland (hyprland/<accent>/): its own templates plus the terminal,
+# prompt, GTK and greeting files shared with the other ports.
+HYPRLAND_FILES = ("skaynex.lua", "waybar.jsonc", "waybar.css", "rofi.rasi", "mako", "hyprlock.conf")
+HYPRLAND_SHARED = {
+    "alacritty.toml": "alacritty.toml", "kitty.conf": "kitty.conf", "ghostty.conf": "ghostty.conf",
+    "foot.ini": "foot.ini", "starship.toml": "starship.toml",
+    "gtk.css": "gnome/gtk.css", "fastfetch.jsonc": "gnome/fastfetch.jsonc",
+}
+
+# What the repository root keeps for `omarchy theme install`: colour only,
+# since an installed theme may not ship Lua or terminal configs anyway.
+ROOT_FILES = ("colors.toml", "shell.toml")
+
+
+class TemplateContext:
+    """Every name a template can use: colours in `#rrggbb`, bare `rrggbb`,
+    `r;g;b` and dconf float forms, plus the user's settings."""
+
+    def __init__(self, palette: Palette, settings: Settings | None = None):
+        self.palette = palette
+        self.settings = settings or Settings()
+
+    def values(self) -> dict[str, str]:
+        accent = self.palette.accent
+        colours = {
+            **asdict(self.palette.surfaces),
+            **asdict(self.palette.ansi),
+            "primary": accent.primary,
+            "soft": accent.soft,
+            "deep": accent.deep,
+            "companion": accent.companion,
+        }
+        values = dict(colours)
+        values.update({f"{name}_hex": value.lstrip("#") for name, value in colours.items()})
+        for name, value in colours.items():
+            r, g, b = hex_to_rgb(value)
+            values[f"{name}_rgb"] = f"{r};{g};{b}"  # for ANSI truecolour escapes
+            values[f"{name}_rgbf"] = f"['{r / 255:.3f}', '{g / 255:.3f}', '{b / 255:.3f}']"  # for dconf (Open Bar)
+            values[f"{name}_rgbc"] = f"{r}, {g}, {b}"  # for CSS rgba() in Waybar and Rofi
+        values.update({
+            "key": accent.key,
+            "title": accent.title,
+            "tagline": accent.tagline,
+        })
+        values.update(self.settings.values())
+        return values
+
+
+class ThemeBuilder:
+    def __init__(self, root: Path, settings: Settings | None = None):
+        self.root = root
+        self.settings = settings or Settings()
+        self.templates = root / "templates"
+        self.variants = root / "variants"
+
+    def build_all(self) -> list[Path]:
+        written = []
+        for palette in VARIANTS.values():
+            written += self.build_variant(palette)
+            written += self.build_gnome(palette)
+            written += self.build_hyprland(palette)
+        written += self.build_root()
+        return written
+
+    def build_gnome(self, palette: Palette, target: Path | None = None) -> list[Path]:
+        """The GNOME port of one accent: GTK, terminal, prompt, greeting, switcher env."""
+        target = target or self.root / "gnome" / palette.key
+        target.mkdir(parents=True, exist_ok=True)
+        context = TemplateContext(palette, self.settings).values()
+        written = []
+        for name in GNOME_FILES:
+            path = target / name
+            path.write_text(self.render(f"gnome/{name}", context), encoding="utf-8")
+            written.append(path)
+        logo = target / "logo.txt"
+        logo.write_text(mark_text(), encoding="utf-8")
+        return written + [logo]
+
+    def build_variant(self, palette: Palette, target: Path | None = None) -> list[Path]:
+        target = target or self.variants / palette.key
+        target.mkdir(parents=True, exist_ok=True)
+        context = TemplateContext(palette, self.settings).values()
+        written = []
+        for name in THEME_FILES:
+            path = target / name
+            path.write_text(self.render(name, context), encoding="utf-8")
+            written.append(path)
+
+        mockup = self.root / "docs" / f"mockup-{palette.key}.png"
+        if mockup.exists():
+            shutil.copyfile(mockup, target / "preview.png")
+            written.append(target / "preview.png")
+        return written
+
+    def build_hyprland(self, palette: Palette, target: Path | None = None, home: Path | None = None) -> list[Path]:
+        """Skaynex for Hyprland without Omarchy: Hyprland, Waybar, Rofi, mako, hyprlock and friends.
+
+        `home` fills in the greeting's logo path, and is only given when building
+        on the user's own machine; files built into the checkout keep the
+        __THEME_DIR__ placeholder, so no one's home directory is ever committed."""
+        target = target or self.root / "hyprland" / palette.key
+        target.mkdir(parents=True, exist_ok=True)
+        context = TemplateContext(palette, self.settings).values()
+        written = []
+        for name in HYPRLAND_FILES:
+            path = target / name
+            path.write_text(self.render(f"hyprland/{name}", context), encoding="utf-8")
+            written.append(path)
+        for name, template in HYPRLAND_SHARED.items():
+            path = target / name
+            text = self.render(template, context)
+            # The greeting's logo is read through the stable "current" link.
+            if home is not None:
+                text = text.replace("__THEME_DIR__", str(home / ".config/skaynex/current/hyprland"))
+            path.write_text(text, encoding="utf-8")
+            written.append(path)
+        logo = target / "logo.txt"
+        logo.write_text(mark_text(), encoding="utf-8")
+        return written + [logo]
+
+    def build_root(self) -> list[Path]:
+        """Mirror the default variant's colour files, backgrounds and preview at the repo root."""
+        source = self.variants / DEFAULT_VARIANT
+        written = []
+        for name in ROOT_FILES + ("preview.png",):
+            if (source / name).exists():
+                shutil.copyfile(source / name, self.root / name)
+                written.append(self.root / name)
+
+        backgrounds = self.root / "backgrounds"
+        if backgrounds.exists():
+            shutil.rmtree(backgrounds)
+        if (source / "backgrounds").exists():
+            shutil.copytree(source / "backgrounds", backgrounds)
+            written.append(backgrounds)
+        return written
+
+    def render(self, name: str, context: dict[str, str]) -> str:
+        template = ThemeTemplate((self.templates / f"{name}.tpl").read_text(encoding="utf-8"))
+        # substitute (not safe_substitute): a misspelt name fails the build
+        # instead of shipping a literal @{name} into someone's config.
+        return template.substitute(context)
+
+
+class ThemeTemplate(Template):
+    """Placeholders are `@{name}` only.
+
+    `$` belongs to Lua patterns, Starship variables and shell snippets, and a
+    bare `@word` appears in Lua annotations (`---@diagnostic`), so neither may
+    be read as a placeholder. `@@` writes a literal `@`.
+    """
+
+    delimiter = "@"
+    pattern = r"""
+        @(?:
+          (?P<escaped>@) |
+          \{(?P<braced>[a-z_][a-z0-9_]*)\} |
+          (?P<named>(?!x)x) |
+          (?P<invalid>(?!x)x)
+        )
+    """

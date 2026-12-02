@@ -1,0 +1,459 @@
+#!/bin/bash
+# skaynex: Skaynex on Omarchy, on Hyprland without Omarchy, or on GNOME.
+#
+#   skaynex                          show the active accent
+#   skaynex accent <name>            crimson, ice, emerald, violet
+#   skaynex accent amber             more lights, built on demand: amber, rose, ocean, lime, coral, mono
+#   skaynex accent "#ff8800"         any colour: builds and applies Skaynex in it
+#   skaynex accent next              cycle the built-in accents
+#   skaynex list                     list the accents
+#   skaynex wallpaper new [scene]    a new variation of the scenes, never seen before
+#                                    (scene: horizon, aurora, drift, refraction)
+#   skaynex wallpaper new --size 5120x1440
+#   skaynex app                      open Skaynex Settings (the same, with a window)
+#   skaynex settings                 show your settings (~/.config/skaynex/config)
+#   skaynex set glass strong         glass: off, soft, balanced, strong
+#   skaynex set motion calm          motion: lively, calm, off
+#   skaynex set gaps wide            gaps: compact, normal, wide
+#   skaynex set corners 18           corners: 0 - 24
+#   skaynex apply                    rebuild and re-apply after editing the file by hand
+#   skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back
+#   skaynex update                   pull the latest Skaynex and re-apply it
+#   skaynex doctor                   what this system still needs, with the install command
+#   skaynex help                     this text
+
+set -euo pipefail
+
+ACCENTS=(crimson ice emerald violet)
+NAMED_LIGHTS=(amber rose ocean lime coral mono)
+STATE_DIR="$HOME/.local/share/skaynex"
+CUSTOM_DIR="$STATE_DIR/custom"
+THEMES_DIR="$STATE_DIR/themes"
+SHELL_CONFIG="$HOME/.config/omarchy/shell.json"
+BAR_BACKUP="$STATE_DIR/shell.json.before-skaynex-bar"
+CURRENT_THEME_NAME="$HOME/.local/state/omarchy/current/theme.name"
+GNOME_THEMES="$HOME/.local/share/omarchy-themes"
+HYPR_STATE="$HOME/.local/share/skaynex-hypr"
+CURRENT_LINK="$HOME/.config/skaynex/current"   # Hyprland: the active accent's package
+WALLPAPERS_DIR="$STATE_DIR/wallpapers"
+SKAYNEX_CLOCK_FORMAT="ddd d MMM   HH:mm"
+DEFAULT_SIZE="${SKAYNEX_SIZE:-3840x2160}"  # SKAYNEX_SIZE=WxH renders at another size
+
+# The checkout this command lives in (bin/skaynex is a symlink into it).
+REPO_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+MAKE="$REPO_DIR/tools/skaynex_make.py"
+
+say() { printf '\033[1m%s\033[0m\n' "$*"; }
+note() { printf '%s\n' "$*" >&2; }
+fail() { printf 'skaynex: %s\n' "$*" >&2; exit 1; }
+
+usage() { sed -n '2,24p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
+
+# --------------------------------------------------------------------------- #
+# Where Skaynex runs
+# --------------------------------------------------------------------------- #
+
+platform() {
+  if command -v omarchy >/dev/null; then
+    echo omarchy
+  elif [[ -f $HYPR_STATE/installed ]]; then
+    echo hyprland
+  elif [[ -x $GNOME_THEMES/switch.sh ]]; then
+    echo gnome
+  else
+    fail "Skaynex is not installed: run install.sh (Omarchy), install-hyprland.sh (Hyprland) or install-gnome.sh (GNOME)."
+  fi
+}
+
+require_omarchy() {
+  [[ $(platform) == omarchy ]] || fail "this command is for Omarchy."
+}
+
+require_python() {
+  command -v python3 >/dev/null || fail "Python 3 is needed for this."
+  python3 -c "import PIL" 2>/dev/null && return
+  if command -v pacman >/dev/null; then
+    fail "Pillow is needed: sudo pacman -S python-pillow"
+  fi
+  fail "Pillow is needed: sudo apt install python3-pil"
+}
+
+active_theme() {
+  local target
+  case $(platform) in
+    omarchy) cat "$CURRENT_THEME_NAME" 2>/dev/null || true ;;
+    hyprland)
+      target=$(readlink "$CURRENT_LINK" 2>/dev/null || true)
+      if [[ $target == "$CUSTOM_DIR" ]]; then echo skaynex-custom; else basename "${target:-none}"; fi
+      ;;
+    *) basename "$(readlink "$GNOME_THEMES/current" 2>/dev/null || echo none)" ;;
+  esac
+}
+
+active_accent() {
+  local theme
+  theme=$(active_theme)
+  [[ $theme == skaynex-* ]] && echo "${theme#skaynex-}"
+}
+
+# The colour spec behind the active accent: a built-in name or a custom #rrggbb.
+active_spec() {
+  local accent
+  accent=$(active_accent || true)
+  [[ -n $accent ]] || fail "Skaynex is not the active theme; try: skaynex accent crimson"
+  if [[ $accent == custom ]]; then
+    cat "$CUSTOM_DIR/accent"
+  else
+    echo "$accent"
+  fi
+}
+
+is_builtin() {
+  local candidate=$1 accent
+  for accent in "${ACCENTS[@]}"; do
+    [[ $candidate == "$accent" ]] && return 0
+  done
+  return 1
+}
+
+is_colour() { [[ $1 =~ ^#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$ ]]; }
+
+is_named_light() {
+  local candidate=$1 light
+  for light in "${NAMED_LIGHTS[@]}"; do
+    [[ $candidate == "$light" ]] && return 0
+  done
+  return 1
+}
+
+# How a custom package is called: "Amber" for a named light, "#ff8800" for a colour.
+custom_title() {
+  local spec
+  spec=$(cat "$CUSTOM_DIR/accent")
+  if is_named_light "$spec"; then echo "${spec^}"; else echo "Custom $spec"; fi
+}
+
+next_accent() {
+  local current index
+  current=$(active_accent || true)
+  for index in "${!ACCENTS[@]}"; do
+    if [[ ${ACCENTS[$index]} == "$current" ]]; then
+      echo "${ACCENTS[$(((index + 1) % ${#ACCENTS[@]}))]}"
+      return
+    fi
+  done
+  echo "${ACCENTS[0]}"
+}
+
+switch_to() {
+  local theme=$1
+  case $(platform) in
+    omarchy) omarchy theme set "$theme" ;;
+    hyprland) hypr_switch "$theme" ;;
+    *) "$GNOME_THEMES/switch.sh" "$theme" >/dev/null ;;
+  esac
+}
+
+# --------------------------------------------------------------------------- #
+# Hyprland without Omarchy
+# --------------------------------------------------------------------------- #
+
+hypr_package() {
+  local theme=$1
+  if [[ $theme == skaynex-custom ]]; then echo "$CUSTOM_DIR"; else echo "$THEMES_DIR/$theme"; fi
+}
+
+hypr_switch() {
+  local package
+  package=$(hypr_package "$1")
+  [[ -d $package/hyprland ]] || fail "$1 is not built; run: skaynex rebuild"
+  mkdir -p "$(dirname "$CURRENT_LINK")"
+  ln -sfn "$package" "$CURRENT_LINK"
+  hypr_reload
+}
+
+# Show the active package everywhere that does not follow the link by itself.
+hypr_reload() {
+  local package icons wallpaper
+  package=$(readlink -f "$CURRENT_LINK")
+  icons=$(grep -m1 -o 'Skaynex-[A-Za-z]*' "$package/hyprland/rofi.rasi")
+  if command -v gsettings >/dev/null; then
+    gsettings set org.gnome.desktop.interface icon-theme "$icons" 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface color-scheme prefer-dark 2>/dev/null || true
+  fi
+  wallpaper=$(find -L "$package/omarchy/backgrounds" -maxdepth 1 -name '*.jpg' 2>/dev/null | sort | head -1)
+  [[ -n $wallpaper ]] && hypr_wallpaper "$wallpaper"
+  command -v hyprctl >/dev/null && hyprctl reload >/dev/null 2>&1 || true
+  pkill -SIGUSR2 -x waybar 2>/dev/null || true
+  command -v makoctl >/dev/null && makoctl reload 2>/dev/null || true
+  pkill -SIGUSR1 -x kitty 2>/dev/null || true
+}
+
+# Whichever wallpaper tool is running: swww, hyprpaper or swaybg.
+hypr_wallpaper() {
+  local image=$1
+  if command -v swww >/dev/null && swww query >/dev/null 2>&1; then
+    swww img "$image" --transition-type grow --transition-duration 1.2 >/dev/null 2>&1 || true
+  elif pgrep -x hyprpaper >/dev/null 2>&1; then
+    hyprctl hyprpaper reload ",$image" >/dev/null 2>&1 || true
+  elif command -v swaybg >/dev/null; then
+    pkill -x swaybg 2>/dev/null || true
+    setsid swaybg -m fill -i "$image" >/dev/null 2>&1 </dev/null &
+  else
+    note "No wallpaper tool found (swww, hyprpaper or swaybg); set $image yourself."
+  fi
+}
+
+require_python3() {
+  command -v python3 >/dev/null || fail "Python 3 is needed for this."
+}
+
+config() { python3 "$MAKE" config "$@"; }
+
+# Theme files for every installed accent, following the settings. The built-in
+# accents keep their wallpapers and motion in the checkout (linked, not copied).
+cmd_rebuild() {
+  require_python3
+  local accent pkg
+  for accent in "${ACCENTS[@]}"; do
+    pkg="$THEMES_DIR/skaynex-$accent"
+    python3 "$MAKE" theme "$accent" --out "$pkg"
+    [[ -e $pkg/omarchy/backgrounds ]] || ln -s "$REPO_DIR/variants/$accent/backgrounds" "$pkg/omarchy/backgrounds"
+  done
+  if [[ -f $CUSTOM_DIR/accent ]]; then
+    python3 "$MAKE" theme "$(cat "$CUSTOM_DIR/accent")" --out "$CUSTOM_DIR"
+  fi
+}
+
+# Re-apply the active Skaynex accent so new settings show.
+cmd_apply() {
+  local accent
+  accent=$(active_accent || true)
+  if [[ $(platform) == omarchy ]]; then
+    cmd_rebuild
+    [[ -z $accent ]] || omarchy theme set "skaynex-$accent"
+  elif [[ $(platform) == hyprland ]]; then
+    cmd_rebuild
+    hypr_reload
+  elif [[ $accent == custom ]]; then
+    "$REPO_DIR/install-gnome.sh" --custom "$CUSTOM_DIR" --keep-bar >/dev/null
+  else
+    "$REPO_DIR/install-gnome.sh" --accent "${accent:-crimson}" --keep-bar >/dev/null
+  fi
+  say "Skaynex settings applied."
+}
+
+cmd_settings() { require_python3; config show; }
+
+cmd_app() {
+  require_python3
+  python3 -c "import gi; gi.require_version('Adw', '1')" 2>/dev/null ||
+    fail "Skaynex Settings needs PyGObject with libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
+  exec python3 "$REPO_DIR/tools/skaynex_settings.py"
+}
+
+# The launcher entry and its icon (in hicolor, so it shows under any icon theme).
+install_app_entry() {
+  local apps="$HOME/.local/share/applications" icons="$HOME/.local/share/icons/hicolor/scalable/apps"
+  mkdir -p "$apps" "$icons"
+  ln -sfn "$REPO_DIR/icons/Skaynex-Crimson/scalable/apps/skaynex.svg" "$icons/skaynex.svg"
+  cat >"$apps/skaynex-settings.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=Skaynex Settings
+Comment=Accent, glass, motion, corners and wallpapers
+Exec=$REPO_DIR/bin/skaynex app
+Icon=skaynex
+Categories=Settings;DesktopSettings;
+Keywords=theme;accent;glass;wallpaper;skaynex;
+StartupWMClass=dev.skaynex.Settings
+DESKTOP
+}
+
+cmd_set() {
+  local key=${1:-} value=${2:-}
+  [[ -n $key && -n $value ]] || fail "usage: skaynex set <glass|motion|gaps|corners|accent> <value>"
+  require_python3
+  if [[ $key == accent ]]; then
+    cmd_accent "$value"
+    return
+  fi
+  config set "$key" "$value"
+  cmd_apply
+}
+
+# --------------------------------------------------------------------------- #
+# Commands
+# --------------------------------------------------------------------------- #
+
+cmd_status() {
+  local accent
+  accent=$(active_accent || true)
+  if [[ $accent == custom ]]; then
+    echo "Skaynex $(custom_title)"
+  elif [[ -n $accent ]]; then
+    echo "Skaynex ${accent^}"
+  else
+    echo "Skaynex is installed but not active. Try: skaynex accent crimson"
+  fi
+}
+
+cmd_list() {
+  local accent current
+  current=$(active_accent || true)
+  for accent in "${ACCENTS[@]}"; do
+    [[ $accent == "$current" ]] && echo "* $accent" || echo "  $accent"
+  done
+  if [[ -f $CUSTOM_DIR/accent ]]; then
+    [[ $current == custom ]] && echo "* custom $(cat "$CUSTOM_DIR/accent")" || echo "  custom $(cat "$CUSTOM_DIR/accent")"
+  fi
+  echo "  more lights: ${NAMED_LIGHTS[*]}"
+  echo "  or any colour: skaynex accent \"#rrggbb\""
+}
+
+cmd_custom_accent() {
+  local colour=$1
+  require_python
+  note "Building Skaynex in $colour (wallpapers take a minute)…"
+  rm -rf "$CUSTOM_DIR.new"
+  python3 "$MAKE" accent "$colour" --out "$CUSTOM_DIR.new" \
+    --width "${DEFAULT_SIZE%x*}" --height "${DEFAULT_SIZE#*x}" >/dev/null
+  rm -rf "$CUSTOM_DIR"
+  mv "$CUSTOM_DIR.new" "$CUSTOM_DIR"
+
+  if [[ $(platform) == hyprland ]]; then
+    hypr_switch skaynex-custom
+  elif [[ $(platform) == omarchy ]]; then
+    local theme_link="$HOME/.config/omarchy/themes/skaynex-custom"
+    [[ ! -e $theme_link || -L $theme_link ]] || fail "${theme_link/#$HOME/~} exists and is not Skaynex's"
+    ln -sfn "$CUSTOM_DIR/omarchy" "$theme_link"
+    mkdir -p "$HOME/.local/share/icons"
+    ln -sfn "$CUSTOM_DIR/icons/Skaynex-Custom" "$HOME/.local/share/icons/Skaynex-Custom"
+    omarchy theme set skaynex-custom
+  else
+    "$REPO_DIR/install-gnome.sh" --custom "$CUSTOM_DIR" >/dev/null
+  fi
+  config set accent "$colour" || true
+  say "Skaynex $(custom_title)"
+}
+
+cmd_accent() {
+  local accent=${1:-}
+  [[ -n $accent ]] || { cmd_list; return; }
+  [[ $accent == next ]] && accent=$(next_accent)
+  if is_colour "$accent" || is_named_light "$accent"; then
+    cmd_custom_accent "$accent"
+    return
+  fi
+  [[ $accent == custom && -f $CUSTOM_DIR/accent ]] && { switch_to skaynex-custom; say "Skaynex Custom"; return; }
+  is_builtin "$accent" || fail "unknown accent '$accent' (choose: ${ACCENTS[*]}, or a colour like \"#ff8800\")"
+  switch_to "skaynex-$accent"
+  command -v python3 >/dev/null && config set accent "$accent" || true
+  say "Skaynex ${accent^}"
+}
+
+cmd_wallpaper() {
+  [[ ${1:-} == new ]] || fail "usage: skaynex wallpaper new [scene] [--size WxH]"
+  shift
+  local scene="" size=$DEFAULT_SIZE theme spec out
+  while (($#)); do
+    case $1 in
+      --size) size=${2:-}; shift ;;
+      horizon | aurora | drift | refraction) scene=$1 ;;
+      *) fail "unknown option: $1" ;;
+    esac
+    shift
+  done
+  [[ $size =~ ^[0-9]+x[0-9]+$ ]] || fail "size must look like 3840x2160"
+  require_python
+  theme=$(active_theme)
+  spec=$(active_spec)
+
+  case $(platform) in
+    omarchy) out="$HOME/.config/omarchy/backgrounds/$theme" ;;   # Omarchy lists these with the theme's own
+    hyprland) out="$WALLPAPERS_DIR/$theme" ;;
+    *) out="$GNOME_THEMES/$theme/backgrounds" ;;
+  esac
+  note "Rendering a new ${scene:-set of scenes} in ${size}…"
+  local written
+  written=$(python3 "$MAKE" wallpapers "$spec" --out "$out" ${scene:+--scene "$scene"} \
+    --width "${size%x*}" --height "${size#*x}" | sed -n 's/^wrote //p' | head -1)
+
+  if [[ $(platform) == omarchy ]]; then
+    omarchy theme bg set "$written" >/dev/null 2>&1 || true
+  elif [[ $(platform) == hyprland ]]; then
+    hypr_wallpaper "$written"
+  else
+    local uri="'file://$written'"
+    dconf write /org/gnome/desktop/background/picture-uri "$uri"
+    dconf write /org/gnome/desktop/background/picture-uri-dark "$uri"
+  fi
+  say "New wallpaper: ${written/#$HOME/~}"
+}
+
+cmd_bar() {
+  require_omarchy
+  case ${1:-apply} in
+    apply)
+      mkdir -p "$STATE_DIR"
+      [[ -f $SHELL_CONFIG && ! -f $BAR_BACKUP ]] && cp "$SHELL_CONFIG" "$BAR_BACKUP"
+      # With Skaynex, "opaque" is the glass strip shell.toml defines (alpha 0.55
+      # over Hyprland's blur); Omarchy's own "glassy" mode caps it at 0.35.
+      omarchy bar background opaque
+      omarchy bar set omarchy.clock format "$SKAYNEX_CLOCK_FORMAT"
+      say "Skaynex bar applied. Undo with: skaynex bar reset"
+      ;;
+    reset)
+      [[ -f $BAR_BACKUP ]] || fail "no saved bar to restore"
+      cp "$BAR_BACKUP" "$SHELL_CONFIG"
+      rm -f "$BAR_BACKUP"
+      omarchy restart shell >/dev/null 2>&1 || true
+      say "Your previous bar is back."
+      ;;
+    *) fail "usage: skaynex bar [reset]" ;;
+  esac
+}
+
+cmd_update() {
+  git -C "$REPO_DIR" pull --ff-only
+  local accent
+  accent=$(active_accent || true)
+  if [[ $accent == custom ]]; then
+    cmd_custom_accent "$(cat "$CUSTOM_DIR/accent")"
+  elif [[ $(platform) == omarchy ]]; then
+    [[ -z $accent ]] || omarchy theme set "skaynex-$accent"
+  elif [[ $(platform) == hyprland ]]; then
+    cmd_rebuild
+    hypr_reload
+  else
+    "$REPO_DIR/install-gnome.sh" --accent "${accent:-crimson}"
+  fi
+  say "Skaynex is up to date."
+}
+
+case ${1:-status} in
+  doctor) command -v python3 >/dev/null || fail "install Python 3 first"; exec python3 "$REPO_DIR/tools/skaynex_doctor.py" ;;
+  status) cmd_status ;;
+  accent) shift; cmd_accent "${1:-}" ;;
+  list) cmd_list ;;
+  wallpaper) shift; cmd_wallpaper "$@" ;;
+  settings) cmd_settings ;;
+  set) shift; cmd_set "$@" ;;
+  apply) cmd_apply ;;
+  rebuild) cmd_rebuild ;;
+  app) cmd_app ;;
+  doctor) exec python3 "$REPO_DIR/tools/skaynex_doctor.py" ;;
+  install-app-entry) install_app_entry ;;
+  hypr-switch) shift; hypr_switch "$1" ;;
+  bar) shift; cmd_bar "${1:-apply}" ;;
+  update) cmd_update ;;
+  help | -h | --help) usage ;;
+  *)
+    if is_builtin "$1" || is_colour "$1" || is_named_light "$1"; then
+      cmd_accent "$1"
+    else
+      usage
+      exit 1
+    fi
+    ;;
+esac
