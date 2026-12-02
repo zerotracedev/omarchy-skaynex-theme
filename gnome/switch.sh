@@ -32,6 +32,12 @@ dconf write /org/gnome/desktop/background/picture-uri-dark "$wallpaper_uri"
 dconf write /org/gnome/desktop/background/picture-options "'zoom'"
 dconf write /org/gnome/desktop/screensaver/picture-uri "$lock_uri"
 dconf write /org/gnome/desktop/interface/icon-theme "'$ICONS'"
+if [[ -n ${CURSOR:-} ]]; then
+  dconf write /org/gnome/desktop/interface/cursor-theme "'$CURSOR'"
+fi
+if [[ -n ${SOUNDS:-} ]]; then
+  dconf write /org/gnome/desktop/sound/theme-name "'$SOUNDS'"
+fi
 dconf write /org/gnome/desktop/interface/gtk-theme "'Adwaita-dark'"
 dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'"
 

@@ -25,6 +25,30 @@ ACCENTS = tuple(VARIANTS)
 CONFIG_PATH = Path.home() / ".config" / "skaynex" / "config"
 
 
+def parse_schedule(value: str) -> list[tuple[int, int, str]]:
+    """'6-11:ice,11-17:emerald' -> [(6, 11, 'ice'), (11, 17, 'emerald')]. Spans may wrap midnight."""
+    spans = []
+    for part in value.split(","):
+        try:
+            hours, light = part.split(":")
+            start, end = (int(h) for h in hours.split("-"))
+        except ValueError:
+            raise ValueError(f"schedule part '{part}' must look like 6-11:ice") from None
+        if not (0 <= start <= 23 and 0 <= end <= 24) or start == end:
+            raise ValueError(f"schedule part '{part}' has impossible hours")
+        if light not in VARIANTS and light not in NAMED_LIGHTS:
+            raise ValueError(f"schedule part '{part}': unknown light '{light}'")
+        spans.append((start, end, light))
+    return spans
+
+
+def light_for_hour(schedule: str, hour: int) -> str | None:
+    for start, end, light in parse_schedule(schedule):
+        if (start < end and start <= hour < end) or (start > end and (hour >= start or hour < end)):
+            return light
+    return None
+
+
 @dataclass(frozen=True)
 class GlassLevel:
     blur: bool
@@ -56,6 +80,8 @@ class Settings:
     motion: str = "lively"
     gaps: str = "normal"
     corners: int = 14
+    # Time of day: "HH-HH light" spans used by `skaynex auto`.
+    schedule: str = "6-11:ice,11-17:emerald,17-21:crimson,21-6:violet"
 
     # Reading and writing --------------------------------------------------- #
 
@@ -87,7 +113,8 @@ class Settings:
             f"glass = {self.glass}          # off, soft, balanced, strong\n"
             f"motion = {self.motion}        # lively, calm, off\n"
             f"gaps = {self.gaps}            # compact, normal, wide\n"
-            f"corners = {self.corners}      # 0 - 24\n",
+            f"corners = {self.corners}      # 0 - 24\n"
+            f"schedule = {self.schedule}   # skaynex auto: hour-hour:light,...\n",
             encoding="utf-8",
         )
 
@@ -100,6 +127,8 @@ class Settings:
             raise ValueError(f"{key} must be one of: {', '.join(choices[key])}")
         if key == "accent" and value not in ACCENTS and value not in NAMED_LIGHTS:
             value = normalise_hex(value)  # raises ValueError for anything else
+        if key == "schedule":
+            parse_schedule(value)  # raises ValueError if malformed
         if key == "corners":
             if not value.isdigit() or not CORNERS_RANGE[0] <= int(value) <= CORNERS_RANGE[1]:
                 raise ValueError(f"corners must be a number from {CORNERS_RANGE[0]} to {CORNERS_RANGE[1]}")

@@ -111,7 +111,9 @@ install_links() {
   for name in "${ACCENTS[@]}"; do
     link "$REPO_DIR/icons/Skaynex-${name^}" "$ICONS_DIR/Skaynex-${name^}"
   done
-  say "Linked the Skaynex icon themes into ${ICONS_DIR/#$HOME/~}"
+  link "$REPO_DIR/cursors/Skaynex" "$ICONS_DIR/Skaynex"
+  link "$REPO_DIR/sounds/Skaynex" "$HOME/.local/share/sounds/Skaynex"
+  say "Linked the Skaynex icon and cursor themes into ${ICONS_DIR/#$HOME/~}"
 
   link "$REPO_DIR/hooks/theme-set.sh" "$HOOK_PATH"
   link "$REPO_DIR/bin/skaynex" "$BIN_PATH"

@@ -52,13 +52,14 @@ LAYER_RULE_KEYS = {"match", "blur", "blur_popups", "ignore_alpha"}
 WINDOW_RULE_KEYS = {"opacity", "tag", "match"}
 
 STUBS = """
-calls = { config = {}, curves = {}, animations = {}, layer_rules = {}, windows = {} }
+calls = { config = {}, curves = {}, animations = {}, layer_rules = {}, windows = {}, envs = {} }
 hl = {
   config = function(t) table.insert(calls.config, t) end,
   curve = function(name, spec) calls.curves[name] = spec end,
   animation = function(t) table.insert(calls.animations, t) end,
   layer_rule = function(t) table.insert(calls.layer_rules, t) end,
   window_rule = function(t) table.insert(calls.windows, { match = t.match, rules = t }) end,
+  env = function(name, value) table.insert(calls.envs, { name = name, value = value }) end,
 }
 o = { window = function(match, rules) table.insert(calls.windows, { match = match, rules = rules }) end }
 """

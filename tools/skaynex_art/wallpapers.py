@@ -229,7 +229,14 @@ class Drift(Wallpaper):
             ((self.vary("c.x", 0.82, 0.6, 0.9), self.vary("c.y", 0.78, 0.55, 0.85)), (0.30, 0.38), "companion", 0.42),
             ((self.vary("s.x", 0.62, 0.4, 0.8), self.vary("s.y", 0.18, 0.1, 0.35)), (0.16, 0.20), "soft", 0.22),
         )
-        for (fx, fy), (rx, ry), colour, gain in lights:
+        # In a loop every light circles slowly on its own phase and the body swings
+        # along its orbit; both are period-one, so the last frame meets the first.
+        t = self.moment or 0.0
+        for index, ((fx, fy), (rx, ry), colour, gain) in enumerate(lights):
+            if t:
+                phase = math.tau * t + index * 2.2
+                fx += 0.025 * (math.cos(phase) - math.cos(index * 2.2))
+                fy += 0.025 * (math.sin(phase) - math.sin(index * 2.2))
             blob = soft_blob(self.size, (w * fx, h * fy), (w * rx, h * ry), falloff=2.0)
             image = ImageChops.screen(image, light(blob, self.rgb(colour), gain))
 
@@ -245,7 +252,7 @@ class Drift(Wallpaper):
         # One orbit carries the accent, with a bright body on it.
         trace = Mask(w, h)
         r = (380 + 3 * 190 + 9 * 14) * s
-        end = self.vary("trace.end", 262, 230, 330)
+        end = self.vary("trace.end", 262, 230, 330) + 9 * math.sin(math.tau * (self.moment or 0.0))
         trace.arc(cx, cy, r, end - 66, end, width=2.6 * s)
         trace_mask = trace.resolve().resize(self.size)
         trace_mask = trace_mask.transform(self.size, Image.AFFINE, (1 / 1.32, 0, cx - cx / 1.32, 0, 1, 0))
@@ -313,7 +320,8 @@ class Refraction(Wallpaper):
         # The leading edge catches the beam.
         edge = Mask(w, h).polyline([corners[0], corners[3]], fill=255, width=2.2 * s).resolve()
         fade = vertical_falloff(self.size, 0.0, 1.0)
-        fade = fade.point(lambda v: int(255 * math.sin(math.pi * min(1.0, max(0.0, (v / 255 - 0.2) / 0.65))) ** 2))
+        shift = 0.18 * math.sin(math.tau * (self.moment or 0.0))  # the catch light travels up and down
+        fade = fade.point(lambda v: int(255 * math.sin(math.pi * min(1.0, max(0.0, (v / 255 - 0.2 - shift) / 0.65))) ** 2))
         edge = ImageChops.multiply(edge, fade)
         return screen_light(image, edge, self.rgb("soft"), [(10, 0.7), (50, 0.35)], core_gain=0.8, scale=s)
 
@@ -330,13 +338,16 @@ class Refraction(Wallpaper):
         length = w - x0
         reach = Image.linear_gradient("L").rotate(90, expand=True).resize(self.size)
         reach = reach.point(lambda v: int(255 * (1 - max(0.0, (v / 255 * w - x0) / length)) ** 0.9))
-        for angle, colour, strength in self.BANDS:
+        t = self.moment or 0.0
+        for index, (angle, colour, strength) in enumerate(self.BANDS):
+            # Each band breathes on its own phase (period one; unchanged at t = 0).
+            strength *= 1 + 0.22 * (math.sin(math.tau * t + index * 2.1) - math.sin(index * 2.1))
             slope = math.tan(math.radians(angle))
             spread = 170 * s
             y_end = y0 + slope * length
             wedge = Image.new("L", self.size, 0)
             ImageDraw.Draw(wedge).polygon([(x0, y0 - 1.2 * s), (w, y_end - spread / 2),
-                                           (w, y_end + spread / 2), (x0, y0 + 1.2 * s)], fill=int(255 * strength))
+                                           (w, y_end + spread / 2), (x0, y0 + 1.2 * s)], fill=int(255 * min(1.0, strength)))
             wedge = wedge.filter(ImageFilter.GaussianBlur(12 * s))
             wedge = ImageChops.multiply(wedge, reach)
             image = screen_light(image, wedge, self.rgb(colour), [(30, 0.7), (140, 0.55), (360, 0.3)], core_gain=0.6, scale=s)

@@ -41,6 +41,7 @@ MANAGED_DCONF=(
   "/org/gnome/desktop/interface/"
   "/org/gnome/desktop/background/"
   "/org/gnome/desktop/screensaver/"
+  "/org/gnome/desktop/sound/"
   "/org/gnome/terminal/"
   "/org/gnome/shell/extensions/openbar/"
   "/org/gnome/shell/extensions/blur-my-shell/applications/"
@@ -226,6 +227,9 @@ install_icons() {
   for key in "${ACCENTS[@]}"; do
     link_icons "$REPO_DIR/icons/Skaynex-${key^}"
   done
+  link_icons "$REPO_DIR/cursors/Skaynex"
+  mkdir -p "$HOME/.local/share/sounds"
+  ln -sfn "$REPO_DIR/sounds/Skaynex" "$HOME/.local/share/sounds/Skaynex"
 }
 
 # --------------------------------------------------------------------------- #

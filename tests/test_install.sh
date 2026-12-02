@@ -91,7 +91,9 @@ check "user prompt saved" grep -q "my own prompt" "$HOME/.local/share/skaynex/st
 echo "accents"
 skaynex accent ice >/dev/null
 check "accent ice" grep -qx skaynex-ice "$HOME/.local/state/omarchy/current/theme.name"
-check "hook asked for Skaynex-Ice icons" bash -c "tail -1 \"$HOME/gsettings.log\" | grep -q 'icon-theme Skaynex-Ice'"
+check "cursor theme linked" test -f "$HOME/.local/share/icons/Skaynex/cursors/default"
+check "hook set the Skaynex cursor" grep -q "cursor-theme Skaynex" "$HOME/gsettings.log"
+check "hook asked for Skaynex-Ice icons" grep -q "icon-theme Skaynex-Ice" "$HOME/gsettings.log"
 skaynex accent next >/dev/null
 check "accent next -> emerald" grep -qx skaynex-emerald "$HOME/.local/state/omarchy/current/theme.name"
 check "status names accent" bash -c "skaynex | grep -q Emerald"
@@ -121,7 +123,7 @@ check "new wallpaper in Omarchy's user backgrounds" bash -c "ls \"$HOME/.config/
 SKAYNEX_SIZE=320x180 skaynex accent amber >/dev/null 2>&1
 check "named light active" grep -qx skaynex-custom "$HOME/.local/state/omarchy/current/theme.name"
 check "named light icons linked" test -f "$HOME/.local/share/icons/Skaynex-Amber/index.theme"
-check "hook asked for Skaynex-Amber icons" bash -c "tail -1 \"$HOME/gsettings.log\" | grep -q 'icon-theme Skaynex-Amber'"
+check "hook asked for Skaynex-Amber icons" grep -q "icon-theme Skaynex-Amber" "$HOME/gsettings.log"
 
 echo "editors"
 cat >"$SANDBOX/bin/code" <<'STUB'

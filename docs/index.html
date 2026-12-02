@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skaynex — a glass desktop for Linux</title>
+<meta name="description" content="Skaynex: a glass desktop theme for Omarchy, Hyprland and GNOME. Any colour, endless wallpapers, glass icons, settings and motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, nocturnal, precise — the page for a desktop theme
+   IDEA: a pane of glass over a night horizon, like the theme itself
+   PICTURE: the four-light desktop render, large, inside a lit glass rim
+   COLOUR and TYPE: void #06070b, glass #11141c, crimson light #ff2e55; Inter, JetBrains Mono for commands
+   LAYOUT: hero with install command, then lights, desktops, wallpapers, icons, settings, every command */
+:root{color-scheme:dark;--void:#06070b;--glass:#11141c;--line:#232836;--ink:#e8ebf3;--sub:#9aa3b8;--accent:#ff2e55;--soft:#ff7a93}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1400px 600px at 50% -160px,rgba(255,46,85,.20),transparent 70%),var(--void);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--soft)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px);max-width:1280px;margin:0 auto}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800;text-wrap:balance}
+p{margin:0 0 12px;color:var(--sub);max-width:68ch}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--ink)}
+.pane{margin-top:22px;border-radius:18px;padding:6px;background:linear-gradient(135deg,rgba(255,122,147,.55),rgba(255,46,85,.22) 45%,rgba(255,138,61,.18));box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.pane>img{display:block;width:100%;height:auto;border-radius:13px;background:var(--glass)}
+pre{margin:16px 0 0;padding:16px 18px;border-radius:14px;background:rgba(17,20,28,.85);border:1px solid var(--line);overflow-x:auto;font:500 14px/1.7 "JetBrains Mono",monospace;color:var(--ink)}
+pre .c{color:var(--sub)}
+.copy{position:relative}
+.copy button{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.copy button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.card{padding:18px;border-radius:16px;background:rgba(17,20,28,.8);border:1px solid var(--line)}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;font-size:15px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sw{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(17,20,28,.8);border:1px solid var(--line);font-size:14px}
+.sw i{width:22px;height:22px;border-radius:50%;display:block}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(17,20,28,.7);font-size:14px}
+.nav a:hover{border-color:var(--soft)}
+.note{font-size:13px;color:var(--sub);margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px}
+@media(max-width:600px){pre{font-size:12.5px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Skaynex</h1>
+  <p class="lead">A glass desktop for Linux. One design, any light.</p>
+  <p>Windows, bar, menus, launcher and notifications become frosted panes over a night sky. Runs on Omarchy, on Hyprland on any distribution, and on GNOME.</p>
+  <div class="copy"><pre id="install"><span class="c"># install</span>
+git clone https://github.com/zerotracedev/omarchy-skaynex-theme.git ~/.local/share/skaynex-theme
+cd ~/.local/share/skaynex-theme
+./setup.sh --check    <span class="c"># what your system still needs</span>
+./setup.sh</pre><button type="button" data-copy="install">Copy</button></div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#lights">Lights</a><a href="#desktops">Desktops</a><a href="#wallpapers">Wallpapers</a><a href="#icons">Icons and cursors</a><a href="#settings">Settings</a><a href="#commands">Commands</a>
+  </nav>
+  <div class="pane"><img src="board.png" alt="Skaynex desktop in Crimson, Ice, Emerald and Violet" width="1920" height="1080"></div>
+  <p class="note">Design renders made by the project's own tools, not screenshots.</p>
+</header>
+
+<section class="band" id="where">
+  <h2>Where it runs</h2>
+  <div class="grid">
+    <div class="card"><h3>Omarchy</h3><p>Everything: window glass and motion, Omarchy's own bar, menus, launcher and lock screen as glass, a sunrise intro and living wallpapers.</p></div>
+    <div class="card"><h3>Hyprland 0.55+</h3><p>Arch, CachyOS, Fedora, openSUSE, NixOS, Ubuntu: window glass and motion, a glass Waybar, Rofi, mako and hyprlock.</p></div>
+    <div class="card"><h3>GNOME</h3><p>Colours, wallpapers, icons, cursors, sounds, GTK apps, a glass top bar and a glass terminal.</p></div>
+  </div>
+</section>
+
+<section class="band" id="lights">
+  <h2>Any light</h2>
+  <p>Four lights ship with hand-tuned wallpapers and motion, six more are built on demand, and any colour works: Skaynex moves its lightness until it meets measured contrast on the glass.</p>
+  <div class="swatches" id="swatches"></div>
+  <div class="pane"><img src="lights.png" alt="Amber, Rose, Ocean, Lime, Coral and Mono" loading="lazy"></div>
+</section>
+
+<section class="band" id="desktops">
+  <h2>One design in every light</h2>
+  <div class="pane"><img src="mockup-crimson.png" alt="Skaynex Crimson desktop" loading="lazy" width="1920" height="1080"></div>
+  <div class="grid">
+    <div class="pane" style="margin-top:0"><img src="mockup-ice.png" alt="Skaynex Ice desktop" loading="lazy"></div>
+    <div class="pane" style="margin-top:0"><img src="mockup-emerald.png" alt="Skaynex Emerald desktop" loading="lazy"></div>
+    <div class="pane" style="margin-top:0"><img src="mockup-violet.png" alt="Skaynex Violet desktop" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="wallpapers">
+  <h2>Wallpapers without limit</h2>
+  <p>Horizon, Aurora, Drift and Refraction in your light, at any size. Every new variation is one nobody has seen; on Omarchy they also move.</p>
+  <div class="pane"><img src="wallpapers.png" alt="Four scenes in four lights" loading="lazy"></div>
+</section>
+
+<section class="band" id="icons">
+  <h2>Glass icons and cursors</h2>
+  <p>369 icons per light, with simplified drawings for small sizes, a full cursor set and a sound theme of struck glass.</p>
+  <div class="pane"><img src="icons.png" alt="Skaynex icons" loading="lazy"></div>
+  <div class="pane" style="max-width:1000px"><img src="cursors.png" alt="Skaynex cursors" loading="lazy"></div>
+</section>
+
+<section class="band" id="settings">
+  <h2>Settings that stay coherent</h2>
+  <p>Glass, motion, gaps and corners are words, and each word is a set of values that belong together. Change them in the window or with one command; follow the time of day if you like.</p>
+  <div class="pane" style="max-width:560px"><img src="settings.png" alt="Skaynex Settings window" loading="lazy" width="560" height="720"></div>
+</section>
+
+<section class="band" id="commands">
+  <h2>Every command</h2>
+  <div class="copy"><pre id="cmds">skaynex accent ice            <span class="c"># crimson ice emerald violet | amber rose ocean lime coral mono | "#rrggbb"</span>
+skaynex set glass strong       <span class="c"># glass motion gaps corners</span>
+skaynex wallpaper new          <span class="c"># a wallpaper nobody has seen</span>
+skaynex auto on                <span class="c"># follow the time of day</span>
+skaynex editors                <span class="c"># VS Code, Neovim, btop</span>
+skaynex app                    <span class="c"># Skaynex Settings</span>
+skaynex doctor                 <span class="c"># what is missing, and how to install it</span>
+skaynex update</pre><button type="button" data-copy="cmds">Copy</button></div>
+</section>
+
+<footer class="band">
+  <p>Skaynex is MIT licensed. Source, issues and the full README: <a href="https://github.com/zerotracedev/omarchy-skaynex-theme">github.com/zerotracedev/omarchy-skaynex-theme</a></p>
+</footer>
+
+<script>
+{
+  const lights = [
+    ["Crimson", "#ff2e55"], ["Ice", "#7cc4ff"], ["Emerald", "#2ee6a6"], ["Violet", "#9b7bff"],
+    ["Amber", "#ffb02e"], ["Rose", "#ff6fae"], ["Ocean", "#1fa2ff"], ["Lime", "#a3e635"], ["Coral", "#ff7a59"], ["Mono", "#b1bac8"],
+  ];
+  const holder = document.getElementById("swatches");
+  for (const [name, colour] of lights) {
+    const item = document.createElement("span");
+    item.className = "sw";
+    const dot = document.createElement("i");
+    dot.style.background = colour;
+    item.append(dot, document.createTextNode(name));
+    holder.append(item);
+  }
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    button.addEventListener("click", async () => {
+      const text = document.getElementById(button.dataset.copy).innerText;
+      try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }
+      catch { button.textContent = "Select and copy"; }
+      setTimeout(() => (button.textContent = "Copy"), 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>

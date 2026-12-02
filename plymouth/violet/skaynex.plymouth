@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Skaynex Violet
+Description=Skaynex boot splash: a planet whose rim breathes with Violet light
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/skaynex
+ScriptFile=/usr/share/plymouth/themes/skaynex/skaynex.script

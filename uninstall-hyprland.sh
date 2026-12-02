@@ -39,12 +39,16 @@ for path in .config/waybar/config.jsonc .config/waybar/style.css .config/waybar/
   fi
 done
 
-if [[ -s $BACKUP/icon-theme ]] && command -v gsettings >/dev/null; then
-  gsettings set org.gnome.desktop.interface icon-theme "$(tr -d "'" <"$BACKUP/icon-theme")" 2>/dev/null || true
+if command -v gsettings >/dev/null; then
+  [[ -s $BACKUP/icon-theme ]] && gsettings set org.gnome.desktop.interface icon-theme "$(tr -d "'" <"$BACKUP/icon-theme")" 2>/dev/null
+  [[ -s $BACKUP/cursor-theme ]] && gsettings set org.gnome.desktop.interface cursor-theme "$(tr -d "'" <"$BACKUP/cursor-theme")" 2>/dev/null
+  [[ -s $BACKUP/sound-theme ]] && gsettings set org.gnome.desktop.sound theme-name "$(tr -d "'" <"$BACKUP/sound-theme")" 2>/dev/null
+  true
 fi
 
-# Every Skaynex icon theme link (shipped lights, named lights, custom).
-for link in "$HOME"/.local/share/icons/Skaynex-*; do
+# Every Skaynex icon and cursor theme link (shipped lights, named lights, custom).
+[[ -L $HOME/.local/share/sounds/Skaynex ]] && rm -f "$HOME/.local/share/sounds/Skaynex"
+for link in "$HOME"/.local/share/icons/Skaynex "$HOME"/.local/share/icons/Skaynex-*; do
   [[ -L $link && $(readlink "$link") == *skaynex* ]] && rm -f "$link"
 done
 rm -f "$CURRENT" "$HOME/.local/share/applications/skaynex-settings.desktop"

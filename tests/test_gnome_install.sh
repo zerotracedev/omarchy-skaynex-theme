@@ -33,6 +33,9 @@ check "Skaynex Settings in the launcher" grep -q "Exec=.*skaynex app" "$HOME/.lo
 check "crimson active" test "$(basename "$(readlink "$HOME/.local/share/omarchy-themes/current")")" = skaynex-crimson
 check "icon theme Skaynex-Crimson" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Crimson'"
 check "icons linked" test -f "$HOME/.local/share/icons/Skaynex-Violet/index.theme"
+check "cursor theme Skaynex" test "$(dconf read /org/gnome/desktop/interface/cursor-theme)" = "'Skaynex'"
+check "sound theme Skaynex" test "$(dconf read /org/gnome/desktop/sound/theme-name)" = "'Skaynex'"
+check "sounds linked" test -f "$HOME/.local/share/sounds/Skaynex/stereo/desktop-login.wav"
 check "gtk css points at current" test "$(readlink "$HOME/.config/gtk-4.0/gtk.css")" = "$HOME/.local/share/omarchy-themes/current/gnome-gtk.css"
 check "four terminal profiles" test "$(dconf read /org/gnome/terminal/legacy/profiles:/list | grep -o "'" | wc -l)" -ge 8
 check "glass bar" test "$(dconf read /org/gnome/shell/extensions/openbar/bartype)" = "'Floating'"
@@ -74,6 +77,8 @@ check "zshrc still has two lines" test "$(grep -c 'skaynex-theme' "$HOME/.zshrc"
 echo "uninstall"
 "$REPO_DIR/uninstall-gnome.sh" >/dev/null 2>&1
 check "old icons back" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Old-Icons'"
+check "sound theme back to default" test -z "$(dconf read /org/gnome/desktop/sound/theme-name)"
+check "sounds link gone" test ! -e "$HOME/.local/share/sounds/Skaynex"
 check "old gtk.css back" grep -q "my old theme" "$HOME/.config/gtk-4.0/gtk.css"
 check "launcher entry removed" test ! -e "$HOME/.local/share/applications/skaynex-settings.desktop"
 check "zshrc clean" bash -c "! grep -q skaynex-theme \"$HOME/.zshrc\""

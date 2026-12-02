@@ -18,6 +18,7 @@
 #   skaynex set corners 18           corners: 0 - 24
 #   skaynex apply                    rebuild and re-apply after editing the file by hand
 #   skaynex editors                  Neovim, btop and VS Code themes in every light
+#   skaynex auto on | off            change light with the time of day (schedule in the config)
 #   skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back
 #   skaynex update                   pull the latest Skaynex and re-apply it
 #   skaynex doctor                   what this system still needs, with the install command
@@ -49,7 +50,7 @@ say() { printf '\033[1m%s\033[0m\n' "$*"; }
 note() { printf '%s\n' "$*" >&2; }
 fail() { printf 'skaynex: %s\n' "$*" >&2; exit 1; }
 
-usage() { sed -n '2,26p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,27p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
 
 # --------------------------------------------------------------------------- #
 # Where Skaynex runs
@@ -181,8 +182,11 @@ hypr_reload() {
   icons=$(grep -m1 -o 'Skaynex-[A-Za-z]*' "$package/hyprland/rofi.rasi")
   if command -v gsettings >/dev/null; then
     gsettings set org.gnome.desktop.interface icon-theme "$icons" 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface cursor-theme Skaynex 2>/dev/null || true
+    gsettings set org.gnome.desktop.sound theme-name Skaynex 2>/dev/null || true
     gsettings set org.gnome.desktop.interface color-scheme prefer-dark 2>/dev/null || true
   fi
+  command -v hyprctl >/dev/null && hyprctl setcursor Skaynex 24 >/dev/null 2>&1 || true
   wallpaper=$(find -L "$package/omarchy/backgrounds" -maxdepth 1 -name '*.jpg' 2>/dev/null | sort | head -1)
   [[ -n $wallpaper ]] && hypr_wallpaper "$wallpaper"
   command -v hyprctl >/dev/null && hyprctl reload >/dev/null 2>&1 || true
@@ -422,6 +426,73 @@ cmd_editors() {
   note "VS Code not found; to add the theme later: code --install-extension $vsix"
 }
 
+# Time of day ------------------------------------------------------------------
+
+AUTO_UNITS="$HOME/.config/systemd/user"
+
+cmd_auto() {
+  case ${1:-status} in
+    on)
+      require_python3
+      mkdir -p "$AUTO_UNITS"
+      cat >"$AUTO_UNITS/skaynex-auto.service" <<UNIT
+[Unit]
+Description=Skaynex: the light for this time of day
+
+[Service]
+Type=oneshot
+ExecStart=$REPO_DIR/bin/skaynex auto tick
+UNIT
+      cat >"$AUTO_UNITS/skaynex-auto.timer" <<UNIT
+[Unit]
+Description=Skaynex: follow the time of day
+
+[Timer]
+OnCalendar=*:0/15
+OnStartupSec=30
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+UNIT
+      if command -v systemctl >/dev/null; then
+        systemctl --user daemon-reload && systemctl --user enable --now skaynex-auto.timer
+      else
+        note "No systemd: add this to your crontab instead:  */15 * * * * $REPO_DIR/bin/skaynex auto tick"
+      fi
+      cmd_auto_tick
+      say "Skaynex follows the time of day: $(config get schedule)"
+      ;;
+    off)
+      if command -v systemctl >/dev/null; then
+        systemctl --user disable --now skaynex-auto.timer 2>/dev/null || true
+      fi
+      rm -f "$AUTO_UNITS/skaynex-auto.service" "$AUTO_UNITS/skaynex-auto.timer"
+      say "Skaynex keeps the light you choose."
+      ;;
+    tick) cmd_auto_tick ;;
+    status)
+      if [[ -f $AUTO_UNITS/skaynex-auto.timer ]]; then echo "auto: on ($(config get schedule))"; else echo "auto: off"; fi
+      ;;
+    *) fail "usage: skaynex auto on|off" ;;
+  esac
+}
+
+# Switch only when the hour asks for another light, so a tick costs nothing most of the time.
+cmd_auto_tick() {
+  local wanted current
+  wanted=$(python3 -c "
+import sys; sys.path.insert(0, '$REPO_DIR/tools')
+from skaynex_theme.settings import Settings, light_for_hour
+import datetime
+print(light_for_hour(Settings.load().schedule, int('${SKAYNEX_HOUR:-}' or datetime.datetime.now().hour)) or '')")
+  [[ -n $wanted ]] || return 0
+  current=$(active_accent || true)
+  if [[ $current == custom && -f $CUSTOM_DIR/accent ]]; then current=$(cat "$CUSTOM_DIR/accent"); fi
+  [[ $wanted == "$current" ]] && return 0
+  cmd_accent "$wanted" >/dev/null
+}
+
 cmd_bar() {
   require_omarchy
   case ${1:-apply} in
@@ -483,6 +554,7 @@ case ${1:-status} in
   install-app-entry) install_app_entry ;;
   hypr-switch) shift; hypr_switch "$1" ;;
   editors) cmd_editors ;;
+  auto) shift; cmd_auto "${1:-status}" ;;
   bar) shift; cmd_bar "${1:-apply}" ;;
   update) cmd_update ;;
   help | -h | --help) usage ;;

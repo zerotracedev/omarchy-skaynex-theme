@@ -65,6 +65,9 @@ check "prompt is Skaynex" test "$(readlink "$HOME/.config/starship.toml")" = "$L
 check "hyprland reloaded" grep -q "hyprctl reload" "$HOME/calls.log"
 check "wallpaper set with swww" grep -q "swww img .*01-skaynex-horizon.jpg" "$HOME/calls.log"
 check "icons Skaynex-Crimson" grep -q "icon-theme Skaynex-Crimson" "$HOME/calls.log"
+check "cursor set" grep -q "hyprctl setcursor Skaynex 24" "$HOME/calls.log"
+check "sound theme set" grep -q "theme-name Skaynex" "$HOME/calls.log"
+check "cursor theme linked" test -f "$HOME/.local/share/icons/Skaynex/cursors/default"
 check "fastfetch logo through current" grep -q "$LIVE/logo.txt" "$LIVE/fastfetch.jsonc"
 
 echo "accents and settings"
@@ -85,6 +88,20 @@ check "named light: status says Amber" bash -c "skaynex | grep -q 'Skaynex Amber
 check "named light saved" grep -q "^accent = amber" "$HOME/.config/skaynex/config"
 check "named light icons asked for" grep -q "icon-theme Skaynex-Amber" "$HOME/calls.log"
 
+echo "time of day"
+stub systemctl
+SKAYNEX_HOUR=7 skaynex auto tick >/dev/null 2>&1
+check "07:00 is Ice" bash -c "readlink \"$HOME/.config/skaynex/current\" | grep -q skaynex-ice"
+reloads=$(grep -c "hyprctl reload" "$HOME/calls.log")
+SKAYNEX_HOUR=8 skaynex auto tick >/dev/null 2>&1
+check "a second tick in the same span does nothing" test "$(grep -c "hyprctl reload" "$HOME/calls.log")" -eq "$reloads"
+SKAYNEX_HOUR=22 skaynex auto on >/dev/null 2>&1
+check "auto on installs the timer" test -f "$HOME/.config/systemd/user/skaynex-auto.timer"
+check "auto on enables it" grep -q "systemctl --user enable --now skaynex-auto.timer" "$HOME/calls.log"
+check "22:00 is Violet" bash -c "readlink \"$HOME/.config/skaynex/current\" | grep -q skaynex-violet"
+skaynex auto off >/dev/null 2>&1
+check "auto off removes the timer" test ! -e "$HOME/.config/systemd/user/skaynex-auto.timer"
+
 echo "reinstall"
 bash "$REPO_DIR/install-hyprland.sh" --accent ice >/dev/null 2>&1
 check "still one Skaynex line" test "$(grep -c 'skaynex/current' "$HOME/.config/hypr/hyprland.lua")" -eq 1
@@ -101,6 +118,7 @@ check "waybar style link gone" test ! -e "$HOME/.config/waybar/style.css"
 check "own prompt back" grep -q "my prompt" "$HOME/.config/starship.toml"
 check "icon theme restored" grep -q "icon-theme Adwaita" "$HOME/calls.log"
 check "current link gone" test ! -e "$HOME/.config/skaynex/current"
+check "cursor link gone" test ! -e "$HOME/.local/share/icons/Skaynex"
 check "checkout untouched" test "$(checkout_fingerprint)" = "$CHECKOUT_BEFORE"
 
 echo

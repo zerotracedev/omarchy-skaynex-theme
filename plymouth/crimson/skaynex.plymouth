@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Skaynex Crimson
+Description=Skaynex boot splash: a planet whose rim breathes with Crimson light
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/skaynex
+ScriptFile=/usr/share/plymouth/themes/skaynex/skaynex.script

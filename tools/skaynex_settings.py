@@ -24,10 +24,11 @@ sys.path.insert(0, str(TOOLS))
 
 from skaynex_art.derive import NAMED_LIGHTS, resolve_palette  # noqa: E402
 from skaynex_art.palette import VARIANTS  # noqa: E402
-from skaynex_theme.settings import CORNERS_RANGE, GAPS, GLASS, MOTION, Settings  # noqa: E402
+from skaynex_theme.settings import CORNERS_RANGE, GAPS, GLASS, MOTION, Settings, parse_schedule  # noqa: E402
 
 SKAYNEX = str(ROOT / "bin" / "skaynex")
 APP_ID = "dev.skaynex.Settings"
+AUTO_TIMER = Path.home() / ".config" / "systemd" / "user" / "skaynex-auto.timer"
 
 GLASS_HINTS = {
     "off": "Solid surfaces, no blur",
@@ -146,7 +147,17 @@ class SettingsWindow(Adw.ApplicationWindow):
             lights.append(button)
         more.add_suffix(lights)
         group.add(more)
+
+        auto = Adw.SwitchRow(title="Follow the time of day",
+                             subtitle=self.schedule_label())
+        auto.set_active(AUTO_TIMER.exists())
+        auto.connect("notify::active", self.on_auto)
+        group.add(auto)
         return group
+
+    def schedule_label(self) -> str:
+        spans = parse_schedule(self.settings.schedule)
+        return "  ·  ".join(f"{start:02d}–{end:02d} {light.title()}" for start, end, light in spans)
 
     def glass_group(self) -> Adw.PreferencesGroup:
         group = Adw.PreferencesGroup(title="Glass and motion")
@@ -190,6 +201,12 @@ class SettingsWindow(Adw.ApplicationWindow):
     def on_accent(self, _button: Gtk.Button, key: str) -> None:
         self.mark_accent(key)
         self.runner.run(["accent", key], f"Skaynex {key.title()}")
+
+    def on_auto(self, row: Adw.SwitchRow, _param) -> None:
+        if row.get_active():
+            self.runner.run(["auto", "on"], "Skaynex follows the time of day")
+        else:
+            self.runner.run(["auto", "off"], "Skaynex keeps the light you choose")
 
     def on_named_light(self, _button: Gtk.Button, key: str) -> None:
         self.mark_accent(key)

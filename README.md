@@ -110,6 +110,35 @@ drawn is inherited from Adwaita.
 
 ![Skaynex icons](docs/icons.png)
 
+## Cursors, sounds and the boot splash
+
+A full glass cursor set (83 cursor names, animated busy light) and a sound
+theme of struck glass in one pentatonic scale, both installed with the theme.
+The boot splash is optional, needs `sudo`, and is not needed on Omarchy (which
+draws its own from the theme colours):
+
+```bash
+./install-plymouth.sh ice        # then: ./install-plymouth.sh --preview, before rebooting
+./install-plymouth.sh --remove
+```
+
+![Skaynex cursors](docs/cursors.png)
+
+## Editors
+
+VS Code, Neovim and btop themes in all ten lights:
+
+```bash
+skaynex editors     # Neovim :colorscheme skaynex-ice · btop theme skaynex-ice · VS Code "Skaynex Ice"
+```
+
+## Time of day
+
+```bash
+skaynex auto on     # 06-11 Ice · 11-17 Emerald · 17-21 Crimson · 21-06 Violet
+skaynex set schedule 7-19:ice,19-7:violet
+```
+
 ## All commands
 
 ```bash
@@ -120,6 +149,8 @@ skaynex set <key> <value>     # glass motion gaps corners
 skaynex wallpaper new [scene] [--size WxH]
 skaynex app                   # Skaynex Settings
 skaynex doctor                # what is missing, and how to install it
+skaynex auto on | off         # follow the time of day
+skaynex editors               # VS Code, Neovim, btop themes
 skaynex bar | bar reset       # Omarchy: glass bar preset
 skaynex update                # pull the latest Skaynex and re-apply it
 ```
@@ -169,6 +200,22 @@ bash tests/test_install.sh             # Omarchy, in a throwaway HOME
 bash tests/test_hyprland_install.sh    # Hyprland, with stubbed hyprctl and friends
 bash tests/test_gnome_install.sh       # GNOME, in its own D-Bus session
 ```
+
+## Packages
+
+Arch: `packaging/arch/PKGBUILD` builds `skaynex-git` (files in
+`/usr/share/skaynex`, the command in `/usr/bin`); then `skaynex setup`.
+
+## Tested how
+
+Every push runs the install, switch and uninstall tests for all three
+desktops, runs every generated Hyprland file in a Lua VM, and checks the
+generated files with the real programs in an Arch container:
+`Hyprland --verify-config` (0.57), `foot --check-config`, `alacritty migrate`,
+`rofi -dump-theme`, and a Starship prompt actually rendered. The VS Code
+extension was installed with VS Code's own installer and the Neovim schemes
+loaded in Neovim 0.12. What has not been checked on real hardware yet: the
+look of the glass and motion on a running Hyprland, and the boot splash.
 
 ## License
 

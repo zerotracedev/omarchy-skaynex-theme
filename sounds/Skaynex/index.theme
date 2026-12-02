@@ -1,0 +1,8 @@
+[Sound Theme]
+Name=Skaynex
+Comment=Struck glass, one pentatonic scale
+Inherits=freedesktop
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

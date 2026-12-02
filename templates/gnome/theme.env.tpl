@@ -4,6 +4,8 @@ NAME="Skaynex @{title}"
 WALLPAPER="__THEME_DIR__/backgrounds/01-skaynex-horizon.jpg"
 LOCKSCREEN="__THEME_DIR__/backgrounds/01-skaynex-horizon.jpg"
 ICONS="Skaynex-@{title}"
+CURSOR="Skaynex"
+SOUNDS="Skaynex"
 TERMINAL_PROFILE="__TERMINAL_PROFILE__"
 
 # From ~/.config/skaynex/config: glass and corners

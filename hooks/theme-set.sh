@@ -57,6 +57,24 @@ use_skaynex_icons() {
   [[ -d $HOME/.local/share/icons/$icons ]] || return 0
   command -v gsettings >/dev/null || return 0
   gsettings set org.gnome.desktop.interface icon-theme "$icons" 2>/dev/null || true
+  if [[ -d $HOME/.local/share/sounds/Skaynex ]]; then
+    gsettings set org.gnome.desktop.sound theme-name Skaynex 2>/dev/null || true
+  fi
+  if [[ -d $HOME/.local/share/icons/Skaynex/cursors ]]; then
+    gsettings set org.gnome.desktop.interface cursor-theme Skaynex 2>/dev/null || true
+    command -v hyprctl >/dev/null && hyprctl setcursor Skaynex 24 >/dev/null 2>&1 || true
+  fi
+}
+
+# Leaving Skaynex: give the cursor back to the desktop's default.
+restore_cursor() {
+  command -v gsettings >/dev/null || return 0
+  if [[ $(gsettings get org.gnome.desktop.interface cursor-theme 2>/dev/null) == "'Skaynex'" ]]; then
+    gsettings reset org.gnome.desktop.interface cursor-theme 2>/dev/null || true
+  fi
+  if [[ $(gsettings get org.gnome.desktop.sound theme-name 2>/dev/null) == "'Skaynex'" ]]; then
+    gsettings reset org.gnome.desktop.sound theme-name 2>/dev/null || true
+  fi
 }
 
 if [[ $theme_name == skaynex-* ]]; then
@@ -64,4 +82,5 @@ if [[ $theme_name == skaynex-* ]]; then
   use_skaynex_icons
 else
   restore_user_prompt
+  restore_cursor
 fi

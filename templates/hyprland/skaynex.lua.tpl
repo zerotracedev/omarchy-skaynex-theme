@@ -83,6 +83,12 @@ hl.config({
   },
 })
 
+-- Cursor ----------------------------------------------------------------------
+-- The Skaynex cursors, for apps started from here on (hyprctl setcursor and the
+-- GNOME setting take care of the running session).
+hl.env("XCURSOR_THEME", "Skaynex")
+hl.env("XCURSOR_SIZE", "24")
+
 -- Motion ------------------------------------------------------------------------
 -- Skaynex moves like light settling on glass: windows rise into place with a
 -- slight overshoot, leave quickly, and everything that changes colour glides.

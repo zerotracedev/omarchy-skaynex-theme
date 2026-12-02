@@ -132,6 +132,8 @@ backup_original() {
   done
   if command -v gsettings >/dev/null; then
     gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null >"$BACKUP/icon-theme" || true
+    gsettings get org.gnome.desktop.interface cursor-theme 2>/dev/null >"$BACKUP/cursor-theme" || true
+    gsettings get org.gnome.desktop.sound theme-name 2>/dev/null >"$BACKUP/sound-theme" || true
   fi
   return 0
 }
@@ -218,6 +220,9 @@ main() {
   for key in "${ACCENTS[@]}"; do
     ln -sfn "$REPO_DIR/icons/Skaynex-${key^}" "$HOME/.local/share/icons/Skaynex-${key^}"
   done
+  ln -sfn "$REPO_DIR/cursors/Skaynex" "$HOME/.local/share/icons/Skaynex"   # the cursor theme
+  mkdir -p "$HOME/.local/share/sounds"
+  ln -sfn "$REPO_DIR/sounds/Skaynex" "$HOME/.local/share/sounds/Skaynex"
   mkdir -p "$(dirname "$CURRENT")"
   ln -sfn "$BUILT_THEMES/skaynex-$accent" "$CURRENT"
 

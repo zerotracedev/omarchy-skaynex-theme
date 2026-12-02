@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from skaynex_art.mockup import DesktopMockup, Fonts  # noqa: E402
 from skaynex_art.motion import INTRO, LOOP, render_clip  # noqa: E402
 from skaynex_art.palette import VARIANTS, hex_to_rgb  # noqa: E402
-from skaynex_art.wallpapers import SCENES, Aurora, Drift, Horizon  # noqa: E402
+from skaynex_art.wallpapers import SCENES, Aurora, Drift, Horizon, Refraction  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -76,8 +76,10 @@ def render_mockups() -> None:
     print("wrote docs/board.png")
 
 
-# Motion per scene: Horizon opens with a sunrise, Aurora keeps swaying.
-MOTION = ((Horizon(), INTRO, "intros"), (Aurora(), LOOP, "loops"))
+# Motion per scene: Horizon opens with a sunrise; Aurora sways, Drift's lights
+# circle and Refraction's bands breathe.
+MOTION = ((Horizon(), INTRO, "intros"), (Aurora(), LOOP, "loops"),
+          (Drift(), LOOP, "loops"), (Refraction(), LOOP, "loops"))
 
 
 def motion_jobs() -> list[tuple]:
@@ -98,8 +100,9 @@ def render_motion_job(job: tuple) -> str:
     return str(path.relative_to(ROOT))
 
 
-def render_motion(jobs_limit: int, kind: str = "all") -> None:
-    jobs = [job for job in motion_jobs() if kind == "all" or job[2].kind == kind]
+def render_motion(jobs_limit: int, kind: str = "all", force: bool = False) -> None:
+    jobs = [job for job in motion_jobs()
+            if (kind == "all" or job[2].kind == kind) and (force or not job[3].exists())]
     with ProcessPoolExecutor(max_workers=jobs_limit) as pool:
         for path in pool.map(render_motion_job, jobs):
             print(f"wrote {path}", flush=True)
@@ -109,6 +112,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("target", choices=("wallpapers", "mockups", "motion", "all"))
     parser.add_argument("--kind", choices=("intro", "loop", "all"), default="all", help="motion: which clips")
+    parser.add_argument("--force", action="store_true", help="motion: re-render clips that already exist")
     parser.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     parser.add_argument("--width", type=int, default=3840)
     parser.add_argument("--height", type=int, default=2160)
@@ -119,7 +123,7 @@ def main() -> None:
     if args.target in ("mockups", "all"):
         render_mockups()
     if args.target == "motion":
-        render_motion(args.jobs, args.kind)
+        render_motion(args.jobs, args.kind, args.force)
 
 
 if __name__ == "__main__":
