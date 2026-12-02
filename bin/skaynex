@@ -20,6 +20,7 @@
 #   skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back
 #   skaynex update                   pull the latest Skaynex and re-apply it
 #   skaynex doctor                   what this system still needs, with the install command
+#   skaynex setup                    install for the desktop you are running (Omarchy, Hyprland, GNOME)
 #   skaynex help                     this text
 
 set -euo pipefail
@@ -47,7 +48,7 @@ say() { printf '\033[1m%s\033[0m\n' "$*"; }
 note() { printf '%s\n' "$*" >&2; }
 fail() { printf 'skaynex: %s\n' "$*" >&2; exit 1; }
 
-usage() { sed -n '2,24p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,25p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
 
 # --------------------------------------------------------------------------- #
 # Where Skaynex runs
@@ -415,6 +416,11 @@ cmd_bar() {
 }
 
 cmd_update() {
+  if [[ ! -d $REPO_DIR/.git ]]; then
+    # Installed from a package: the package manager updates the files.
+    note "Skaynex was installed from a package; update it with your package manager, then: skaynex apply"
+    return 0
+  fi
   git -C "$REPO_DIR" pull --ff-only
   local accent
   accent=$(active_accent || true)
@@ -432,6 +438,7 @@ cmd_update() {
 }
 
 case ${1:-status} in
+  setup) shift; exec "$REPO_DIR/setup.sh" "$@" ;;
   doctor) command -v python3 >/dev/null || fail "install Python 3 first"; exec python3 "$REPO_DIR/tools/skaynex_doctor.py" ;;
   status) cmd_status ;;
   accent) shift; cmd_accent "${1:-}" ;;

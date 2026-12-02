@@ -1,0 +1,49 @@
+# Maintainer: zerotracedev
+pkgname=skaynex-git
+_reponame=omarchy-skaynex-theme
+pkgver=r1
+pkgrel=1
+pkgdesc="A glass desktop theme for Omarchy, Hyprland and GNOME: wallpapers, icons, settings and any accent colour"
+arch=('any')
+url="https://github.com/zerotracedev/omarchy-skaynex-theme"
+license=('MIT')
+depends=('bash' 'python')
+makedepends=('git')
+optdepends=(
+  'python-pillow: custom colours, new wallpapers'
+  'python-gobject: Skaynex Settings window'
+  'libadwaita: Skaynex Settings window'
+  'ttf-jetbrains-mono-nerd: prompt, bar and greeting icons'
+  'starship: the Skaynex prompt'
+  'fastfetch: the greeting'
+  'hyprland: Skaynex for Hyprland (0.55 or newer)'
+  'waybar: the glass bar on Hyprland'
+  'rofi: the launcher on Hyprland'
+  'mako: notifications on Hyprland'
+  'hyprlock: the lock screen on Hyprland'
+  'swww: wallpaper transitions on Hyprland'
+)
+provides=('skaynex')
+conflicts=('skaynex')
+source=("git+${url}.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_reponame"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+package() {
+  cd "$_reponame"
+  install -d "$pkgdir/usr/share/skaynex"
+  # Everything a user's machine needs; the maintainer tooling and tests stay out.
+  cp -r bin hooks icons templates tools variants gnome hyprland backgrounds docs \
+    setup.sh install.sh install-gnome.sh install-hyprland.sh \
+    uninstall.sh uninstall-gnome.sh uninstall-hyprland.sh \
+    colors.toml shell.toml preview.png README.md \
+    "$pkgdir/usr/share/skaynex/"
+  find "$pkgdir/usr/share/skaynex/tools" -name '__pycache__' -type d -prune -exec rm -rf {} +
+  install -d "$pkgdir/usr/bin"
+  ln -s /usr/share/skaynex/bin/skaynex "$pkgdir/usr/bin/skaynex"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
