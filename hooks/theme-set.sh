@@ -56,6 +56,7 @@ use_skaynex_icons() {
   fi
   [[ -d $HOME/.local/share/icons/$icons ]] || return 0
   command -v gsettings >/dev/null || return 0
+  [[ -d $HOME/.local/share/icons/${icons}-Apps ]] && icons="${icons}-Apps"
   gsettings set org.gnome.desktop.interface icon-theme "$icons" 2>/dev/null || true
   if [[ -d $HOME/.local/share/sounds/Skaynex ]]; then
     gsettings set org.gnome.desktop.sound theme-name Skaynex 2>/dev/null || true

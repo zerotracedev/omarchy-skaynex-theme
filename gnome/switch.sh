@@ -31,6 +31,8 @@ dconf write /org/gnome/desktop/background/picture-uri "$wallpaper_uri"
 dconf write /org/gnome/desktop/background/picture-uri-dark "$wallpaper_uri"
 dconf write /org/gnome/desktop/background/picture-options "'zoom'"
 dconf write /org/gnome/desktop/screensaver/picture-uri "$lock_uri"
+# Prefer the variant with the user's own apps on Skaynex tiles (skaynex icons).
+[[ -d $HOME/.local/share/icons/${ICONS}-Apps ]] && ICONS="${ICONS}-Apps"
 dconf write /org/gnome/desktop/interface/icon-theme "'$ICONS'"
 if [[ -n ${CURSOR:-} ]]; then
   dconf write /org/gnome/desktop/interface/cursor-theme "'$CURSOR'"
@@ -74,6 +76,23 @@ if [[ -d $HOME/.local/share/gnome-shell/extensions/openbar@neuromorph ||
   else
     dconf write "$bar/trigger-reload" true
   fi
+fi
+
+# Dock (only when Ubuntu Dock or Dash to Dock is installed).
+if [[ -n ${DOCK_BG:-} ]] && { compgen -G "/usr/share/glib-2.0/schemas/*dash-to-dock*.xml" >/dev/null ||
+   compgen -G "$HOME/.local/share/gnome-shell/extensions/dash-to-dock*" >/dev/null; }; then
+  dock=/org/gnome/shell/extensions/dash-to-dock
+  dconf write $dock/transparency-mode "'FIXED'"
+  dconf write $dock/custom-background-color true
+  dconf write $dock/background-color "'$DOCK_BG'"
+  [[ -n ${DOCK_ALPHA:-} ]] && dconf write $dock/background-opacity "$DOCK_ALPHA"
+  dconf write $dock/apply-custom-theme false
+  dconf write $dock/custom-theme-shrink true
+  dconf write $dock/running-indicator-style "'DOTS'"
+  dconf write $dock/custom-theme-customize-running-dots true
+  dconf write $dock/custom-theme-running-dots-color "'$DOCK_DOTS'"
+  dconf write $dock/custom-theme-running-dots-border-color "'$DOCK_DOTS'"
+  dconf write $dock/custom-theme-running-dots-border-width 0
 fi
 
 echo "Theme set: $NAME. Reopen apps and terminals to see it."

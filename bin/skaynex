@@ -18,6 +18,7 @@
 #   skaynex set corners 18           corners: 0 - 24
 #   skaynex apply                    rebuild and re-apply after editing the file by hand
 #   skaynex editors                  Neovim, btop and VS Code themes in every light
+#   skaynex icons                    put every installed app on a Skaynex tile (after installing apps)
 #   skaynex auto on | off            change light with the time of day (schedule in the config)
 #   skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back
 #   skaynex update                   pull the latest Skaynex and re-apply it
@@ -50,7 +51,7 @@ say() { printf '\033[1m%s\033[0m\n' "$*"; }
 note() { printf '%s\n' "$*" >&2; }
 fail() { printf 'skaynex: %s\n' "$*" >&2; exit 1; }
 
-usage() { sed -n '2,27p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,28p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
 
 # --------------------------------------------------------------------------- #
 # Where Skaynex runs
@@ -180,6 +181,7 @@ hypr_reload() {
   local package icons wallpaper
   package=$(readlink -f "$CURRENT_LINK")
   icons=$(grep -m1 -o 'Skaynex-[A-Za-z]*' "$package/hyprland/rofi.rasi")
+  [[ -d $HOME/.local/share/icons/${icons}-Apps ]] && icons="${icons}-Apps"
   if command -v gsettings >/dev/null; then
     gsettings set org.gnome.desktop.interface icon-theme "$icons" 2>/dev/null || true
     gsettings set org.gnome.desktop.interface cursor-theme Skaynex 2>/dev/null || true
@@ -212,6 +214,17 @@ hypr_wallpaper() {
 
 require_python3() {
   command -v python3 >/dev/null || fail "Python 3 is needed for this."
+}
+
+# Python with GTK, outside any snap's library paths. A terminal inside a snap
+# app (VS Code on Ubuntu, for one) points GTK at the snap's own libraries,
+# and the system Python then crashes loading them.
+gtk_python() {
+  local data_dirs=${XDG_DATA_DIRS_VSCODE_SNAP_ORIG:-${XDG_DATA_DIRS:-/usr/local/share:/usr/share}}
+  [[ -n ${SNAP:-} && -z ${XDG_DATA_DIRS_VSCODE_SNAP_ORIG:-} ]] && data_dirs=/usr/local/share:/usr/share
+  env -u GDK_PIXBUF_MODULEDIR -u GDK_PIXBUF_MODULE_FILE -u GTK_PATH -u GTK_EXE_PREFIX \
+    -u GTK_IM_MODULE_FILE -u GIO_MODULE_DIR -u GSETTINGS_SCHEMA_DIR -u LOCPATH -u LD_LIBRARY_PATH \
+    XDG_DATA_DIRS="$data_dirs" python3 "$@"
 }
 
 config() { python3 "$MAKE" config "$@"; }
@@ -253,9 +266,9 @@ cmd_settings() { require_python3; config show; }
 
 cmd_app() {
   require_python3
-  python3 -c "import gi; gi.require_version('Adw', '1')" 2>/dev/null ||
+  gtk_python -c "import gi; gi.require_version('Adw', '1')" 2>/dev/null ||
     fail "Skaynex Settings needs PyGObject with libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
-  exec python3 "$REPO_DIR/tools/skaynex_settings.py"
+  gtk_python "$REPO_DIR/tools/skaynex_settings.py"
 }
 
 # The launcher entry and its icon (in hicolor, so it shows under any icon theme).
@@ -343,6 +356,9 @@ cmd_custom_accent() {
   else
     "$REPO_DIR/install-gnome.sh" --custom "$CUSTOM_DIR" >/dev/null
   fi
+  # A new light gets its own app tiles too.
+  gtk_python "$REPO_DIR/tools/skaynex_app_icons.py" build >/dev/null 2>&1 || true
+  [[ $(platform) == gnome ]] || switch_to skaynex-custom >/dev/null 2>&1 || true
   config set accent "$colour" || true
   say "Skaynex $(custom_title)"
 }
@@ -424,6 +440,25 @@ cmd_editors() {
     fi
   done
   note "VS Code not found; to add the theme later: code --install-extension $vsix"
+}
+
+# App icons ---------------------------------------------------------------------
+
+cmd_icons() {
+  require_python3
+  gtk_python -c "import gi; gi.require_version('GdkPixbuf', '2.0')" 2>/dev/null ||
+    fail "this needs PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
+  case ${1:-build} in
+    tiles) gtk_python "$REPO_DIR/tools/skaynex_app_icons.py" build ;;   # build only, for installers
+    build)
+      gtk_python "$REPO_DIR/tools/skaynex_app_icons.py" build
+      local accent
+      accent=$(active_accent || true)
+      [[ -n $accent ]] && switch_to "skaynex-$accent" >/dev/null 2>&1 || true
+      ;;
+    remove) gtk_python "$REPO_DIR/tools/skaynex_app_icons.py" remove ;;
+    *) fail "usage: skaynex icons [build|remove]" ;;
+  esac
 }
 
 # Time of day ------------------------------------------------------------------
@@ -554,6 +589,7 @@ case ${1:-status} in
   install-app-entry) install_app_entry ;;
   hypr-switch) shift; hypr_switch "$1" ;;
   editors) cmd_editors ;;
+  icons) shift; cmd_icons "${1:-build}" ;;
   auto) shift; cmd_auto "${1:-status}" ;;
   bar) shift; cmd_bar "${1:-apply}" ;;
   update) cmd_update ;;

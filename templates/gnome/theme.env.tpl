@@ -6,6 +6,11 @@ LOCKSCREEN="__THEME_DIR__/backgrounds/01-skaynex-horizon.jpg"
 ICONS="Skaynex-@{title}"
 CURSOR="Skaynex"
 SOUNDS="Skaynex"
+
+# Dock (Ubuntu Dock / Dash to Dock): a pane of glass with lit running dots
+DOCK_BG="@{base}"
+DOCK_ALPHA="@{gnome_bar_alpha}"
+DOCK_DOTS="@{soft}"
 TERMINAL_PROFILE="__TERMINAL_PROFILE__"
 
 # From ~/.config/skaynex/config: glass and corners

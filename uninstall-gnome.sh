@@ -48,6 +48,8 @@ for accent in "${ACCENTS[@]}"; do
   rm -rf "${THEMES_DIR:?}/skaynex-$accent"
 done
 # Every Skaynex icon and cursor theme link (shipped lights, named lights, custom).
+# The app tiles and the launcher entries pointing at them.
+python3 "$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)/tools/skaynex_app_icons.py" remove >/dev/null 2>&1 || true
 [[ -L $HOME/.local/share/sounds/Skaynex ]] && rm -f "$HOME/.local/share/sounds/Skaynex"
 for link in "$HOME"/.local/share/icons/Skaynex "$HOME"/.local/share/icons/Skaynex-*; do
   [[ -L $link && $(readlink "$link") == *skaynex* ]] && rm -f "$link"

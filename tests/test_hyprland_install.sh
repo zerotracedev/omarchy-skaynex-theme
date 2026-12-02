@@ -64,7 +64,7 @@ check "foot include first" bash -c "head -1 \"$HOME/.config/foot/foot.ini\" | gr
 check "prompt is Skaynex" test "$(readlink "$HOME/.config/starship.toml")" = "$LIVE/starship.toml"
 check "hyprland reloaded" grep -q "hyprctl reload" "$HOME/calls.log"
 check "wallpaper set with swww" grep -q "swww img .*01-skaynex-horizon.jpg" "$HOME/calls.log"
-check "icons Skaynex-Crimson" grep -q "icon-theme Skaynex-Crimson" "$HOME/calls.log"
+check "icons Skaynex-Crimson with apps" grep -q "icon-theme Skaynex-Crimson-Apps" "$HOME/calls.log"
 check "cursor set" grep -q "hyprctl setcursor Skaynex 24" "$HOME/calls.log"
 check "sound theme set" grep -q "theme-name Skaynex" "$HOME/calls.log"
 check "cursor theme linked" test -f "$HOME/.local/share/icons/Skaynex/cursors/default"
@@ -86,7 +86,7 @@ check "new wallpaper outside the checkout" bash -c "ls \"$HOME/.local/share/skay
 SKAYNEX_SIZE=320x180 skaynex accent amber >/dev/null 2>&1
 check "named light: status says Amber" bash -c "skaynex | grep -q 'Skaynex Amber'"
 check "named light saved" grep -q "^accent = amber" "$HOME/.config/skaynex/config"
-check "named light icons asked for" grep -q "icon-theme Skaynex-Amber" "$HOME/calls.log"
+check "named light icons asked for" grep -q "icon-theme Skaynex-Amber-Apps" "$HOME/calls.log"
 
 echo "time of day"
 stub systemctl

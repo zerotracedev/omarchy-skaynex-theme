@@ -119,6 +119,8 @@ install_links() {
   link "$REPO_DIR/bin/skaynex" "$BIN_PATH"
   chmod +x "$REPO_DIR/hooks/theme-set.sh" "$REPO_DIR/bin/skaynex"
   "$REPO_DIR/bin/skaynex" install-app-entry
+  "$REPO_DIR/bin/skaynex" icons tiles >/dev/null 2>&1 ||
+    warn "could not put your apps on Skaynex tiles (needs PyGObject); later: skaynex icons"
   say "Installed the skaynex command, Skaynex Settings and the prompt hook"
 }
 

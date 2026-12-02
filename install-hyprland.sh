@@ -231,6 +231,8 @@ main() {
   wire_files
   wire_terminals
   "$REPO_DIR/bin/skaynex" install-app-entry
+  "$REPO_DIR/bin/skaynex" icons tiles >/dev/null 2>&1 ||
+    warn "could not put your apps on Skaynex tiles (needs PyGObject); later: skaynex icons"
   touch "$STATE_DIR/installed"
   "$REPO_DIR/bin/skaynex" hypr-switch "skaynex-$accent"
 

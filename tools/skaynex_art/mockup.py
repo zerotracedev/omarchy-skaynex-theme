@@ -78,9 +78,14 @@ class GlassRenderer:
     def px(self, value: float) -> float:
         return value * self.scale
 
+    light = False
+
     def panel(self, box: Box, style: GlassStyle = GlassStyle(), *, rim: tuple | None = None,
               tint: str | None = None) -> None:
         box = tuple(round(v) for v in box)
+        style = adapted(style, self.light)
+        if self.light and rim is not None:
+            rim = (hex_to_rgb(self.palette.surfaces.line), rim[1])
         self.shadow(box, style)
         self.frost(box, style, tint or self.palette.surfaces.base)
         self.rim(box, style, rim)
@@ -123,12 +128,28 @@ class GlassRenderer:
                                         max(0.0, self.px(style.radius) - width)).resolve()
         ring = Image.composite(Image.new("L", (w, h), 0), outer, inner)
 
-        top, bottom = colours or ((235, 240, 255), self.palette.accent.rgb("primary"))
+        default_top = hex_to_rgb(self.palette.surfaces.line) if self.light else (235, 240, 255)
+        top, bottom = colours or (default_top, self.palette.accent.rgb("primary"))
         ramp = Image.linear_gradient("L").resize((w, h))
         colour = Image.composite(Image.new("RGB", (w, h), bottom), Image.new("RGB", (w, h), top), ramp)
         alpha = ramp.point(lambda v: int(255 * (style.rim_top_alpha + (style.rim_bottom_alpha - style.rim_top_alpha) * v / 255)))
         weight = Image.composite(alpha, Image.new("L", (w, h), 0), ring)
         self.image.paste(colour, (x0, y0), weight)
+
+
+def is_light(palette: Palette) -> bool:
+    """Frost (day) palettes have light surfaces."""
+    r, g, b = hex_to_rgb(palette.surfaces.void)
+    return (r + g + b) / 3 > 160
+
+
+def adapted(style: GlassStyle, light: bool) -> GlassStyle:
+    """Glass by day lifts what is behind it and needs more tint; its shadows are softer."""
+    if not light:
+        return style
+    from dataclasses import replace
+    return replace(style, brightness=1.04, saturation=1.15, tint_alpha=min(0.82, style.tint_alpha + 0.2),
+                   shadow_alpha=style.shadow_alpha * 0.45, rim_top_alpha=0.55, rim_bottom_alpha=0.35, sheen_alpha=0.18)
 
 
 class DesktopMockup:
@@ -147,6 +168,8 @@ class DesktopMockup:
         self.draw = ImageDraw.Draw(self.image)
         self.s = palette.surfaces
         self.a = palette.accent
+        self.light = is_light(palette)
+        self.glass.light = self.light
 
     def px(self, value: float) -> float:
         return value * self.scale
@@ -393,8 +416,8 @@ class DesktopMockup:
         self.draw.rounded_rectangle((x, y + p(8), x + p(76), y + p(62)), radius=p(8), fill=body)
 
     def tint(self, value: str, alpha: float):
-        """A colour pre-mixed over the dark glass, for fills drawn without alpha."""
-        base = (16, 18, 26)
+        """A colour pre-mixed over the glass, for fills drawn without alpha."""
+        base = (250, 251, 253) if self.light else (16, 18, 26)
         rgb = hex_to_rgb(value)
         return tuple(int(b + (c - b) * alpha) for b, c in zip(base, rgb))
 

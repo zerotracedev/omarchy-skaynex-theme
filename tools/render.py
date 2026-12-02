@@ -108,9 +108,34 @@ def render_motion(jobs_limit: int, kind: str = "all", force: bool = False) -> No
             print(f"wrote {path}", flush=True)
 
 
+def render_frost_board() -> None:
+    """docs/frost-board.png and docs/frost-wallpapers.png: Skaynex by day, for design review."""
+    from skaynex_art.frost import frost
+    from skaynex_art.frost_wallpapers import FROST_SCENES
+
+    docs = ROOT / "docs"
+    width, height = 1920, 1080
+    board = Image.new("RGB", (width * 2, height * 2))
+    for index, (key, palette) in enumerate(VARIANTS.items()):
+        day = frost(palette)
+        scene = FROST_SCENES[index % len(FROST_SCENES)]
+        mockup = DesktopMockup(scene.render(day, width, height), day).render()
+        mockup.save(docs / f"frost-mockup-{key}.png", optimize=True)
+        board.paste(mockup, ((index % 2) * width, (index // 2) * height))
+    board.resize((width, height), Image.LANCZOS).save(docs / "frost-board.png", optimize=True)
+
+    thumb_w, thumb_h, pad = 480, 270, 12
+    sheet = Image.new("RGB", (pad + 4 * (thumb_w + pad), pad + 4 * (thumb_h + pad)), (238, 241, 246))
+    for row, palette in enumerate(VARIANTS.values()):
+        for column, scene in enumerate(FROST_SCENES):
+            sheet.paste(scene.render(frost(palette), thumb_w, thumb_h), (pad + column * (thumb_w + pad), pad + row * (thumb_h + pad)))
+    sheet.save(docs / "frost-wallpapers.png", optimize=True)
+    print("wrote docs/frost-board.png, docs/frost-mockup-*.png, docs/frost-wallpapers.png")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("target", choices=("wallpapers", "mockups", "motion", "all"))
+    parser.add_argument("target", choices=("wallpapers", "mockups", "motion", "frost", "all"))
     parser.add_argument("--kind", choices=("intro", "loop", "all"), default="all", help="motion: which clips")
     parser.add_argument("--force", action="store_true", help="motion: re-render clips that already exist")
     parser.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
@@ -122,6 +147,8 @@ def main() -> None:
         render_wallpapers(args.width, args.height)
     if args.target in ("mockups", "all"):
         render_mockups()
+    if args.target == "frost":
+        render_frost_board()
     if args.target == "motion":
         render_motion(args.jobs, args.kind, args.force)
 

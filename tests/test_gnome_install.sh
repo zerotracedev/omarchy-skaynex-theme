@@ -31,7 +31,11 @@ echo "install"
 "$REPO_DIR/install-gnome.sh" >/dev/null 2>"$HOME/install.log" || { cat "$HOME/install.log"; exit 1; }
 check "Skaynex Settings in the launcher" grep -q "Exec=.*skaynex app" "$HOME/.local/share/applications/skaynex-settings.desktop"
 check "crimson active" test "$(basename "$(readlink "$HOME/.local/share/omarchy-themes/current")")" = skaynex-crimson
-check "icon theme Skaynex-Crimson" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Crimson'"
+check "icon theme Skaynex-Crimson with apps" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Crimson-Apps'"
+check "apps on Skaynex tiles" bash -c "ls \"$HOME/.local/share/icons/Skaynex-Crimson-Apps/256x256/apps\"/*.png >/dev/null"
+check "dock is glass" test "$(dconf read /org/gnome/shell/extensions/dash-to-dock/background-color)" = "'#0a0c12'"
+check "dock running dots lit" test "$(dconf read /org/gnome/shell/extensions/dash-to-dock/custom-theme-running-dots-color)" = "'#ff7a93'"
+check "dock blurred" test "$(dconf read /org/gnome/shell/extensions/blur-my-shell/dash-to-dock/blur)" = "true"
 check "icons linked" test -f "$HOME/.local/share/icons/Skaynex-Violet/index.theme"
 check "cursor theme Skaynex" test "$(dconf read /org/gnome/desktop/interface/cursor-theme)" = "'Skaynex'"
 check "sound theme Skaynex" test "$(dconf read /org/gnome/desktop/sound/theme-name)" = "'Skaynex'"
@@ -45,7 +49,7 @@ check "zshrc lines added once" test "$(grep -c 'skaynex-theme' "$HOME/.zshrc")" 
 echo "accents"
 skaynex accent ice >/dev/null
 check "accent ice" test "$(basename "$(readlink "$HOME/.local/share/omarchy-themes/current")")" = skaynex-ice
-check "ice icons" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Ice'"
+check "ice icons" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Ice-Apps'"
 check "ice terminal profile default" test "$(dconf read /org/gnome/terminal/legacy/profiles:/:$(dconf read /org/gnome/terminal/legacy/profiles:/default | tr -d "'")/visible-name)" = "'Skaynex Ice'"
 check "status says Ice" bash -c "skaynex | grep -q Ice"
 
@@ -59,14 +63,14 @@ check "bar corners follow" test "$(dconf read /org/gnome/shell/extensions/openba
 echo "custom colour"
 SKAYNEX_SIZE=320x180 skaynex accent "#14b8a6" >/dev/null 2>&1
 check "custom active" test "$(basename "$(readlink "$HOME/.local/share/omarchy-themes/current")")" = skaynex-custom
-check "custom icons" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Custom'"
+check "custom icons" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Custom-Apps'"
 check "custom terminal profile" bash -c "dconf dump /org/gnome/terminal/legacy/profiles:/ | grep -q \"visible-name='Skaynex Custom'\""
 SKAYNEX_SIZE=320x180 skaynex wallpaper new drift >/dev/null 2>&1
 check "new wallpaper set" bash -c "dconf read /org/gnome/desktop/background/picture-uri | grep -q 'skaynex-custom/backgrounds/03-skaynex-drift-'"
 check "five terminal profiles now" test "$(dconf read /org/gnome/terminal/legacy/profiles:/list | grep -o "'" | wc -l)" -eq 12
 
 SKAYNEX_SIZE=320x180 skaynex accent ocean >/dev/null 2>&1
-check "named light icons" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Ocean'"
+check "named light icons" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Ocean-Apps'"
 check "named light icon theme linked" test -f "$HOME/.local/share/icons/Skaynex-Ocean/index.theme"
 
 echo "reinstall"
@@ -84,6 +88,8 @@ check "launcher entry removed" test ! -e "$HOME/.local/share/applications/skayne
 check "zshrc clean" bash -c "! grep -q skaynex-theme \"$HOME/.zshrc\""
 check "themes removed" test ! -e "$HOME/.local/share/omarchy-themes/skaynex-ice"
 check "icon links removed" test ! -e "$HOME/.local/share/icons/Skaynex-Ice"
+check "app tiles removed" bash -c "! ls -d \"$HOME/.local/share/icons\"/Skaynex-*-Apps 2>/dev/null"
+check "launcher overrides removed" bash -c "! grep -l X-Skaynex-Icon \"$HOME/.local/share/applications\"/*.desktop 2>/dev/null"
 check "custom theme removed" test ! -e "$HOME/.local/share/omarchy-themes/skaynex-custom"
 check "named light icon link removed" test ! -e "$HOME/.local/share/icons/Skaynex-Ocean"
 echo

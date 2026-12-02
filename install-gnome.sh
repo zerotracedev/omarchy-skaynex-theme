@@ -45,6 +45,8 @@ MANAGED_DCONF=(
   "/org/gnome/terminal/"
   "/org/gnome/shell/extensions/openbar/"
   "/org/gnome/shell/extensions/blur-my-shell/applications/"
+  "/org/gnome/shell/extensions/blur-my-shell/dash-to-dock/"
+  "/org/gnome/shell/extensions/dash-to-dock/"
 )
 
 accent="crimson"
@@ -97,8 +99,23 @@ preflight() {
 # Backup, once: uninstall returns to the look you had before Skaynex.
 # --------------------------------------------------------------------------- #
 
+# Settings groups added to Skaynex after the first install (dock, sounds…)
+# are saved on the first run that manages them, before anything changes them.
+backup_new_settings() {
+  local path name
+  for path in "${MANAGED_DCONF[@]}"; do
+    grep -qxF "$path" "$ORIGINAL_BACKUP/dconf/paths" && continue
+    name=$(echo "$path" | tr '/' '_')
+    dconf dump "$path" >"$ORIGINAL_BACKUP/dconf/$name.ini"
+    echo "$path" >>"$ORIGINAL_BACKUP/dconf/paths"
+  done
+}
+
 backup_original() {
-  [[ -d $ORIGINAL_BACKUP ]] && return 0
+  if [[ -d $ORIGINAL_BACKUP ]]; then
+    backup_new_settings
+    return 0
+  fi
   say "Saving your current look to ${ORIGINAL_BACKUP/#$HOME/~}"
   mkdir -p "$ORIGINAL_BACKUP/dconf" "$ORIGINAL_BACKUP/files"
   local path name
@@ -280,6 +297,10 @@ setup_glass() {
     dconf write "$apps/blur" true
     dconf write "$apps/opacity" 255
     dconf write /org/gnome/shell/extensions/blur-my-shell/panel/blur true
+    # The dock: real blur behind it (its pipeline must have an effect in it).
+    dconf write /org/gnome/shell/extensions/blur-my-shell/dash-to-dock/blur true
+    dconf write /org/gnome/shell/extensions/blur-my-shell/dash-to-dock/pipeline "'pipeline_default'"
+    dconf write /org/gnome/shell/extensions/blur-my-shell/dash-to-dock/static-blur false
   fi
 
   # Top bar glass: a floating pane over the panel blur.
@@ -324,6 +345,7 @@ main() {
     link_icons "$(find "$custom_dir/icons" -mindepth 1 -maxdepth 1 -type d | head -1)"   # Skaynex-Custom or Skaynex-<Light>
   fi
   link_configs
+  "$REPO_DIR/bin/skaynex" icons tiles >/dev/null 2>&1 || warn "could not put your apps on Skaynex tiles (needs PyGObject)"
   setup_shell
   setup_glass
   dconf write /org/gnome/terminal/legacy/default-show-menubar false
