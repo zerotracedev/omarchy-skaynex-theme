@@ -59,13 +59,19 @@ class TemplateContext:
 
     def values(self) -> dict[str, str]:
         accent = self.palette.accent
+        frost = self.palette.is_frost
+        surfaces = self.palette.surfaces
         colours = {
-            **asdict(self.palette.surfaces),
+            **asdict(surfaces),
             **asdict(self.palette.ansi),
             "primary": accent.primary,
             "soft": accent.soft,
             "deep": accent.deep,
             "companion": accent.companion,
+            # Menus: by night they sink into the bar's glass; by day they float above it in white.
+            "menu_bg": surfaces.raised if frost else surfaces.base,
+            "submenu_bg": surfaces.overlay if frost else surfaces.raised,
+            "shadow": surfaces.text if frost else surfaces.void,  # always a dark shadow
         }
         values = dict(colours)
         values.update({f"{name}_hex": value.lstrip("#") for name, value in colours.items()})
@@ -79,8 +85,35 @@ class TemplateContext:
             "title": accent.title,
             "tagline": accent.tagline,
         })
+        values.update(self.mode_values(frost))
         values.update(self.settings.values())
         return values
+
+
+    def mode_values(self, frost: bool) -> dict[str, str]:
+        """What changes between night and Frost beyond the palette: shadows, tints, names."""
+        title = self.palette.accent.title
+        if frost:
+            return {
+                "mode": "frost", "display": f"{title} Frost", "icons_name": f"Skaynex-{title}-Frost",
+                "gtk_theme": "Adwaita", "color_scheme": "default", "scheme": "light",
+                "wallpaper": "01-skaynex-daybreak.jpg",
+                "on_deep": self.palette.surfaces.bright,
+                "card_bg": "rgba(255, 255, 255, 0.72)",
+                "shade": "rgba(21, 25, 34, 0.08)", "shade_strong": "rgba(21, 25, 34, 0.14)",
+                "scrollbar_outline": "rgba(255, 255, 255, 0.8)",
+                "shadow_deep": "rgba(21, 25, 34, 0.18)", "shadow_soft": "rgba(21, 25, 34, 0.10)",
+            }
+        return {
+            "mode": "night", "display": title, "icons_name": f"Skaynex-{title}",
+            "gtk_theme": "Adwaita-dark", "color_scheme": "prefer-dark", "scheme": "dark",
+            "wallpaper": "01-skaynex-horizon.jpg",
+            "on_deep": "#ffffff",
+            "card_bg": "rgba(255, 255, 255, 0.04)",
+            "shade": "rgba(0, 0, 0, 0.45)", "shade_strong": "rgba(0, 0, 0, 0.55)",
+            "scrollbar_outline": "rgba(0, 0, 0, 0.6)",
+            "shadow_deep": "rgba(0, 0, 0, 0.6)", "shadow_soft": "rgba(0, 0, 0, 0.5)",
+        }
 
 
 class ThemeBuilder:
@@ -101,8 +134,17 @@ class ThemeBuilder:
         return written
 
     def build_gnome(self, palette: Palette, target: Path | None = None) -> list[Path]:
-        """The GNOME port of one accent: GTK, terminal, prompt, greeting, switcher env."""
+        """The GNOME port of one accent: GTK, terminal, prompt, greeting, switcher env,
+        and its Frost (day) twin in frost/, which switch.sh uses when GNOME is light."""
+        from skaynex_art.frost import frost
+
         target = target or self.root / "gnome" / palette.key
+        written = self._build_gnome_files(palette, target)
+        if not palette.is_frost:
+            written += self._build_gnome_files(frost(palette), target / "frost")
+        return written
+
+    def _build_gnome_files(self, palette: Palette, target: Path) -> list[Path]:
         target.mkdir(parents=True, exist_ok=True)
         context = TemplateContext(palette, self.settings).values()
         written = []

@@ -47,7 +47,7 @@ if (( $+functions[p10k] )) || [[ -n $POWERLEVEL9K_MODE ]]; then
   typeset -g POWERLEVEL9K_DIR_BACKGROUND='@{overlay}'
   typeset -g POWERLEVEL9K_DIR_FOREGROUND='@{text}'
   typeset -g POWERLEVEL9K_DIR_SHORTENED_FOREGROUND='@{muted}'
-  typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND='#ffffff'
+  typeset -g POWERLEVEL9K_DIR_ANCHOR_FOREGROUND='@{bright}'
   typeset -g POWERLEVEL9K_DIR_ANCHOR_BOLD=true
 
   typeset -g POWERLEVEL9K_VCS_{CLEAN,MODIFIED,UNTRACKED,CONFLICTED,LOADING}_BACKGROUND='@{raised}'

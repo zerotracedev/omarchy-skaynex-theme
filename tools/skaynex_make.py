@@ -66,9 +66,18 @@ def make_theme(spec: str, out: Path, settings: Settings) -> Palette:
 
 
 def make_accent(spec: str, out: Path, width: int, height: int, settings: Settings) -> None:
+    from skaynex_art.frost import frost
+    from skaynex_art.frost_wallpapers import FROST_SCENES
+
     palette = make_theme(spec, out, settings)
     IconThemeBuilder(ROOT).build(palette, out / "icons")
+    IconThemeBuilder(ROOT).build(frost(palette), out / "icons")
     render_wallpapers(palette, out / "omarchy" / "backgrounds", width, height, seed=0)
+    day = out / "omarchy" / "backgrounds-frost"  # the GNOME Frost twin's wallpapers
+    day.mkdir(parents=True, exist_ok=True)
+    for index, scene in enumerate(FROST_SCENES, start=1):
+        scene.render(frost(palette), width, height).save(
+            day / f"{index:02d}-skaynex-{scene.slug}.jpg", quality=92, subsampling=0, optimize=True)
     (out / "accent").write_text(f"{spec}\n", encoding="utf-8")
     accent = palette.accent
     print(f"made Skaynex {accent.title}: primary {accent.primary}, soft {accent.soft}, companion {accent.companion}")

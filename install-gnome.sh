@@ -214,18 +214,30 @@ terminal_profile() {
   echo "$id"
 }
 
-# install_theme <key> <gnome files> <backgrounds>
-install_theme() {
-  local key=$1 source=$2 backgrounds=$3 dir="$THEMES_DIR/skaynex-$1" profile
+# theme_files <gnome files> <target dir> <backgrounds> <terminal profile id>
+theme_files() {
+  local source=$1 dir=$2 backgrounds=$3 profile=$4
+  rm -rf "$dir/backgrounds"
   mkdir -p "$dir/backgrounds"
   cp "$backgrounds"/*.jpg "$dir/backgrounds/"
   cp "$source/gtk.css" "$dir/gnome-gtk.css"
   cp "$source/terminal.css" "$dir/gnome-terminal.css"
   cp "$source/prompt.zsh" "$source/logo.txt" "$dir/"
   sed "s|__THEME_DIR__|$dir|g" "$source/fastfetch.jsonc" >"$dir/fastfetch.jsonc"
-  profile=$(terminal_profile "$source" "$([[ $key == custom ]] && echo custom)")
   sed -e "s|__THEME_DIR__|$dir|g" -e "s|__TERMINAL_PROFILE__|$profile|g" \
     "$source/theme.env" >"$dir/theme.env"
+}
+
+# install_theme <key> <gnome files> <backgrounds>: the night theme, and its
+# Frost twin in frost/ (same terminal profile, recoloured by switch.sh).
+install_theme() {
+  local key=$1 source=$2 backgrounds=$3 dir="$THEMES_DIR/skaynex-$1" profile
+  profile=$(terminal_profile "$source" "$([[ $key == custom ]] && echo custom)")
+  theme_files "$source" "$dir" "$backgrounds" "$profile"
+  rm -rf "$dir/frost"
+  if [[ -f $source/frost/theme.env ]] && compgen -G "${backgrounds}-frost/*.jpg" >/dev/null; then
+    theme_files "$source/frost" "$dir/frost" "${backgrounds}-frost" "$profile"
+  fi
 }
 
 link_icons() {
@@ -243,6 +255,7 @@ install_icons() {
   local key
   for key in "${ACCENTS[@]}"; do
     link_icons "$REPO_DIR/icons/Skaynex-${key^}"
+    [[ -d $REPO_DIR/icons/Skaynex-${key^}-Frost ]] && link_icons "$REPO_DIR/icons/Skaynex-${key^}-Frost"
   done
   link_icons "$REPO_DIR/cursors/Skaynex"
   mkdir -p "$HOME/.local/share/sounds"
@@ -303,6 +316,7 @@ setup_glass() {
     dconf write /org/gnome/shell/extensions/blur-my-shell/dash-to-dock/static-blur false
   fi
 
+  setup_menus
   # Top bar glass: a floating pane over the panel blur.
   [[ $set_bar == true ]] && extension_installed openbar@neuromorph || return 0
   say "Shaping the top bar into a floating pane of glass"
@@ -328,6 +342,40 @@ setup_glass() {
   fi
 }
 
+# Every shell menu in Skaynex colours, not only the bar: quick settings, the
+# calendar and notifications, the dock's and the app grid's menus, the overview.
+# Colours are Skaynex's own (Open Bar's automatic text and highlight are off).
+# This is styling, not layout, so it applies with --keep-bar too.
+setup_menus() {
+  extension_installed openbar@neuromorph || return 0
+  local key value
+  while read -r key value; do
+    dconf write "$OPENBAR/$key" "$value"
+  done <<'MENUS'
+menustyle true
+apply-all-shell true
+apply-menu-shell true
+apply-menu-notif true
+apply-accent-shell true
+set-overview true
+autofg-bar false
+autohg-bar false
+autofg-menu false
+autohg-menu false
+smbgoverride true
+mbgalpha 0.94
+smbgalpha 0.96
+mbalpha 0.55
+msalpha 0.92
+mhalpha 0.16
+mshalpha 0.35
+halpha 0.18
+menu-radius 14.0
+notif-radius 14.0
+qtoggle-radius 12.0
+MENUS
+}
+
 main() {
   parse_args "$@"
   preflight
@@ -342,15 +390,16 @@ main() {
   if [[ -n $custom_dir ]]; then
     say "Installing your custom accent"
     install_theme custom "$custom_dir/gnome" "$custom_dir/omarchy/backgrounds"
-    link_icons "$(find "$custom_dir/icons" -mindepth 1 -maxdepth 1 -type d | head -1)"   # Skaynex-Custom or Skaynex-<Light>
+    local icons   # Skaynex-Custom or Skaynex-<Light>, and its -Frost twin
+    for icons in "$custom_dir/icons"/*/; do link_icons "${icons%/}"; done
   fi
   link_configs
   "$REPO_DIR/bin/skaynex" icons tiles >/dev/null 2>&1 || warn "could not put your apps on Skaynex tiles (needs PyGObject)"
   setup_shell
   setup_glass
   dconf write /org/gnome/terminal/legacy/default-show-menubar false
-  dconf write /org/gnome/terminal/legacy/theme-variant "'dark'"
   "$THEMES_DIR/switch.sh" "skaynex-$accent"
+  "$REPO_DIR/bin/skaynex" mode service || warn "could not start the day/night watcher"
   # switch.sh sets the icon theme from theme.env; nothing else to do.
 
   cat <<EOF
@@ -359,6 +408,7 @@ main() {
 
     skaynex accent ice     switch accent (crimson, ice, emerald, violet)
     skaynex accent next    cycle accents
+    skaynex mode auto      Frost by day, night after dark (or: night, frost)
     ./uninstall-gnome.sh   back to the look you had before
 
   Close every GNOME Terminal window and open a new one, and reopen other apps:

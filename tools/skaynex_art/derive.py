@@ -119,6 +119,9 @@ def resolve_palette(spec: str) -> Palette:
     """A shipped accent (crimson, ice, emerald, violet), a named light (amber,
     rose, ocean, lime, coral, mono) or any #rrggbb colour."""
     key = spec.strip().lower()
+    if key.endswith("-frost"):  # the day version of any light: crimson-frost, #ff8800-frost
+        from .frost import frost
+        return frost(resolve_palette(key.removesuffix("-frost")))
     if key in VARIANTS:
         return VARIANTS[key]
     if key in NAMED_LIGHTS:

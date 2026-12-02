@@ -17,6 +17,7 @@ ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 
 from skaynex_art.palette import VARIANTS, hex_to_rgb  # noqa: E402
+from skaynex_art.frost import frost  # noqa: E402
 from skaynex_icons.theme import IconThemeBuilder, catalogue, small_catalogue  # noqa: E402
 
 PREVIEW_ICONS = (
@@ -65,6 +66,8 @@ def main() -> None:
 
     builder = IconThemeBuilder(ROOT)
     themes = {key: builder.build(palette) for key, palette in VARIANTS.items()}
+    for key, palette in VARIANTS.items():  # Frost (day) icons: light glass, kept out of the preview
+        print(f"wrote {builder.build(frost(palette)).relative_to(ROOT)}")
     count = sum(len(icons) for icons in catalogue().values()) + 2 * sum(len(i) for i in small_catalogue().values())
     for path in themes.values():
         print(f"wrote {path.relative_to(ROOT)} ({count} icons)")

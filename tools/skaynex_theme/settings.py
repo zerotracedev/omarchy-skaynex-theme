@@ -5,6 +5,7 @@
     motion = lively           # lively, calm, off
     gaps   = normal           # compact, normal, wide
     corners = 14              # 0 - 24
+    mode   = auto             # auto (follow the system's light/dark), night, frost
 
 Each choice is a word, and each word stands for a set of measured values that
 belong together (a stronger blur comes with more see-through surfaces), so no
@@ -71,6 +72,7 @@ GLASS = {
 MOTION = {"lively": 1.0, "calm": 1.45, "off": 0.0}  # animation duration factor; 0 = off
 GAPS = {"compact": (3, 8), "normal": (6, 14), "wide": (10, 22)}
 CORNERS_RANGE = (0, 24)
+MODES = ("auto", "night", "frost")  # auto: Frost when the system is light, night when dark
 
 
 @dataclass(frozen=True)
@@ -80,6 +82,7 @@ class Settings:
     motion: str = "lively"
     gaps: str = "normal"
     corners: int = 14
+    mode: str = "auto"
     # Time of day: "HH-HH light" spans used by `skaynex auto`.
     schedule: str = "6-11:ice,11-17:emerald,17-21:crimson,21-6:violet"
 
@@ -114,6 +117,7 @@ class Settings:
             f"motion = {self.motion}        # lively, calm, off\n"
             f"gaps = {self.gaps}            # compact, normal, wide\n"
             f"corners = {self.corners}      # 0 - 24\n"
+            f"mode = {self.mode}           # auto (follow light/dark), night, frost\n"
             f"schedule = {self.schedule}   # skaynex auto: hour-hour:light,...\n",
             encoding="utf-8",
         )
@@ -122,7 +126,7 @@ class Settings:
         names = {field.name for field in fields(self)}
         if key not in names:
             raise ValueError(f"unknown setting '{key}' (settings: {', '.join(sorted(names))})")
-        choices = {"glass": GLASS, "motion": MOTION, "gaps": GAPS}
+        choices = {"glass": GLASS, "motion": MOTION, "gaps": GAPS, "mode": MODES}
         if key in choices and value not in choices[key]:
             raise ValueError(f"{key} must be one of: {', '.join(choices[key])}")
         if key == "accent" and value not in ACCENTS and value not in NAMED_LIGHTS:

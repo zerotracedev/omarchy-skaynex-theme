@@ -132,6 +132,25 @@ VS Code, Neovim and btop themes in all ten lights:
 skaynex editors     # Neovim :colorscheme skaynex-ice · btop theme skaynex-ice · VS Code "Skaynex Ice"
 ```
 
+## Frost: Skaynex by day
+
+![Frost](docs/frost-board.png)
+
+The same glass on frosted white: light glass icons, a light bar and menus,
+light terminals, and four day wallpapers (Daybreak, Glacier, Silk, Prism) in
+every light. On GNOME, Skaynex follows the system: switch GNOME to light
+(Settings > Appearance, or the quick settings) and the wallpaper, top bar,
+every menu, dock, icons, GTK apps and open terminals turn Frost; switch back
+and night returns.
+
+```bash
+skaynex mode auto     # follow the system (default)
+skaynex mode night    # always night
+skaynex mode frost    # always Frost
+```
+
+Frost is on GNOME for now; Omarchy and Hyprland stay night.
+
 ## Time of day
 
 ```bash
@@ -146,6 +165,7 @@ skaynex                       # the active light
 skaynex accent ice            # crimson ice emerald violet | amber rose ocean lime coral mono | "#rrggbb"
 skaynex accent next           # cycle the shipped lights
 skaynex set <key> <value>     # glass motion gaps corners
+skaynex mode auto|night|frost # GNOME: Frost by day, night after dark
 skaynex wallpaper new [scene] [--size WxH]
 skaynex app                   # Skaynex Settings
 skaynex doctor                # what is missing, and how to install it

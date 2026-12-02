@@ -16,6 +16,7 @@
 #   skaynex set motion calm          motion: lively, calm, off
 #   skaynex set gaps wide            gaps: compact, normal, wide
 #   skaynex set corners 18           corners: 0 - 24
+#   skaynex mode auto|night|frost    GNOME: Frost by day and night after dark (auto), or one always
 #   skaynex apply                    rebuild and re-apply after editing the file by hand
 #   skaynex editors                  Neovim, btop and VS Code themes in every light
 #   skaynex icons                    put every installed app on a Skaynex tile (after installing apps)
@@ -51,7 +52,7 @@ say() { printf '\033[1m%s\033[0m\n' "$*"; }
 note() { printf '%s\n' "$*" >&2; }
 fail() { printf 'skaynex: %s\n' "$*" >&2; exit 1; }
 
-usage() { sed -n '2,28p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,29p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//'; }
 
 # --------------------------------------------------------------------------- #
 # Where Skaynex runs
@@ -90,7 +91,10 @@ active_theme() {
       target=$(readlink "$CURRENT_LINK" 2>/dev/null || true)
       if [[ $target == "$CUSTOM_DIR" ]]; then echo skaynex-custom; else basename "${target:-none}"; fi
       ;;
-    *) basename "$(readlink "$GNOME_THEMES/current" 2>/dev/null || echo none)" ;;
+    *)
+      target=$(readlink "$GNOME_THEMES/current" 2>/dev/null || echo none)
+      basename "${target%/frost}"   # a light's Frost twin lives in <theme>/frost
+      ;;
   esac
 }
 
@@ -465,6 +469,77 @@ cmd_icons() {
 
 AUTO_UNITS="$HOME/.config/systemd/user"
 
+# --------------------------------------------------------------------------- #
+# Night and Frost (GNOME)
+# --------------------------------------------------------------------------- #
+
+# Re-apply the active light, which picks night or Frost (see gnome/switch.sh).
+mode_sync() {
+  local accent
+  accent=$(active_accent || true)
+  [[ -n $accent ]] || return 0
+  "$GNOME_THEMES/switch.sh" "skaynex-$accent" >/dev/null
+}
+
+# Follow GNOME's light/dark switch (Settings > Appearance, quick settings) while
+# the mode is auto. Runs as the skaynex-mode user service.
+mode_watch() {
+  command -v gsettings >/dev/null || fail "gsettings not found"
+  mode_sync || true
+  gsettings monitor org.gnome.desktop.interface color-scheme | while read -r _; do
+    [[ $(config get mode 2>/dev/null) == auto ]] || continue
+    sleep 1   # Ubuntu sets its own icons and GTK theme right after; Skaynex goes last
+    mode_sync || true
+  done
+}
+
+mode_service() {
+  command -v systemctl >/dev/null || return 0
+  mkdir -p "$AUTO_UNITS"
+  cat >"$AUTO_UNITS/skaynex-mode.service" <<UNIT
+[Unit]
+Description=Skaynex: Frost by day, night after dark
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=$REPO_DIR/bin/skaynex mode watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
+UNIT
+  systemctl --user daemon-reload 2>/dev/null || true
+  systemctl --user enable skaynex-mode.service 2>/dev/null || true
+  systemctl --user restart skaynex-mode.service 2>/dev/null || true
+}
+
+cmd_mode() {
+  local mode=${1:-status}
+  case $mode in
+    auto | night | frost)
+      require_python3
+      config set mode "$mode"
+      if [[ $(platform) == gnome ]]; then
+        mode_sync
+      else
+        note "Frost is on GNOME for now; Omarchy and Hyprland stay night."
+      fi
+      case $mode in
+        auto) say "Skaynex follows the system: Frost when it is light, night when it is dark." ;;
+        night) say "Skaynex stays night." ;;
+        frost) say "Skaynex stays Frost." ;;
+      esac
+      ;;
+    watch) mode_watch ;;
+    sync) mode_sync ;;
+    service) mode_service ;;
+    status) echo "mode: $(config get mode)" ;;
+    *) fail "usage: skaynex mode auto|night|frost" ;;
+  esac
+}
+
 cmd_auto() {
   case ${1:-status} in
     on)
@@ -591,6 +666,7 @@ case ${1:-status} in
   editors) cmd_editors ;;
   icons) shift; cmd_icons "${1:-build}" ;;
   auto) shift; cmd_auto "${1:-status}" ;;
+  mode) shift; cmd_mode "${1:-status}" ;;
   bar) shift; cmd_bar "${1:-apply}" ;;
   update) cmd_update ;;
   help | -h | --help) usage ;;

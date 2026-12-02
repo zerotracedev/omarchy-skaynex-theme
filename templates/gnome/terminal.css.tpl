@@ -9,11 +9,11 @@ vte-terminal {
 }
 
 terminal-window decoration {
-  box-shadow: 0 0 0 1px alpha(@{primary}, 0.65), 0 12px 34px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 1px alpha(@{primary}, 0.65), 0 12px 34px @{shadow_deep};
 }
 
 terminal-window:backdrop decoration {
-  box-shadow: 0 0 0 1px @{line}, 0 6px 18px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 1px @{line}, 0 6px 18px @{shadow_soft};
 }
 
 terminal-window headerbar,

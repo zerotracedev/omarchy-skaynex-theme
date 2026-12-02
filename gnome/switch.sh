@@ -2,14 +2,23 @@
 # Switch the GNOME desktop between installed Omarchy-style theme ports.
 #
 #   switch.sh               list installed themes
-#   switch.sh <theme>       apply one (wallpaper, icons, GTK, terminal, prompt, top bar)
+#   switch.sh <theme>       apply one (wallpaper, icons, GTK, terminal, prompt, top bar, dock)
 #
 # Themes live in ~/.local/share/omarchy-themes/<theme>/ with a theme.env. Every
 # config file points at ~/.local/share/omarchy-themes/current, so switching is
 # one symlink plus a handful of dconf keys.
+#
+# A Skaynex theme may carry its Frost (day) twin in <theme>/frost/. Which one is
+# used follows `mode` in ~/.config/skaynex/config (or $SKAYNEX_MODE):
+#   auto    Frost while GNOME is light, night while it is dark (the default)
+#   night   always night, and GNOME is set dark
+#   frost   always Frost, and GNOME is set light
+# In auto, GNOME swaps the wallpaper and the top bar by itself the moment the
+# system turns light or dark; `skaynex mode watch` re-runs this for the rest.
 set -euo pipefail
 
 THEMES_DIR="${THEMES_DIR:-$HOME/.local/share/omarchy-themes}"
+CONFIG="${SKAYNEX_CONFIG:-$HOME/.config/skaynex/config}"
 
 if [[ $# -eq 0 ]]; then
   for env_file in "$THEMES_DIR"/*/theme.env; do
@@ -20,56 +29,134 @@ fi
 
 theme_dir="$THEMES_DIR/$1"
 [[ -f $theme_dir/theme.env ]] || { echo "Unknown theme: $1" >&2; exit 1; }
+
+# --------------------------------------------------------------------------- #
+# Night or Frost
+# --------------------------------------------------------------------------- #
+mode_setting() {
+  local value=${SKAYNEX_MODE:-}
+  if [[ -z $value && -f $CONFIG ]]; then
+    value=$(sed -n 's/^[[:space:]]*mode[[:space:]]*=[[:space:]]*\([a-z]*\).*/\1/p' "$CONFIG" | tail -1)
+  fi
+  case $value in night | frost) echo "$value" ;; *) echo auto ;; esac
+}
+
+setting=$(mode_setting)
+night_dir=$theme_dir
+frost_dir=""
+[[ -f $theme_dir/frost/theme.env ]] && frost_dir="$theme_dir/frost"
+
+case $setting in
+  night) mode=night ;;
+  frost) mode=frost ;;
+  *) [[ $(dconf read /org/gnome/desktop/interface/color-scheme) == "'prefer-dark'" ]] && mode=night || mode=frost ;;
+esac
+active=$night_dir
+[[ $mode == frost && -n $frost_dir ]] && active=$frost_dir
+
 # shellcheck source=/dev/null
-source "$theme_dir/theme.env"
+source "$active/theme.env"
+ln -sfn "$active" "$THEMES_DIR/current"
 
-ln -sfn "$theme_dir" "$THEMES_DIR/current"
-
-wallpaper_uri="'file://$WALLPAPER'"
-lock_uri="'file://${LOCKSCREEN:-$WALLPAPER}'"
-dconf write /org/gnome/desktop/background/picture-uri "$wallpaper_uri"
-dconf write /org/gnome/desktop/background/picture-uri-dark "$wallpaper_uri"
+# --------------------------------------------------------------------------- #
+# Wallpaper: GNOME keeps one for light and one for dark and swaps them itself.
+# --------------------------------------------------------------------------- #
+wallpaper_of() { (source "$1/theme.env"; echo "$WALLPAPER"); }
+day_wallpaper=$WALLPAPER
+night_wallpaper=$WALLPAPER
+if [[ $setting == auto ]]; then
+  night_wallpaper=$(wallpaper_of "$night_dir")
+  [[ -n $frost_dir ]] && day_wallpaper=$(wallpaper_of "$frost_dir") || day_wallpaper=$night_wallpaper
+fi
+dconf write /org/gnome/desktop/background/picture-uri "'file://$day_wallpaper'"
+dconf write /org/gnome/desktop/background/picture-uri-dark "'file://$night_wallpaper'"
 dconf write /org/gnome/desktop/background/picture-options "'zoom'"
-dconf write /org/gnome/desktop/screensaver/picture-uri "$lock_uri"
+dconf write /org/gnome/desktop/screensaver/picture-uri "'file://${LOCKSCREEN:-$WALLPAPER}'"
+
+# --------------------------------------------------------------------------- #
+# Icons, cursor, sounds, GTK
+# --------------------------------------------------------------------------- #
 # Prefer the variant with the user's own apps on Skaynex tiles (skaynex icons).
 [[ -d $HOME/.local/share/icons/${ICONS}-Apps ]] && ICONS="${ICONS}-Apps"
+# A Frost icon theme that is not installed yet: the night icons still work.
+if [[ ! -d $HOME/.local/share/icons/$ICONS && $ICONS == *-Frost* ]]; then
+  ICONS=${ICONS/-Frost/}
+  [[ -d $HOME/.local/share/icons/${ICONS}-Apps ]] && ICONS="${ICONS}-Apps"
+fi
 dconf write /org/gnome/desktop/interface/icon-theme "'$ICONS'"
-if [[ -n ${CURSOR:-} ]]; then
-  dconf write /org/gnome/desktop/interface/cursor-theme "'$CURSOR'"
+[[ -n ${CURSOR:-} ]] && dconf write /org/gnome/desktop/interface/cursor-theme "'$CURSOR'"
+[[ -n ${SOUNDS:-} ]] && dconf write /org/gnome/desktop/sound/theme-name "'$SOUNDS'"
+dconf write /org/gnome/desktop/interface/gtk-theme "'${GTK_THEME:-Adwaita-dark}'"
+# Only a fixed mode sets the system's light/dark; auto follows it.
+if [[ $setting != auto ]]; then
+  dconf write /org/gnome/desktop/interface/color-scheme "'${COLOR_SCHEME:-prefer-dark}'"
 fi
-if [[ -n ${SOUNDS:-} ]]; then
-  dconf write /org/gnome/desktop/sound/theme-name "'$SOUNDS'"
-fi
-dconf write /org/gnome/desktop/interface/gtk-theme "'Adwaita-dark'"
-dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'"
 
+# --------------------------------------------------------------------------- #
+# GNOME Terminal: one profile per light, recoloured in place, so open
+# terminals turn light or dark with the desktop.
+# --------------------------------------------------------------------------- #
 if [[ -n ${TERMINAL_PROFILE:-} ]]; then
-  dconf write /org/gnome/terminal/legacy/profiles:/default "'$TERMINAL_PROFILE'"
+  profiles=/org/gnome/terminal/legacy/profiles:
+  dconf write $profiles/default "'$TERMINAL_PROFILE'"
+  if [[ -n ${TERMINAL_BACKGROUND:-} ]]; then
+    p="$profiles/:$TERMINAL_PROFILE"
+    dconf write "$p/background-color" "'$TERMINAL_BACKGROUND'"
+    dconf write "$p/foreground-color" "'$TERMINAL_FOREGROUND'"
+    dconf write "$p/cursor-background-color" "'$TERMINAL_CURSOR'"
+    dconf write "$p/cursor-foreground-color" "'$TERMINAL_BACKGROUND'"
+    dconf write "$p/highlight-background-color" "'$TERMINAL_SELECTION'"
+    dconf write "$p/highlight-foreground-color" "'${TERMINAL_SELECTION_FG:-#ffffff}'"
+    dconf write "$p/palette" "$TERMINAL_PALETTE"
+  fi
+  dconf write /org/gnome/terminal/legacy/theme-variant "'${TERMINAL_VARIANT:-dark}'"
 fi
 
-# Open Bar (only when the extension is installed).
+# --------------------------------------------------------------------------- #
+# Open Bar: the bar, every shell menu, notifications and the overview. It keeps
+# a dark- and a light- copy of each colour and swaps them on its own when the
+# system turns light or dark, so both are written.
+# --------------------------------------------------------------------------- #
+bar=/org/gnome/shell/extensions/openbar
+bar_colours() {   # bar_colours <key prefix> <theme dir>
+  local prefix=$1
+  (
+    # shellcheck source=/dev/null
+    source "$2/theme.env"
+    write() { [[ -n ${2:-} ]] && dconf write "$bar/$prefix$1" "$2"; return 0; }
+    write bgcolor "${BAR_BG:-}"
+    write bgcolor-wmax "${BAR_BG:-}"
+    write mbgcolor "${BAR_MENU_BG:-}"
+    write smbgcolor "${BAR_SUBMENU_BG:-}"
+    write fgcolor "${BAR_FG:-}"
+    write bcolor "${BAR_BORDER:-}"
+    write bgcolor2 "${BAR_BORDER:-}"
+    write accent-color "${BAR_ACCENT:-}"
+    write hcolor "${BAR_ACCENT:-}"
+    write mfgcolor "${MENU_FG:-}"
+    write mscolor "${MENU_SELECTED:-}"
+    write mhcolor "${MENU_HOVER:-}"
+    write mbcolor "${MENU_BORDER:-}"
+    write mshcolor "${SHADOW:-}"
+    write shcolor "${SHADOW:-}"
+    write hscd-color "${HIGHLIGHT:-}"
+    write vw-color "${HIGHLIGHT:-}"
+    write winbcolor "${HIGHLIGHT:-}"
+  )
+}
 if [[ -d $HOME/.local/share/gnome-shell/extensions/openbar@neuromorph ||
       -d /usr/share/gnome-shell/extensions/openbar@neuromorph ]]; then
-  bar=/org/gnome/shell/extensions/openbar
-  write_bar() { [[ -n ${2:-} ]] && dconf write "$bar/$1" "$2"; return 0; }
-  write_bar bgcolor "${BAR_BG:-}"
-  write_bar bgcolor-wmax "${BAR_BG:-}"
-  write_bar mbgcolor "${BAR_MENU_BG:-}"
-  write_bar smbgcolor "${BAR_SUBMENU_BG:-}"
-  write_bar fgcolor "${BAR_FG:-}"
-  write_bar bcolor "${BAR_BORDER:-}"
-  write_bar bgcolor2 "${BAR_BORDER:-}"
-  write_bar accent-color "${BAR_ACCENT:-}"
-  write_bar hcolor "${BAR_ACCENT:-}"
-  write_bar mfgcolor "${MENU_FG:-}"
-  write_bar mscolor "${MENU_SELECTED:-}"
-  write_bar mhcolor "${MENU_HOVER:-}"
-  write_bar mbcolor "${MENU_BORDER:-}"
-  write_bar hscd-color "${HIGHLIGHT:-}"
-  write_bar bgalpha "${BAR_ALPHA:-}"
-  write_bar bradius "${BAR_RADIUS:+$BAR_RADIUS.0}"
-  write_bar vw-color "${HIGHLIGHT:-}"
-  write_bar winbcolor "${HIGHLIGHT:-}"
+  bar_colours dark- "$night_dir"
+  bar_colours light- "${frost_dir:-$night_dir}"
+  if [[ $setting != auto ]]; then   # a fixed mode looks the same in both
+    bar_colours dark- "$active"
+    bar_colours light- "$active"
+  fi
+  bar_colours "" "$active"
+  [[ -n ${BAR_ALPHA:-} ]] && dconf write "$bar/bgalpha" "$BAR_ALPHA"
+  [[ -n ${BAR_RADIUS:-} ]] && dconf write "$bar/bradius" "$BAR_RADIUS.0"
+  dconf write "$bar/dark-bguri" "'file://$night_wallpaper'"
+  dconf write "$bar/light-bguri" "'file://$day_wallpaper'"
   # Open Bar regenerates its stylesheet whenever this flag flips.
   if [[ $(dconf read "$bar/trigger-reload") == true ]]; then
     dconf write "$bar/trigger-reload" false
@@ -78,7 +165,9 @@ if [[ -d $HOME/.local/share/gnome-shell/extensions/openbar@neuromorph ||
   fi
 fi
 
+# --------------------------------------------------------------------------- #
 # Dock (only when Ubuntu Dock or Dash to Dock is installed).
+# --------------------------------------------------------------------------- #
 if [[ -n ${DOCK_BG:-} ]] && { compgen -G "/usr/share/glib-2.0/schemas/*dash-to-dock*.xml" >/dev/null ||
    compgen -G "$HOME/.local/share/gnome-shell/extensions/dash-to-dock*" >/dev/null; }; then
   dock=/org/gnome/shell/extensions/dash-to-dock

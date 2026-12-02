@@ -83,6 +83,12 @@ class Palette:
     def key(self) -> str:
         return self.accent.key
 
+    @property
+    def is_frost(self) -> bool:
+        """Frost (day) palettes have light surfaces."""
+        r, g, b = hex_to_rgb(self.surfaces.void)
+        return (r + g + b) / 3 > 160
+
 
 CRIMSON = Accent("crimson", "Crimson", "#ff2e55", "#ff7a93", "#3d0a17", "#ff8a3d",
                  "a red signal through the night")

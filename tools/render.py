@@ -42,6 +42,20 @@ def render_wallpapers(width: int, height: int) -> None:
     render_wallpaper_sheet()
 
 
+def render_frost_wallpapers(width: int, height: int) -> None:
+    """variants/<light>/backgrounds-frost/: the Frost (day) wallpapers of every shipped light."""
+    from skaynex_art.frost import frost
+    from skaynex_art.frost_wallpapers import FROST_SCENES
+
+    for key, palette in VARIANTS.items():
+        out = ROOT / "variants" / key / "backgrounds-frost"
+        out.mkdir(parents=True, exist_ok=True)
+        for index, scene in enumerate(FROST_SCENES, start=1):
+            path = out / f"{index:02d}-skaynex-{scene.slug}.jpg"
+            scene.render(frost(palette), width, height).save(path, quality=92, subsampling=0, optimize=True)
+            print(f"wrote {path.relative_to(ROOT)}", flush=True)
+
+
 def render_wallpaper_sheet() -> None:
     """docs/wallpapers.png: every scene in every accent, labelled."""
     thumb_w, thumb_h, pad, label = 560, 315, 16, 34
@@ -149,6 +163,7 @@ def main() -> None:
         render_mockups()
     if args.target == "frost":
         render_frost_board()
+        render_frost_wallpapers(args.width, args.height)
     if args.target == "motion":
         render_motion(args.jobs, args.kind, args.force)
 

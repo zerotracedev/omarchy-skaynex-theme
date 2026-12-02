@@ -46,26 +46,37 @@ class IconPainter:
 
     def defs(self) -> str:
         s, a = self.s, self.a
+        # Frost is white glass: the pane is lit from above, the accent is a
+        # faint glow and a thin rim, shadows are soft, symbols are ink-deep.
+        frost = self.p.is_frost
+        back = (s.overlay, s.line) if frost else (s.line, s.raised)
+        pane = (s.raised, s.overlay) if frost else (s.overlay, s.base)
+        glow = 0.14 if frost else 0.55
+        rim = (a.primary, a.primary, a.companion, 0.45 if frost else 0.7)
+        if not frost:
+            rim = (a.soft, a.primary, a.companion, 0.7)
+        sym = (a.primary, a.primary, a.soft) if frost else ("#ffffff", a.soft, a.primary)
+        self.shadow = 0.16 if frost else 0.55
         return f"""<defs>
   <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="{s.line}"/><stop offset="1" stop-color="{s.raised}"/>
+    <stop offset="0" stop-color="{back[0]}"/><stop offset="1" stop-color="{back[1]}"/>
   </linearGradient>
   <linearGradient id="pane" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="{s.overlay}"/><stop offset="1" stop-color="{s.base}"/>
+    <stop offset="0" stop-color="{pane[0]}"/><stop offset="1" stop-color="{pane[1]}"/>
   </linearGradient>
   <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="{a.primary}" stop-opacity="0.55"/>
+    <stop offset="0" stop-color="{a.primary}" stop-opacity="{glow}"/>
     <stop offset="0.55" stop-color="{a.primary}" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="{a.soft}"/>
-    <stop offset="0.5" stop-color="{a.primary}"/>
-    <stop offset="1" stop-color="{a.companion}" stop-opacity="0.7"/>
+    <stop offset="0" stop-color="{rim[0]}"{' stop-opacity="0.55"' if frost else ''}/>
+    <stop offset="0.5" stop-color="{rim[1]}"{' stop-opacity="0.35"' if frost else ''}/>
+    <stop offset="1" stop-color="{rim[2]}" stop-opacity="{rim[3]}"/>
   </linearGradient>
   <linearGradient id="sym" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#ffffff"/>
-    <stop offset="0.35" stop-color="{a.soft}"/>
-    <stop offset="1" stop-color="{a.primary}"/>
+    <stop offset="0" stop-color="{sym[0]}"/>
+    <stop offset="0.35" stop-color="{sym[1]}"/>
+    <stop offset="1" stop-color="{sym[2]}"/>
   </linearGradient>
   <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
@@ -75,7 +86,7 @@ class IconPainter:
     <stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#cfd5e2"/>
   </linearGradient>
   <filter id="drop" x="-20%" y="-20%" width="140%" height="150%">
-    <feDropShadow dx="0" dy="1.8" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.55"/>
+    <feDropShadow dx="0" dy="1.8" stdDeviation="1.8" flood-color="#000000" flood-opacity="{self.shadow}"/>
   </filter>
   <filter id="halo" x="-50%" y="-50%" width="200%" height="200%">
     <feGaussianBlur stdDeviation="1.6"/>
@@ -96,7 +107,7 @@ class IconPainter:
                    colour: str = "url(#sym)", halo: str | None = None) -> str:
         """A symbol with a soft halo of the accent behind it."""
         halo_colour = halo or self.a.primary
-        return (f'<g filter="url(#halo)" opacity="0.75">'
+        return (f'<g filter="url(#halo)" opacity="{0.3 if self.p.is_frost else 0.75}">'
                 f'{glyph(name, x=x, y=y, size=size, colour=halo_colour, stroke=stroke + 0.6)}</g>'
                 f'{glyph(name, x=x, y=y, size=size, colour=colour, stroke=stroke)}')
 

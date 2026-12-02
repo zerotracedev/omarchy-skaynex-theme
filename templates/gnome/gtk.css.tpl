@@ -31,27 +31,27 @@
 @define-color headerbar_fg_color @{text};
 @define-color headerbar_border_color @{text};
 @define-color headerbar_backdrop_color @{void};
-@define-color headerbar_shade_color rgba(0, 0, 0, 0.45);
+@define-color headerbar_shade_color @{shade};
 @define-color sidebar_bg_color @{raised};
 @define-color sidebar_fg_color @{text};
 @define-color sidebar_backdrop_color @{base};
-@define-color sidebar_shade_color rgba(0, 0, 0, 0.45);
+@define-color sidebar_shade_color @{shade};
 @define-color secondary_sidebar_bg_color @{base};
 @define-color secondary_sidebar_fg_color @{text};
 @define-color secondary_sidebar_backdrop_color @{void};
-@define-color secondary_sidebar_shade_color rgba(0, 0, 0, 0.45);
-@define-color card_bg_color rgba(255, 255, 255, 0.04);
+@define-color secondary_sidebar_shade_color @{shade};
+@define-color card_bg_color @{card_bg};
 @define-color card_fg_color @{text};
-@define-color card_shade_color rgba(0, 0, 0, 0.45);
+@define-color card_shade_color @{shade};
 @define-color thumbnail_bg_color @{raised};
 @define-color thumbnail_fg_color @{text};
 @define-color dialog_bg_color @{raised};
 @define-color dialog_fg_color @{text};
 @define-color popover_bg_color @{raised};
 @define-color popover_fg_color @{text};
-@define-color popover_shade_color rgba(0, 0, 0, 0.55);
-@define-color shade_color rgba(0, 0, 0, 0.45);
-@define-color scrollbar_outline_color rgba(0, 0, 0, 0.6);
+@define-color popover_shade_color @{shade_strong};
+@define-color shade_color @{shade};
+@define-color scrollbar_outline_color @{scrollbar_outline};
 
 /* GTK 3 (Adwaita) names */
 @define-color theme_bg_color @{base};
@@ -75,7 +75,7 @@ headerbar {
 .sidebar-pane .navigation-sidebar > row:selected,
 placessidebar row:selected {
   background-color: alpha(@{primary}, 0.16);
-  color: #ffffff;
+  color: @{on_deep};
   box-shadow: inset 2px 0 @{primary};
 }
 
@@ -90,5 +90,5 @@ selection,
 text selection,
 entry selection {
   background-color: @{deep};
-  color: #ffffff;
+  color: @{on_deep};
 }

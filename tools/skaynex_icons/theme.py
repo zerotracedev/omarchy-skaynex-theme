@@ -160,7 +160,7 @@ class IconThemeBuilder:
 
     @staticmethod
     def theme_name(palette: Palette) -> str:
-        return f"Skaynex-{palette.accent.title}"
+        return f"Skaynex-{palette.accent.title}" + ("-Frost" if palette.is_frost else "")
 
     def build(self, palette: Palette, target_root: Path | None = None) -> Path:
         target = (target_root or self.root) / self.theme_name(palette)

@@ -16,6 +16,10 @@ mkdir -p "$FAKE_HOME/.config/gtk-4.0" "$FAKE_HOME/.config/dconf" \
   "$FAKE_HOME/.local/share/gnome-shell/extensions/blur-my-shell@aunetx"
 echo '/* my old theme */' >"$FAKE_HOME/.config/gtk-4.0/gtk.css"
 printf 'export ZSH=x\nsource ~/.p10k.zsh\n' >"$FAKE_HOME/.zshrc"
+# systemctl --user would reach the real session's service manager: log instead.
+mkdir -p "$FAKE_HOME/.local/bin"
+printf '#!/bin/sh\necho "$*" >>"$HOME/systemctl.log"\n' >"$FAKE_HOME/.local/bin/systemctl"
+chmod +x "$FAKE_HOME/.local/bin/systemctl"
 
 cat >"$SANDBOX/run.sh" <<'RUN'
 set -uo pipefail
@@ -26,6 +30,7 @@ check() {
   if "$@"; then printf '  ok    %s\n' "$description"; else printf '  FAIL  %s\n' "$description"; failures=$((failures + 1)); fi
 }
 dconf write /org/gnome/desktop/interface/icon-theme "'Old-Icons'"
+dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'"
 
 echo "install"
 "$REPO_DIR/install-gnome.sh" >/dev/null 2>"$HOME/install.log" || { cat "$HOME/install.log"; exit 1; }
@@ -44,6 +49,37 @@ check "gtk css points at current" test "$(readlink "$HOME/.config/gtk-4.0/gtk.cs
 check "four terminal profiles" test "$(dconf read /org/gnome/terminal/legacy/profiles:/list | grep -o "'" | wc -l)" -ge 8
 check "glass bar" test "$(dconf read /org/gnome/shell/extensions/openbar/bartype)" = "'Floating'"
 check "fastfetch logo path filled" grep -q "$HOME/.local/share/omarchy-themes/skaynex-crimson/logo.txt" "$HOME/.local/share/omarchy-themes/skaynex-crimson/fastfetch.jsonc"
+check "day/night watcher enabled" grep -q "enable skaynex-mode.service" "$HOME/systemctl.log"
+check "watcher unit written" grep -q "skaynex mode watch" "$HOME/.config/systemd/user/skaynex-mode.service"
+check "every shell menu styled" test "$(dconf read /org/gnome/shell/extensions/openbar/apply-all-shell)" = true
+check "menu hover is Skaynex's" test "$(dconf read /org/gnome/shell/extensions/openbar/autohg-menu)" = false
+check "night wallpaper for dark" bash -c "dconf read /org/gnome/desktop/background/picture-uri-dark | grep -q skaynex-crimson/backgrounds/01-skaynex-horizon"
+check "frost wallpaper for light" bash -c "dconf read /org/gnome/desktop/background/picture-uri | grep -q skaynex-crimson/frost/backgrounds/01-skaynex-daybreak"
+check "open bar has a light set" test "$(dconf read /org/gnome/shell/extensions/openbar/light-bgcolor)" = "['0.933', '0.945', '0.965']"
+check "open bar has a dark set" test "$(dconf read /org/gnome/shell/extensions/openbar/dark-bgcolor)" = "['0.039', '0.047', '0.071']"
+
+echo "day and night"
+dconf write /org/gnome/desktop/interface/color-scheme "'default'"
+skaynex mode sync
+check "light system: frost twin current" test "$(readlink "$HOME/.local/share/omarchy-themes/current")" = "$HOME/.local/share/omarchy-themes/skaynex-crimson/frost"
+check "frost icons" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Crimson-Frost-Apps'"
+check "frost app tiles" bash -c "ls \"$HOME/.local/share/icons/Skaynex-Crimson-Frost-Apps/256x256/apps\"/*.png >/dev/null"
+check "frost dock" test "$(dconf read /org/gnome/shell/extensions/dash-to-dock/background-color)" = "'#eef1f6'"
+check "frost gtk" test "$(dconf read /org/gnome/desktop/interface/gtk-theme)" = "'Adwaita'"
+check "frost terminal is light" bash -c "dconf dump /org/gnome/terminal/legacy/profiles:/ | grep -q \"background-color='#eef1f6'\""
+check "frost gtk css" grep -q "window_bg_color #eef1f6" "$HOME/.config/gtk-4.0/gtk.css"
+check "auto leaves the system scheme alone" test "$(dconf read /org/gnome/desktop/interface/color-scheme)" = "'default'"
+check "status still says Crimson" bash -c "skaynex | grep -q Crimson"
+skaynex mode night >/dev/null
+check "mode night: system dark" test "$(dconf read /org/gnome/desktop/interface/color-scheme)" = "'prefer-dark'"
+check "mode night: night current" test "$(readlink "$HOME/.local/share/omarchy-themes/current")" = "$HOME/.local/share/omarchy-themes/skaynex-crimson"
+skaynex mode frost >/dev/null
+check "mode frost: system light" test "$(dconf read /org/gnome/desktop/interface/color-scheme)" = "'default'"
+check "mode frost: one wallpaper for both" bash -c "dconf read /org/gnome/desktop/background/picture-uri-dark | grep -q frost/backgrounds"
+skaynex mode auto >/dev/null
+dconf write /org/gnome/desktop/interface/color-scheme "'prefer-dark'"
+skaynex mode sync
+check "dark again: night" test "$(dconf read /org/gnome/desktop/interface/icon-theme)" = "'Skaynex-Crimson-Apps'"
 check "zshrc lines added once" test "$(grep -c 'skaynex-theme' "$HOME/.zshrc")" -eq 2
 
 echo "accents"
@@ -88,6 +124,8 @@ check "launcher entry removed" test ! -e "$HOME/.local/share/applications/skayne
 check "zshrc clean" bash -c "! grep -q skaynex-theme \"$HOME/.zshrc\""
 check "themes removed" test ! -e "$HOME/.local/share/omarchy-themes/skaynex-ice"
 check "icon links removed" test ! -e "$HOME/.local/share/icons/Skaynex-Ice"
+check "frost icon links removed" test ! -e "$HOME/.local/share/icons/Skaynex-Ice-Frost"
+check "watcher removed" test ! -e "$HOME/.config/systemd/user/skaynex-mode.service"
 check "app tiles removed" bash -c "! ls -d \"$HOME/.local/share/icons\"/Skaynex-*-Apps 2>/dev/null"
 check "launcher overrides removed" bash -c "! grep -l X-Skaynex-Icon \"$HOME/.local/share/applications\"/*.desktop 2>/dev/null"
 check "custom theme removed" test ! -e "$HOME/.local/share/omarchy-themes/skaynex-custom"

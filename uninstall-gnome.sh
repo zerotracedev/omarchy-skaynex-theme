@@ -15,6 +15,13 @@ say() { printf '\033[1m::\033[0m %s\n' "$*"; }
 
 [[ -d $BACKUP ]] || { echo "No backup in $BACKUP; nothing to restore." >&2; exit 1; }
 
+# The day/night watcher first, so restoring the settings below does not wake it.
+if [[ -f $HOME/.config/systemd/user/skaynex-mode.service ]]; then
+  command -v systemctl >/dev/null && systemctl --user disable --now skaynex-mode.service >/dev/null 2>&1 || true
+  rm -f "$HOME/.config/systemd/user/skaynex-mode.service"
+  command -v systemctl >/dev/null && systemctl --user daemon-reload >/dev/null 2>&1 || true
+fi
+
 say "Restoring GNOME settings"
 while IFS= read -r path; do
   [[ -n $path ]] || continue
@@ -49,7 +56,7 @@ for accent in "${ACCENTS[@]}"; do
 done
 # Every Skaynex icon and cursor theme link (shipped lights, named lights, custom).
 # The app tiles and the launcher entries pointing at them.
-python3 "$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)/tools/skaynex_app_icons.py" remove >/dev/null 2>&1 || true
+"$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)/bin/skaynex" icons remove >/dev/null 2>&1 || true
 [[ -L $HOME/.local/share/sounds/Skaynex ]] && rm -f "$HOME/.local/share/sounds/Skaynex"
 for link in "$HOME"/.local/share/icons/Skaynex "$HOME"/.local/share/icons/Skaynex-*; do
   [[ -L $link && $(readlink "$link") == *skaynex* ]] && rm -f "$link"
