@@ -78,11 +78,20 @@ version_at_least() {
   [[ $(printf '%s\n%s\n' "$2" "$1" | sort -V | head -1) == "$2" ]]
 }
 
+# The running Hyprland's version, else the installed one's; empty if neither.
+# (hyprctl prints an error, not a version, when no Hyprland is running.)
 hyprland_version() {
-  local text=""
-  if command -v hyprctl >/dev/null; then text=$(hyprctl version 2>/dev/null || true); fi
-  if [[ -z $text ]] && command -v Hyprland >/dev/null; then text=$(Hyprland --version 2>/dev/null || true); fi
-  grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' <<<"$text" | head -1
+  local source text version
+  for source in "hyprctl version" "Hyprland --version"; do
+    command -v "${source%% *}" >/dev/null || continue
+    text=$($source 2>/dev/null || true)
+    version=$(grep -m1 -oE 'Hyprland [0-9]+\.[0-9]+(\.[0-9]+)?' <<<"$text" | grep -oE '[0-9][0-9.]*' || true)
+    if [[ -n $version ]]; then
+      echo "$version"
+      return 0
+    fi
+  done
+  return 0
 }
 
 preflight() {
