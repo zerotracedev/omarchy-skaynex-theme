@@ -41,6 +41,10 @@ check "apps on Skaynex tiles" bash -c "ls \"$HOME/.local/share/icons/Skaynex-Cri
 check "dock is glass" test "$(dconf read /org/gnome/shell/extensions/dash-to-dock/background-color)" = "'#0a0c12'"
 check "dock running dots lit" test "$(dconf read /org/gnome/shell/extensions/dash-to-dock/custom-theme-running-dots-color)" = "'#ff7a93'"
 check "dock blurred" test "$(dconf read /org/gnome/shell/extensions/blur-my-shell/dash-to-dock/blur)" = "true"
+check "dock is the bar's glass" test "$(dconf read /org/gnome/shell/extensions/openbar/dashdock-style)" = "'Bar'"
+check "dock leaves its colour to the bar" test "$(dconf read /org/gnome/shell/extensions/dash-to-dock/custom-background-color)" = false
+check "trash on a Skaynex tile" test -f "$HOME/.local/share/icons/Skaynex-Crimson-Apps/256x256/apps/user-trash.png"
+check "show apps on a Skaynex tile" test -f "$HOME/.local/share/icons/Skaynex-Crimson-Apps/256x256/apps/view-app-grid-ubuntu-symbolic.png"
 check "icons linked" test -f "$HOME/.local/share/icons/Skaynex-Violet/index.theme"
 check "cursor theme Skaynex" test "$(dconf read /org/gnome/desktop/interface/cursor-theme)" = "'Skaynex'"
 check "sound theme Skaynex" test "$(dconf read /org/gnome/desktop/sound/theme-name)" = "'Skaynex'"

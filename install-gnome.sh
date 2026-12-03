@@ -47,6 +47,7 @@ MANAGED_DCONF=(
   "/org/gnome/shell/extensions/blur-my-shell/applications/"
   "/org/gnome/shell/extensions/blur-my-shell/dash-to-dock/"
   "/org/gnome/shell/extensions/dash-to-dock/"
+  "/org/gnome/shell/extensions/ding/"
 )
 
 accent="crimson"

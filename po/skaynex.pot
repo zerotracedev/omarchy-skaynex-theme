@@ -550,14 +550,14 @@ msgstr ""
 
 #: install.sh:58
 #: install-hyprland.sh:76
-#: install-gnome.sh:89
+#: install-gnome.sh:90
 #, c-format
 msgid "unknown accent '%s' (choose: %s)"
 msgstr ""
 
 #: install.sh:62
 #: install-hyprland.sh:100
-#: install-gnome.sh:93
+#: install-gnome.sh:94
 msgid "run this as your user, not root"
 msgstr ""
 
@@ -567,7 +567,7 @@ msgstr ""
 
 #: install.sh:64
 #: install-hyprland.sh:102
-#: install-gnome.sh:97
+#: install-gnome.sh:98
 msgid "run this from a Skaynex checkout"
 msgstr ""
 
@@ -609,12 +609,12 @@ msgid "Skaynex is installed."
 msgstr ""
 
 #: install.sh:145
-#: install-gnome.sh:409
+#: install-gnome.sh:410
 msgid "switch accent (crimson, ice, emerald, violet)"
 msgstr ""
 
 #: install.sh:146
-#: install-gnome.sh:410
+#: install-gnome.sh:411
 msgid "cycle accents"
 msgstr ""
 
@@ -669,7 +669,7 @@ msgid "alacritty.toml already imports files; add \"%s/alacritty.toml\" to genera
 msgstr ""
 
 #: install-hyprland.sh:218
-#: install-gnome.sh:385
+#: install-gnome.sh:386
 msgid "Building the four Skaynex accents from your settings"
 msgstr ""
 
@@ -705,66 +705,66 @@ msgstr ""
 msgid "Restart Waybar and mako (or log out and in) if they were not running."
 msgstr ""
 
-#: install-gnome.sh:82
+#: install-gnome.sh:83
 #, c-format
 msgid "%s is not a Skaynex package"
 msgstr ""
 
-#: install-gnome.sh:94
+#: install-gnome.sh:95
 msgid "dconf not found; this installer is for GNOME"
 msgstr ""
 
-#: install-gnome.sh:95
+#: install-gnome.sh:96
 msgid "Python 3 is needed (sudo apt install python3)"
 msgstr ""
 
-#: install-gnome.sh:96
+#: install-gnome.sh:97
 msgid "this does not look like a GNOME session; continuing anyway"
 msgstr ""
 
-#: install-gnome.sh:121
+#: install-gnome.sh:122
 #, c-format
 msgid "Saving your current look to %s"
 msgstr ""
 
-#: install-gnome.sh:250
+#: install-gnome.sh:251
 #, c-format
 msgid "keeping your own %s/%s"
 msgstr ""
 
-#: install-gnome.sh:324
+#: install-gnome.sh:325
 msgid "Shaping the top bar into a floating pane of glass"
 msgstr ""
 
-#: install-gnome.sh:393
+#: install-gnome.sh:394
 msgid "Installing your custom accent"
 msgstr ""
 
-#: install-gnome.sh:399
+#: install-gnome.sh:400
 msgid "could not put your apps on Skaynex tiles (needs PyGObject)"
 msgstr ""
 
-#: install-gnome.sh:404
+#: install-gnome.sh:405
 msgid "could not start the day/night watcher"
 msgstr ""
 
-#: install-gnome.sh:408
+#: install-gnome.sh:409
 msgid "Skaynex is installed for GNOME."
 msgstr ""
 
-#: install-gnome.sh:411
+#: install-gnome.sh:412
 msgid "Frost by day, night after dark (or: night, frost)"
 msgstr ""
 
-#: install-gnome.sh:412
+#: install-gnome.sh:413
 msgid "back to the look you had before"
 msgstr ""
 
-#: install-gnome.sh:414
+#: install-gnome.sh:415
 msgid "Close every GNOME Terminal window and open a new one, and reopen other apps: they read fonts and styles only when they start."
 msgstr ""
 
-#: install-gnome.sh:416
+#: install-gnome.sh:417
 #, c-format
 msgid "%s is not installed; the prompt icons need it."
 msgstr ""

@@ -92,6 +92,11 @@ if [[ $setting != auto ]]; then
   dconf write /org/gnome/desktop/interface/color-scheme "'${COLOR_SCHEME:-prefer-dark}'"
 fi
 
+# Desktop icons: their names must stay readable on a Frost wallpaper.
+if gsettings list-keys org.gnome.shell.extensions.ding 2>/dev/null | grep -qx dark-text-in-labels; then
+  dconf write /org/gnome/shell/extensions/ding/dark-text-in-labels "$([[ $mode == frost && -n $frost_dir ]] && echo true || echo false)"
+fi
+
 # --------------------------------------------------------------------------- #
 # GNOME Terminal: one profile per light, recoloured in place, so open
 # terminals turn light or dark with the desktop.
@@ -144,8 +149,16 @@ bar_colours() {   # bar_colours <key prefix> <theme dir>
     write winbcolor "${HIGHLIGHT:-}"
   )
 }
-if [[ -d $HOME/.local/share/gnome-shell/extensions/openbar@neuromorph ||
-      -d /usr/share/gnome-shell/extensions/openbar@neuromorph ]]; then
+has_openbar=false
+[[ -d $HOME/.local/share/gnome-shell/extensions/openbar@neuromorph ||
+   -d /usr/share/gnome-shell/extensions/openbar@neuromorph ]] && has_openbar=true
+has_dock=false
+{ compgen -G "/usr/share/glib-2.0/schemas/*dash-to-dock*.xml" >/dev/null ||
+  compgen -G "/usr/share/gnome-shell/extensions/ubuntu-dock*" >/dev/null ||
+  compgen -G "$HOME/.local/share/gnome-shell/extensions/dash-to-dock*" >/dev/null; } && has_dock=true
+dock=/org/gnome/shell/extensions/dash-to-dock
+
+if [[ $has_openbar == true ]]; then
   bar_colours dark- "$night_dir"
   bar_colours light- "${frost_dir:-$night_dir}"
   if [[ $setting != auto ]]; then   # a fixed mode looks the same in both
@@ -157,6 +170,16 @@ if [[ -d $HOME/.local/share/gnome-shell/extensions/openbar@neuromorph ||
   [[ -n ${BAR_RADIUS:-} ]] && dconf write "$bar/bradius" "$BAR_RADIUS.0"
   dconf write "$bar/dark-bguri" "'file://$night_wallpaper'"
   dconf write "$bar/light-bguri" "'file://$day_wallpaper'"
+  # The dock is drawn as the same glass as the bar: same colours, rim and
+  # highlight, and it turns light or dark together with the bar.
+  if [[ $has_dock == true ]]; then
+    dconf write "$bar/dashdock-style" "'Bar'"
+    dconf write "$bar/dbradius" "$(( ${BAR_RADIUS:-12} + 8 )).0"
+    dconf write "$bar/dborder" true
+    dconf write "$bar/dshadow" true
+    icon_size=$(dconf read $dock/dash-max-icon-size)
+    dconf write "$bar/disize" "${icon_size:-40}.0"
+  fi
   # Open Bar regenerates its stylesheet whenever this flag flips.
   if [[ $(dconf read "$bar/trigger-reload") == true ]]; then
     dconf write "$bar/trigger-reload" false
@@ -168,13 +191,17 @@ fi
 # --------------------------------------------------------------------------- #
 # Dock (only when Ubuntu Dock or Dash to Dock is installed).
 # --------------------------------------------------------------------------- #
-if [[ -n ${DOCK_BG:-} ]] && { compgen -G "/usr/share/glib-2.0/schemas/*dash-to-dock*.xml" >/dev/null ||
-   compgen -G "$HOME/.local/share/gnome-shell/extensions/dash-to-dock*" >/dev/null; }; then
-  dock=/org/gnome/shell/extensions/dash-to-dock
-  dconf write $dock/transparency-mode "'FIXED'"
-  dconf write $dock/custom-background-color true
+if [[ -n ${DOCK_BG:-} && $has_dock == true ]]; then
   dconf write $dock/background-color "'$DOCK_BG'"
   [[ -n ${DOCK_ALPHA:-} ]] && dconf write $dock/background-opacity "$DOCK_ALPHA"
+  if [[ $has_openbar == true ]]; then
+    # Open Bar paints the dock (above); the dock's own colour would cover it.
+    dconf write $dock/transparency-mode "'DEFAULT'"
+    dconf write $dock/custom-background-color false
+  else
+    dconf write $dock/transparency-mode "'FIXED'"
+    dconf write $dock/custom-background-color true
+  fi
   dconf write $dock/apply-custom-theme false
   dconf write $dock/custom-theme-shrink true
   dconf write $dock/running-indicator-style "'DOTS'"

@@ -87,6 +87,11 @@ class TemplateContext:
         })
         values.update(self.mode_values(frost))
         values.update(self.settings.values())
+        if frost:
+            # GNOME's bar and dock sit on a blur that darkens what is behind it;
+            # light glass needs more body there or it turns a muddy grey.
+            alpha = float(values["gnome_bar_alpha"])
+            values["gnome_bar_alpha"] = f"{max(alpha, min(0.9, alpha + 0.3)):.2f}"
         return values
 
 

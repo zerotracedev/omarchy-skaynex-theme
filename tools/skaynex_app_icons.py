@@ -44,6 +44,15 @@ USER_APPS = HOME / ".local/share/applications"
 MARK = "X-Skaynex-Icon"
 TILE_SIZE = 256
 LOGO_SIZE = 150  # the app's own icon, centred on the tile
+# Shell icons the dock shows next to the apps, drawn as Skaynex tiles so the
+# dock reads as one row: the trash and the "Show Apps" grid. Ubuntu Dock and
+# Dash to Dock name the grid after the session mode (ubuntu, user, ...).
+DOCK_TILES = {
+    "user-trash": "trash",
+    "user-trash-full": "trash-full",
+    "view-app-grid-ubuntu-symbolic": "grid",
+    "view-app-grid-user-symbolic": "grid",
+}
 
 DESKTOP_DIRS = [
     Path("/usr/share/applications"), Path("/usr/local/share/applications"),
@@ -117,17 +126,27 @@ def find_icon(name: str) -> Path | None:
     return None
 
 
+def render_svg(svg: str) -> GdkPixbuf.Pixbuf:
+    loader = GdkPixbuf.PixbufLoader.new_with_type("svg")
+    loader.set_size(TILE_SIZE, TILE_SIZE)
+    loader.write(svg.encode())
+    loader.close()
+    return loader.get_pixbuf()
+
+
 class TileComposer:
     """Sets an app's own icon on a Skaynex glass tile."""
 
     def __init__(self, light: str):
-        painter = IconPainter(resolve_palette(light))
-        svg = painter.svg(painter.glass(TILE, rim_width=1.4)).encode()
-        loader = GdkPixbuf.PixbufLoader.new_with_type("svg")
-        loader.set_size(TILE_SIZE, TILE_SIZE)
-        loader.write(svg)
-        loader.close()
-        self.tile = loader.get_pixbuf()
+        self.painter = IconPainter(resolve_palette(light))
+        self.tile = render_svg(self.painter.svg(self.painter.glass(TILE, rim_width=1.4)))
+
+    def drawn(self, symbol: str) -> GdkPixbuf.Pixbuf:
+        """A Skaynex tile with one of its own lit symbols.
+
+        Saved as PNG on purpose: the shell recolours an SVG whose name ends in
+        -symbolic into one flat colour, but takes a PNG as it is."""
+        return render_svg(self.painter.app(symbol))
 
     def compose(self, icon: Path) -> GdkPixbuf.Pixbuf | None:
         try:
@@ -194,6 +213,8 @@ def build() -> None:
             if tile is not None:
                 tile.savev(str(folder / f"{name}.png"), "png", [], [])
                 made += 1
+        for name, symbol in DOCK_TILES.items():
+            composer.drawn(symbol).savev(str(folder / f"{name}.png"), "png", [], [])
         (theme / "index.theme").write_text(
             "[Icon Theme]\n"
             f"Name=Skaynex {light} (apps)\n"
