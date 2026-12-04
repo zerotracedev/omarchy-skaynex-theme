@@ -60,7 +60,7 @@ a{color:inherit}
 .btn:hover{transform:translateY(-1px);border-color:rgba(var(--accent-rgb),.5)}
 .btn.primary{background:var(--accent);border-color:transparent;color:#0b0c10;box-shadow:0 8px 26px rgba(var(--accent-rgb),.35)}
 .btn svg{width:18px;height:18px}
-@media(max-width:1060px){.bar nav{display:none}.bar .btn{margin-left:auto}}
+@media(max-width:1060px){.bar nav{display:none}}
 
 /* ---------- layout ---------- */
 .wrap{width:min(1240px,calc(100% - 32px));margin:0 auto}
@@ -224,6 +224,80 @@ dialog::backdrop{background:rgba(3,4,7,.86);backdrop-filter:blur(6px)}
 dialog img{max-height:94vh;width:auto;border-radius:14px;box-shadow:0 30px 90px #000}
 dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:var(--glass-strong);color:#fff;font-size:22px;cursor:pointer}
 
+/* ---------- scroll progress ---------- */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,rgba(var(--accent-rgb),.6),var(--accent),#fff);pointer-events:none}
+
+/* ---------- menu on small screens ---------- */
+.menu-btn{display:none;width:40px;height:40px;place-items:center;border-radius:12px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
+.menu-btn svg{width:20px;height:20px}
+@media(max-width:1060px){
+  .menu-btn{display:grid}
+  .bar nav{position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:2px;padding:8px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .bar.open nav{display:flex}
+  .bar nav a{padding:13px 14px;font-size:16px;color:var(--ink)}
+  .bar .btn.gh{margin-left:auto}
+}
+
+/* ---------- hero: install in one line ---------- */
+.quick{display:flex;align-items:center;gap:10px;max-width:760px;margin:26px auto 0;padding:8px 8px 8px 16px;border-radius:16px;background:var(--glass-strong);border:1px solid var(--line);text-align:left}
+.quick code{flex:1;overflow-x:auto;white-space:nowrap;font:500 13px/1.6 var(--mono);color:var(--ink);scrollbar-width:none}
+.quick code::-webkit-scrollbar{display:none}
+.quick code span{color:var(--accent);user-select:none}
+.quick .btn{flex:none;min-height:36px}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-size:13px;color:var(--sub)}
+.trust li{display:flex;align-items:center;gap:7px}
+.trust li::before{content:"";width:16px;height:16px;flex:none;background:var(--accent);-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
+:root{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E")}
+
+/* ---------- floating install bar ---------- */
+.float{position:fixed;left:50%;bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--line-strong);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(var(--accent-rgb),.12);transform:translate(-50%,140%);opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .35s,visibility .5s;max-width:calc(100% - 24px)}
+.float.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.float .t{display:flex;flex-direction:column;line-height:1.25;margin-right:6px;white-space:nowrap}
+.float .t b{font-size:14px}.float .t span{font-size:12px;color:var(--sub)}
+.float .btn{min-height:38px;white-space:nowrap}
+@media(max-width:640px){
+  .float{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));transform:translateY(140%);padding:8px;max-width:none}
+  .float.show{transform:none}
+  .float .t{display:none}
+  .float .btn{flex:1;justify-content:center}
+}
+
+/* ---------- downloads: night or Frost for every card ---------- */
+.wall-mode{margin-top:26px;width:max-content}
+.walls.frost .shots .day{opacity:1}
+
+/* ---------- questions ---------- */
+.faq{display:grid;gap:10px;margin-top:30px;max-width:860px}
+.faq details{border-radius:16px;background:var(--glass);border:1px solid var(--line);transition:border-color .3s}
+.faq details[open]{border-color:rgba(var(--accent-rgb),.35)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;cursor:pointer;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(var(--accent-rgb),.12);color:var(--accent);font-size:18px;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 20px 18px;font-size:15px}
+code{font-family:var(--mono);font-size:.9em}
+
+/* ---------- small screens ---------- */
+@media(max-width:640px){
+  body{font-size:15px}
+  .hero{padding-top:40px}
+  .hero .tag{font-size:12px;margin-bottom:18px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .controls{flex-direction:column;align-items:stretch}
+  .mode{align-self:flex-start}
+  pre{font-size:12.5px}
+  .final{padding:32px 18px}
+  footer{padding-bottom:96px}
+  .walls{grid-template-columns:1fr 1fr;gap:10px}
+  .wall{padding:6px;border-radius:16px}
+  .wall .shots{border-radius:11px}
+  .wall figcaption{padding:9px 4px 2px;font-size:14px}
+  .wall figcaption span,.wall .get small{display:none}
+  .wall .get{gap:6px;padding-top:6px}
+  .wall .get .btn{min-height:36px;padding:0 6px;font-size:12.5px}
+}
+
 /* ---------- reveal on scroll ---------- */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -233,18 +307,20 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
 <body>
 <div class="sky" aria-hidden="true"></div>
 
+<div class="progress" aria-hidden="true"></div>
 <header class="bar">
   <a class="brand" href="#top" aria-label="Skaynex, back to top">
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 22a11 11 0 0 1 22 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M22 4l1.3 3.7L27 9l-3.7 1.3L22 14l-1.3-3.7L17 9l3.7-1.3z" fill="currentColor"/></svg>
     Skaynex
   </a>
-  <nav aria-label="Sections">
-    <a href="#install">Install</a><a href="#lights">Lights</a><a href="#features">Features</a><a href="#styles">Styles</a><a href="#wallpapers">Wallpapers</a><a href="#downloads">Downloads</a><a href="#platforms">Platforms</a><a href="#commands">Commands</a>
+  <nav aria-label="Sections" id="sections">
+    <a href="#install">Install</a><a href="#lights">Lights</a><a href="#features">Features</a><a href="#styles">Styles</a><a href="#wallpapers">Wallpapers</a><a href="#downloads">Downloads</a><a href="#platforms">Platforms</a><a href="#faq">FAQ</a>
   </nav>
-  <a class="btn" href="https://github.com/zerotracedev/omarchy-skaynex-theme">
+  <a class="btn gh" href="https://github.com/zerotracedev/omarchy-skaynex-theme">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
     GitHub
   </a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
 <main id="top">
@@ -255,20 +331,26 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
     <p class="lead">Windows, bar, menus, launcher and notifications become <strong>frosted panes over a night sky</strong> — or over a bright winter morning. One design, any light.</p>
     <div class="cta">
       <a class="btn primary" href="#install">Install Skaynex</a>
-      <a class="btn" href="#lights">See every light</a>
+      <a class="btn" href="#styles">Browse 107 styles</a>
+      <a class="btn" href="#downloads">Get the 4K wallpapers</a>
     </div>
+    <div class="quick" role="group" aria-label="Install in one line">
+      <code><span>$ </span>git clone https://github.com/zerotracedev/omarchy-skaynex-theme.git ~/.local/share/skaynex-theme &amp;&amp; ~/.local/share/skaynex-theme/setup.sh</code>
+      <button class="btn" type="button" data-copytext="git clone https://github.com/zerotracedev/omarchy-skaynex-theme.git ~/.local/share/skaynex-theme &amp;&amp; ~/.local/share/skaynex-theme/setup.sh">Copy</button>
+    </div>
+    <ul class="trust"><li>Free and open source, MIT</li><li>No sudo, only your home folder</li><li>One command to undo</li><li>Omarchy, Hyprland, GNOME</li></ul>
     <div class="stats">
-      <div><b>3</b><span>desktops</span></div>
+      <div><b data-count="3">3</b><span>desktops</span></div>
       <div><b>∞</b><span>colours and wallpapers</span></div>
-      <div><b>107</b><span>styles to mix</span></div>
-      <div><b>369</b><span>icons per light</span></div>
-      <div><b>28</b><span>translations</span></div>
+      <div><b data-count="107">107</b><span>styles to mix</span></div>
+      <div><b data-count="369">369</b><span>icons per light</span></div>
+      <div><b data-count="28">28</b><span>translations</span></div>
     </div>
 
     <div class="compare frame reveal">
       <div class="stage" id="stage" style="--cut:50%">
-        <img src="mockup-crimson.png" alt="Skaynex Crimson at night" width="1920" height="1080">
-        <img class="day" src="frost-mockup-crimson.png" alt="Skaynex Crimson in Frost, the day mode" width="1920" height="1080">
+        <img fetchpriority="high" src="img/mockup-crimson-960.webp" srcset="img/mockup-crimson-960.webp 960w, img/mockup-crimson-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 1240px" alt="Skaynex Crimson at night" width="1920" height="1080">
+        <img fetchpriority="high" class="day" src="img/frost-mockup-crimson-960.webp" srcset="img/frost-mockup-crimson-960.webp 960w, img/frost-mockup-crimson-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 1240px" alt="Skaynex Crimson in Frost, the day mode" width="1920" height="1080">
         <span class="label n">Night</span><span class="label f">Frost</span>
         <span class="handle" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" aria-label="Slide between night and Frost">
@@ -333,8 +415,8 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
         <button type="button" data-mode="frost" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Frost</button>
       </div>
     </div>
-    <div class="frame reveal"><img id="show" class="zoom" src="mockup-crimson.png" alt="Skaynex Crimson at night" width="1920" height="1080"></div>
-    <div class="frame strip reveal"><img class="zoom" src="lights.png" alt="Six more lights: Amber, Rose, Ocean, Lime, Coral and Mono" loading="lazy" width="1496" height="642"></div>
+    <div class="frame reveal"><img decoding="async" id="show" class="zoom" src="img/mockup-crimson-960.webp" srcset="img/mockup-crimson-960.webp 960w, img/mockup-crimson-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 1240px" alt="Skaynex Crimson at night" width="1920" height="1080"></div>
+    <div class="frame strip reveal"><img decoding="async" class="zoom" src="img/lights-960.webp" srcset="img/lights-960.webp 960w, lights.png 1496w" sizes="(max-width: 900px) 100vw, 1240px" alt="Six more lights: Amber, Rose, Ocean, Lime, Coral and Mono" loading="lazy" width="1496" height="642"></div>
   </section>
 
   <!-- ===================== features ===================== -->
@@ -374,31 +456,31 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
         <button role="tab" aria-selected="false" aria-controls="s-cursor" id="sb-cursor" tabindex="-1">Cursors · 7</button>
       </div>
       <div class="style-pane" role="tabpanel" id="s-bar" aria-labelledby="sb-bar">
-        <div class="frame"><img class="zoom" src="style-bar.jpg" alt="Top bar styles" loading="lazy"></div>
+        <div class="frame"><img decoding="async" class="zoom" src="img/style-bar-960.webp" srcset="img/style-bar-960.webp 960w, style-bar.jpg 1400w" sizes="(max-width: 900px) 100vw, 900px" alt="Top bar styles" loading="lazy"></div>
         <div><h3><b>20</b> top bars</h3><p>Every top bar keeps real rounded corners: glass, thick or thin, tall, sharp, neon, islands, aurora gradients, retro, a strip, a line, a ghost, candy colours, or down at the bottom of the screen.</p><div class="chips"><span>glass</span><span>glass-thick</span><span>thin</span><span>tall</span><span>sharp</span><span>neon</span><span>neon-islands</span><span>pill</span><span>outline-islands</span><span>aurora</span><span>aurora-vertical</span><span>islands</span><span>three-islands</span><span>retro</span><span>strip</span><span>line</span><span>ghost</span><span>candy</span><span>bottom</span><span>bottom-strip</span></div><code class="cmd">skaynex bar aurora-vertical</code></div>
       </div>
       <div class="style-pane" role="tabpanel" id="s-dock" aria-labelledby="sb-dock" hidden>
-        <div class="frame"><img class="zoom" src="style-dock.jpg" alt="Dock styles" loading="lazy"></div>
+        <div class="frame"><img decoding="async" class="zoom" src="img/style-dock-960.webp" srcset="img/style-dock-960.webp 960w, style-dock.jpg 1400w" sizes="(max-width: 900px) 100vw, 900px" alt="Dock styles" loading="lazy"></div>
         <div><h3><b>20</b> docks</h3><p>Glass, pill, square, neon, outline, ghost, mini or giant, fixed, a strip, on the left, right or top, segmented, metro, a box or only a shadow. A side dock keeps its own space, and a top dock moves the bar down.</p><div class="chips"><span>glass</span><span>pill</span><span>square</span><span>neon</span><span>outline</span><span>ghost</span><span>mini</span><span>giant</span><span>fixed</span><span>strip</span><span>left</span><span>left-strip</span><span>right</span><span>right-strip</span><span>top</span><span>line</span><span>segment</span><span>metro</span><span>box</span><span>shadow</span></div><code class="cmd">skaynex dock glass</code></div>
       </div>
       <div class="style-pane" role="tabpanel" id="s-menu" aria-labelledby="sb-menu" hidden>
-        <div class="frame"><img class="zoom" src="style-menu.jpg" alt="Right-click styles" loading="lazy"></div>
+        <div class="frame"><img decoding="async" class="zoom" src="img/style-menu-960.webp" srcset="img/style-menu-960.webp 960w, style-menu.jpg 1400w" sizes="(max-width: 900px) 100vw, 900px" alt="Right-click styles" loading="lazy"></div>
         <div><h3><b>20</b> right-click menus</h3><p>For the desktop and every GTK app: glass, neon, pills, aurora, retro, cards, ghost, roomy, compact, paper, underline, filled, outline, bubble, sharp, double, glow, frosted, muted and terminal.</p><div class="chips"><span>glass</span><span>neon</span><span>pill</span><span>aurora</span><span>retro</span><span>card</span><span>ghost</span><span>roomy</span><span>compact</span><span>paper</span><span>underline</span><span>filled</span><span>outline</span><span>bubble</span><span>sharp</span><span>double</span><span>glow</span><span>frosted</span><span>muted</span><span>terminal</span></div><code class="cmd">skaynex menu aurora</code></div>
       </div>
       <div class="style-pane" role="tabpanel" id="s-quick" aria-labelledby="sb-quick" hidden>
-        <div class="frame"><img class="zoom" src="style-quick.jpg" alt="Quick settings styles" loading="lazy"></div>
+        <div class="frame"><img decoding="async" class="zoom" src="img/style-quick-960.webp" srcset="img/style-quick-960.webp 960w, style-quick.jpg 1400w" sizes="(max-width: 900px) 100vw, 900px" alt="Quick settings styles" loading="lazy"></div>
         <div><h3><b>14</b> quick settings panels</h3><p>Glass, pill, square, card, neon, outline, aurora, iOS, Material, minimal, filled, compact, large and underline, all coloured by your light.</p><div class="chips"><span>glass</span><span>pill</span><span>square</span><span>card</span><span>neon</span><span>outline</span><span>aurora</span><span>ios</span><span>material</span><span>minimal</span><span>filled</span><span>compact</span><span>large</span><span>underline</span></div><code class="cmd">skaynex shell ios</code></div>
       </div>
       <div class="style-pane" role="tabpanel" id="s-files" aria-labelledby="sb-files" hidden>
-        <div class="frame"><img class="zoom" src="style-files.jpg" alt="Files styles" loading="lazy"></div>
+        <div class="frame"><img decoding="async" class="zoom" src="img/style-files-960.webp" srcset="img/style-files-960.webp 960w, style-files.jpg 1400w" sizes="(max-width: 900px) 100vw, 900px" alt="Files styles" loading="lazy"></div>
         <div><h3><b>8</b> Files styles</h3><p>For Files and every GTK 4 app. The Apple style puts traffic lights on the left; the others tint the sidebar, float it as an island, glow in neon, or change the room between rows.</p><div class="chips"><span>mac</span><span>glass</span><span>card</span><span>island</span><span>neon</span><span>minimal</span><span>compact</span><span>roomy</span></div><code class="cmd">skaynex files mac</code></div>
       </div>
       <div class="style-pane" role="tabpanel" id="s-term" aria-labelledby="sb-term" hidden>
-        <div class="frame"><img class="zoom" src="style-term.jpg" alt="Prompt styles" loading="lazy"></div>
+        <div class="frame"><img decoding="async" class="zoom" src="img/style-term-960.webp" srcset="img/style-term-960.webp 960w, style-term.jpg 1400w" sizes="(max-width: 900px) 100vw, 900px" alt="Prompt styles" loading="lazy"></div>
         <div><h3><b>18</b> prompts</h3><p>Real Starship prompts in your light, plus a greeting you can turn off, a logo, font, cursor, spacing and opacity.</p><div class="chips"><span>skaynex</span><span>capsule</span><span>powerline</span><span>frame</span><span>pure</span><span>minimal</span><span>lambda</span><span>neon</span><span>hacker</span><span>retro</span><span>ghost</span><span>arrow</span><span>island</span><span>two-line</span><span>dot</span><span>developer</span><span>clock</span><span>thin</span></div><code class="cmd">skaynex term prompt powerline</code></div>
       </div>
       <div class="style-pane" role="tabpanel" id="s-cursor" aria-labelledby="sb-cursor" hidden>
-        <div class="frame"><img class="zoom" src="style-cursor.jpg" alt="Cursors styles" loading="lazy"></div>
+        <div class="frame"><img decoding="async" class="zoom" src="img/style-cursor-960.webp" srcset="img/style-cursor-960.webp 960w, style-cursor.jpg 1332w" sizes="(max-width: 900px) 100vw, 900px" alt="Cursors styles" loading="lazy"></div>
         <div><h3><b>7</b> cursor sets</h3><p>Full cursor sets with every shape, at any size: 24, 32, 48 or 64 px.</p><div class="chips"><span>glass</span><span>night</span><span>neon</span><span>aurora</span><span>ice</span><span>emerald</span><span>violet</span></div><code class="cmd">skaynex cursor ice 32</code></div>
       </div>
       <div class="picker">
@@ -419,10 +501,10 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
         <div class="chips"><span>skaynex wallpaper new</span><span>skaynex bg next</span><span>skaynex bg gallery</span><span>night + frost pairs</span></div>
       </div>
       <div class="reveal">
-        <div class="frame"><img class="zoom" src="wallpapers.png" alt="Four night scenes in four lights" loading="lazy" width="2320" height="1476"></div>
-        <div class="frame strip"><img class="zoom" src="frost-wallpapers.png" alt="The same scenes in Frost" loading="lazy" width="1980" height="1140"></div>
-        <div class="frame strip"><img class="zoom" src="gallery.jpg" alt="Twelve gallery scenes at night" loading="lazy" width="2696" height="520"></div>
-        <div class="frame strip"><img class="zoom" src="frost-gallery.jpg" alt="The twelve gallery scenes in Frost" loading="lazy" width="2696" height="520"></div>
+        <div class="frame"><img decoding="async" class="zoom" src="img/wallpapers-960.webp" srcset="img/wallpapers-960.webp 960w, img/wallpapers-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 1240px" alt="Four night scenes in four lights" loading="lazy" width="2320" height="1476"></div>
+        <div class="frame strip"><img decoding="async" class="zoom" src="img/frost-wallpapers-960.webp" srcset="img/frost-wallpapers-960.webp 960w, img/frost-wallpapers-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 1240px" alt="The same scenes in Frost" loading="lazy" width="1980" height="1140"></div>
+        <div class="frame strip"><img decoding="async" class="zoom" src="img/gallery-960.webp" srcset="img/gallery-960.webp 960w, img/gallery-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 1240px" alt="Twelve gallery scenes at night" loading="lazy" width="2696" height="520"></div>
+        <div class="frame strip"><img decoding="async" class="zoom" src="img/frost-gallery-960.webp" srcset="img/frost-gallery-960.webp 960w, img/frost-gallery-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 1240px" alt="The twelve gallery scenes in Frost" loading="lazy" width="2696" height="520"></div>
       </div>
     </div>
   </section>
@@ -432,9 +514,13 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
     <div class="head reveal">
       <span class="eyebrow">Downloads</span>
       <h2>Take the wallpapers with you.</h2>
-      <p>Sixteen scenes in 4K (3840 × 2160), each as a night and a Frost pair, free under the project's MIT licence. Hover a scene to see its Frost twin. On Skaynex, <code>skaynex wallpaper new</code> paints more in any colour.</p>
+      <p>Sixteen scenes in 4K (3840 × 2160), each as a night and a Frost pair, free under the project's MIT licence. Switch every scene to its Frost twin, or hover one. On Skaynex, <code>skaynex wallpaper new</code> paints more in any colour.</p>
     </div>
-    <div class="walls">
+    <div class="mode wall-mode reveal" role="group" aria-label="Show wallpapers">
+      <button type="button" data-walls="night" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Night</button>
+      <button type="button" data-walls="frost" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Frost</button>
+    </div>
+    <div class="walls" id="walls">
       <!-- downloads:start -->
       <figure class="wall reveal">
         <div class="shots"><img src="wallpapers/previews/horizon-night.jpg" alt="Horizon at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/horizon-frost.jpg" alt="Horizon in Frost" loading="lazy" width="720" height="405"></div>
@@ -524,8 +610,8 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
   <section class="wrap" id="icons">
     <div class="split rev">
       <div class="reveal">
-        <div class="frame"><img class="zoom" src="icons.png" alt="Skaynex glass icons" loading="lazy" width="2298" height="474"></div>
-        <div class="frame strip"><img class="zoom" src="cursors.png" alt="Skaynex cursors" loading="lazy" width="1312" height="108"></div>
+        <div class="frame"><img decoding="async" class="zoom" src="img/icons-960.webp" srcset="img/icons-960.webp 960w, img/icons-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 1240px" alt="Skaynex glass icons" loading="lazy" width="2298" height="474"></div>
+        <div class="frame strip"><img decoding="async" class="zoom" src="img/cursors-960.webp" srcset="img/cursors-960.webp 960w, cursors.png 1312w" sizes="(max-width: 900px) 100vw, 1240px" alt="Skaynex cursors" loading="lazy" width="1312" height="108"></div>
       </div>
       <div class="head reveal">
         <span class="eyebrow">Icons and cursors</span>
@@ -543,7 +629,7 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
         <p>Each word is a set of values that belong together, so the desktop never ends up half one style and half another. Use the window, a command, or <code>~/.config/skaynex/config</code>.</p>
         <div class="chips"><span>glass soft · balanced · strong</span><span>motion lively · calm · off</span><span>mode auto · night · frost</span></div>
       </div>
-      <div class="frame reveal" style="max-width:440px;justify-self:center"><img class="zoom" src="settings.png" alt="Skaynex Settings window" loading="lazy" width="560" height="720"></div>
+      <div class="frame reveal" style="max-width:440px;justify-self:center"><img decoding="async" class="zoom" src="img/settings-960.webp" srcset="img/settings-960.webp 560w" sizes="440px" alt="Skaynex Settings window" loading="lazy" width="560" height="720"></div>
     </div>
   </section>
 
@@ -573,12 +659,28 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
     <div class="langs reveal" id="langs"></div>
   </section>
 
+  <!-- ===================== questions ===================== -->
+  <section class="wrap" id="faq">
+    <div class="head reveal">
+      <span class="eyebrow">Questions</span>
+      <h2>Before you install.</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Is it safe to try on my own computer?</summary><p>Skaynex installs only into your home folder and never asks for root. Everything it replaces is saved first, and <code>./uninstall.sh</code> puts your desktop back as it was.</p></details>
+      <details><summary>Which desktops does it work on?</summary><p>Omarchy, Hyprland 0.55 or newer on any distribution, and GNOME 45 or newer (Ubuntu, Fedora, Debian and others). <code>./setup.sh --check</code> tells you what your system has and what it still needs.</p></details>
+      <details><summary>Do I need extensions on GNOME?</summary><p>For the glass bar, dock and blur, Skaynex uses Open Bar, Dash to Dock (or Ubuntu Dock), Blur my Shell and User Themes. <code>skaynex doctor</code> names any that are missing and how to install them.</p></details>
+      <details><summary>Can I pick only the parts I like?</summary><p>Yes. The bar, dock, right-click menus, quick settings, Files, prompt and cursor each take a style of their own, and <code>skaynex &lt;part&gt; list</code> shows every choice. The colours always follow your light.</p></details>
+      <details><summary>Will an update undo my choices?</summary><p>No. Your styles and settings live in <code>~/.config/skaynex</code> and are applied again after every update and every change of light.</p></details>
+      <details><summary>Is it free?</summary><p>Yes, all of it, wallpapers included, under the MIT licence. Issues and pull requests are welcome on GitHub.</p></details>
+    </div>
+  </section>
+
   <!-- ===================== commands ===================== -->
   <section class="wrap" id="commands">
     <div class="final reveal">
       <span class="eyebrow">Commands</span>
-      <h2>One command for everything.</h2>
-      <p>Change the light, the glass or the wallpaper in a second — from any terminal.</p>
+      <h2>Make your desktop glass tonight.</h2>
+      <p>Two minutes to install, one word to change any part, one command to go back. Here is everything you will type.</p>
       <div class="term">
         <div class="top"><i></i><i></i><i></i><span>~ zsh</span><button type="button" data-copy>Copy</button></div>
 <pre><span class="p">❯ </span>skaynex accent ice          <span class="c"># or crimson, amber, "#rrggbb"…</span>
@@ -609,6 +711,12 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
   </div>
 </footer>
 
+<div class="float" id="float" aria-hidden="true">
+  <span class="t"><b>Skaynex</b><span>Glass for your Linux desktop</span></span>
+  <button class="btn" type="button" data-copytext="git clone https://github.com/zerotracedev/omarchy-skaynex-theme.git ~/.local/share/skaynex-theme &amp;&amp; ~/.local/share/skaynex-theme/setup.sh" tabindex="-1">Copy install</button>
+  <a class="btn primary" href="#install" tabindex="-1">Install</a>
+</div>
+
 <dialog id="box" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
 
 <script>
@@ -628,14 +736,18 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
   let light = "crimson", mode = "night";
   const render = () => {
     const name = lights.find(l => l[0] === light)[1];
-    const src = (mode === "frost" ? "frost-" : "") + `mockup-${light}.png`;
+    const base = "img/" + (mode === "frost" ? "frost-" : "") + `mockup-${light}`;
+    const src = `${base}-960.webp`;
     show.classList.add("fade");
     const next = new Image();
     next.onload = () => {
+      show.srcset = `${base}-960.webp 960w, ${base}-1920.webp 1920w`;
       show.src = src;
       show.alt = `Skaynex ${name} ${mode === "frost" ? "in Frost" : "at night"}`;
       show.classList.remove("fade");
     };
+    next.srcset = `${base}-960.webp 960w, ${base}-1920.webp 1920w`;
+    next.sizes = show.sizes;
     next.src = src;
     for (const b of holder.children) b.setAttribute("aria-pressed", String(b.dataset.light === light));
     for (const b of modeButtons) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
@@ -712,17 +824,98 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
   document.addEventListener("click", e => {
     const img = e.target.closest(".zoom");
     if (!img) return;
-    boxImg.src = img.currentSrc || img.src;
+    boxImg.src = img.srcset ? img.srcset.split(",").pop().trim().split(" ")[0] : img.src;   // the largest
     boxImg.alt = img.alt;
     box.showModal();
   });
   box.addEventListener("click", e => { if (e.target !== boxImg) box.close(); });
+
+  // Menu on small screens.
+  const bar = document.querySelector(".bar");
+  const menuButton = bar.querySelector(".menu-btn");
+  const setMenu = open => { bar.classList.toggle("open", open); menuButton.setAttribute("aria-expanded", String(open)); };
+  menuButton.addEventListener("click", () => setMenu(!bar.classList.contains("open")));
+  bar.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+  // Copy a ready command (the hero line and the floating bar).
+  for (const button of document.querySelectorAll("[data-copytext]")) {
+    const label = button.textContent;
+    button.addEventListener("click", async () => {
+      const text = button.dataset.copytext;
+      try { await navigator.clipboard.writeText(text); button.textContent = "Copied"; }
+      catch { button.textContent = "Select and copy"; }
+      setTimeout(() => (button.textContent = label), 1600);
+    });
+  }
+
+  // Wallpapers: every card at night or in Frost.
+  const walls = document.getElementById("walls");
+  const wallButtons = document.querySelectorAll("[data-walls]");
+  for (const b of wallButtons) b.addEventListener("click", () => {
+    walls.classList.toggle("frost", b.dataset.walls === "frost");
+    for (const o of wallButtons) o.setAttribute("aria-pressed", String(o === b));
+  });
+
+  // Scroll: the progress line, and the install bar once the hero is gone
+  // (hidden again where the install commands are already on screen).
+  const progress = document.querySelector(".progress");
+  const float = document.getElementById("float");
+  const hero = document.querySelector(".hero");
+  const onScreen = new Set();
+  const watch = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.isIntersecting ? onScreen.add(entry.target) : onScreen.delete(entry.target);
+    update();
+  });
+  ["install", "commands"].forEach(id => watch.observe(document.getElementById(id)));
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
+    const show = hero.getBoundingClientRect().bottom < 0 && onScreen.size === 0;
+    float.classList.toggle("show", show);
+    float.setAttribute("aria-hidden", String(!show));
+    float.querySelectorAll("a,button").forEach(el => (el.tabIndex = show ? 0 : -1));
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+
+  // Count the numbers up when they come into view.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const counter = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      counter.unobserve(entry.target);
+      const el = entry.target, end = Number(el.dataset.count);
+      if (still) continue;
+      const start = performance.now(), length = 1100;
+      const step = now => {
+        const t = Math.min(1, (now - start) / length);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }, { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach(el => counter.observe(el));
 
   // Reveal sections as they scroll in.
   const io = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
   }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  // A jump to a section (a link, the back button) can outrun the observer:
+  // whatever is already on screen shows at once.
+  const revealVisible = () => {
+    for (const el of document.querySelectorAll(".reveal:not(.in)")) {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) { el.classList.add("in"); io.unobserve(el); }
+    }
+  };
+  addEventListener("scroll", revealVisible, { passive: true });
+  addEventListener("hashchange", () => setTimeout(revealVisible, 50));
+  addEventListener("load", revealVisible);
+  setTimeout(revealVisible, 400);
 }
 </script>
 </body>
