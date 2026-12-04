@@ -50,7 +50,7 @@ use_skaynex_icons() {
   local accent=${theme_name#skaynex-} icons
   if [[ $accent == custom ]]; then
     # Skaynex-Custom, or Skaynex-<Light> for a named light such as amber.
-    icons=$(basename "$(find "$HOME/.local/share/skaynex/custom/icons" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | head -1)")
+    icons=$(basename "$(find "$HOME/.local/share/skaynex/custom/icons" -mindepth 1 -maxdepth 1 -type d ! -name "*-Frost" 2>/dev/null | head -1)")
   else
     icons="Skaynex-${accent^}"
   fi

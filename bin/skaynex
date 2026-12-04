@@ -367,11 +367,14 @@ cmd_custom_accent() {
   rm -rf "$CUSTOM_DIR"
   mv "$CUSTOM_DIR.new" "$CUSTOM_DIR"
 
-  # Its icon theme is Skaynex-Custom, or Skaynex-<Light> for a named light.
+  # Its icon themes are Skaynex-Custom, or Skaynex-<Light> for a named light,
+  # each with a -Frost twin. Link them all.
   local icons
-  icons=$(find "$CUSTOM_DIR/icons" -mindepth 1 -maxdepth 1 -type d | head -1)
   mkdir -p "$HOME/.local/share/icons"
-  ln -sfn "$icons" "$HOME/.local/share/icons/$(basename "$icons")"
+  for icons in "$CUSTOM_DIR"/icons/*/; do
+    icons=${icons%/}
+    ln -sfn "$icons" "$HOME/.local/share/icons/$(basename "$icons")"
+  done
 
   if [[ $(platform) == hyprland ]]; then
     hypr_switch skaynex-custom
