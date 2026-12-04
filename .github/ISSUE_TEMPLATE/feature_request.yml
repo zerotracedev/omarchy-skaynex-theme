@@ -1,0 +1,17 @@
+name: Feature request
+description: A new light, style, scene or idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe it, and add a sketch or screenshot if you have one.
+    validations:
+      required: true
+  - type: dropdown
+    id: desktop
+    attributes:
+      label: For which desktop?
+      multiple: true
+      options: [Omarchy, Hyprland, GNOME, All]

@@ -1,0 +1,30 @@
+name: Bug report
+description: Something looks wrong or does not work
+labels: [bug]
+body:
+  - type: dropdown
+    id: desktop
+    attributes:
+      label: Desktop
+      options: [Omarchy, Hyprland, GNOME]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Distribution and desktop version
+      placeholder: Ubuntu 24.04, GNOME 46
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected and what you saw. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `skaynex doctor`
+      render: text

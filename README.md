@@ -351,7 +351,9 @@ python3 tests/check_hyprland_lua.py    # every generated Lua file (needs lupa)
 
 Issues and pull requests are welcome. Change the templates or the painters in
 `tools/`, never the generated files, then run `python3 tools/build.py` and the
-tests above. New lights, scenes and icons are especially welcome.
+tests above. New lights, scenes and icons are especially welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the details and
+[CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## License
 
