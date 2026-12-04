@@ -29,14 +29,35 @@ RIM = "#0a0c12"
 BODY_TOP, BODY_BOTTOM = "#ffffff", "#dfe3ec"
 
 SVG_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">'
-DEFS = f"""<defs>
-  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+INNER = "#ffffff"        # the light core of line cursors (text, crosshair)
+GLOW = None              # a coloured glow instead of the drop shadow
+DIAGONAL = False         # body gradient runs corner to corner
+
+
+def defs() -> str:
+    x2, y2 = ("1", "1") if DIAGONAL else ("0", "1")
+    if GLOW:
+        drop = f'<feDropShadow dx="0" dy="0" stdDeviation="1.1" flood-color="{GLOW}" flood-opacity="0.95"/>'
+    else:
+        drop = '<feDropShadow dx="0.4" dy="0.9" stdDeviation="0.8" flood-color="#000" flood-opacity="0.45"/>'
+    return f"""<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="{x2}" y2="{y2}">
     <stop offset="0" stop-color="{BODY_TOP}"/><stop offset="1" stop-color="{BODY_BOTTOM}"/>
   </linearGradient>
-  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-    <feDropShadow dx="0.4" dy="0.9" stdDeviation="0.8" flood-color="#000" flood-opacity="0.45"/>
-  </filter>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">{drop}</filter>
 </defs>"""
+
+
+# Every cursor style: (name, comment, body top, body bottom, rim, inner, accent, glow, diagonal).
+STYLES = [
+    ("Skaynex", "white glass", "#ffffff", "#dfe3ec", "#0a0c12", "#ffffff", "#ff7a93", None, False),
+    ("Skaynex-Night-Cursors", "night glass: dark body, light rim", "#2a2f3e", "#0a0c12", "#f3f5fa", "#0a0c12", "#ff7a93", None, False),
+    ("Skaynex-Neon-Cursors", "black with a glowing crimson rim", "#05060a", "#05060a", "#ff2e55", "#05060a", "#ff2e55", "#ff2e55", False),
+    ("Skaynex-Aurora-Cursors", "crimson to amber, white rim", "#ff2e55", "#ff8a3d", "#ffffff", "#ff2e55", "#ffcf6b", None, True),
+    ("Skaynex-Ice-Cursors", "ice blue glass", "#ffffff", "#c4e0ff", "#0a1a33", "#ffffff", "#62a8ff", None, False),
+    ("Skaynex-Emerald-Cursors", "emerald", "#7df0c2", "#138a5c", "#04130d", "#ffffff", "#3ee6a0", None, True),
+    ("Skaynex-Violet-Cursors", "violet", "#cfb3ff", "#6b42d6", "#120a24", "#ffffff", "#b48cff", None, True),
+]
 
 
 def glass(path: str, stroke: float = 1.3) -> str:
@@ -44,7 +65,8 @@ def glass(path: str, stroke: float = 1.3) -> str:
             f'stroke-linejoin="round" filter="url(#shadow)"/>')
 
 
-def line(path: str, width: float = 1.6, colour: str = RIM) -> str:
+def line(path: str, width: float = 1.6, colour: str | None = None) -> str:
+    colour = colour or RIM
     return f'<path d="{path}" fill="none" stroke="{colour}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
 
 
@@ -65,7 +87,7 @@ def spinner(frame: int, frames: int, cx: float = 16, cy: float = 16, r: float = 
     x0, y0 = cx + r * math.cos(a0), cy + r * math.sin(a0)
     x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
     return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{RIM}" stroke-width="{width + 1.4}" opacity="0.85"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#ffffff" stroke-width="{width}" opacity="0.9"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{INNER}" stroke-width="{width}" opacity="0.9"/>'
             f'<path d="M{x0:.2f} {y0:.2f}A{r} {r} 0 0 1 {x1:.2f} {y1:.2f}" fill="none" stroke="{ACCENT}" '
             f'stroke-width="{width}" stroke-linecap="round"/>')
 
@@ -88,11 +110,11 @@ def cursors() -> list[Cursor]:
                aliases=("left_ptr", "arrow", "top_left_arrow", "context-menu", "copy", "alias", "dnd-move", "dnd-copy")),
         Cursor("pointer", (13.9, 5), [glass(HAND)], aliases=("hand2", "hand1", "hand", "pointing_hand")),
         Cursor("text", (16, 16), [line("M12 6.5h3c.6 0 1 .4 1 1v17c0 .6.4 1 1 1h3M20 6.5h-3c-.6 0-1 .4-1 1M12 25.5h3c.6 0 1-.4 1-1", 3.6, RIM)
-                                  + line("M12 6.5h3c.6 0 1 .4 1 1v17c0 .6.4 1 1 1h3M20 6.5h-3c-.6 0-1 .4-1 1M12 25.5h3c.6 0 1-.4 1-1", 1.6, "#ffffff")],
+                                  + line("M12 6.5h3c.6 0 1 .4 1 1v17c0 .6.4 1 1 1h3M20 6.5h-3c-.6 0-1 .4-1 1M12 25.5h3c.6 0 1-.4 1-1", 1.6, INNER)],
                aliases=("xterm", "ibeam", "vertical-text")),
         Cursor("wait", (16, 16), busy, delay=55, aliases=("watch",)),
         Cursor("progress", (6, 4.5), progress, delay=55, aliases=("left_ptr_watch", "half-busy")),
-        Cursor("crosshair", (16, 16), [line("M16 4v9M16 19v9M4 16h9M19 16h9", 3.6, RIM) + line("M16 4v9M16 19v9M4 16h9M19 16h9", 1.6, "#ffffff")],
+        Cursor("crosshair", (16, 16), [line("M16 4v9M16 19v9M4 16h9M19 16h9", 3.6, RIM) + line("M16 4v9M16 19v9M4 16h9M19 16h9", 1.6, INNER)],
                aliases=("cross", "tcross", "cell", "plus")),
         Cursor("not-allowed", (16, 16), [f'<circle cx="16" cy="16" r="9.5" fill="none" stroke="{RIM}" stroke-width="5"/>'
                                          f'<circle cx="16" cy="16" r="9.5" fill="none" stroke="#ff5c7a" stroke-width="3"/>'
@@ -113,10 +135,10 @@ def cursors() -> list[Cursor]:
                                     'font-weight="700" font-size="9" fill="#ffffff">?</text>'],
                aliases=("question_arrow", "whats_this", "left_ptr_help")),
         Cursor("zoom-in", (13, 13), [f'<circle cx="13" cy="13" r="7.5" fill="url(#body)" stroke="{RIM}" stroke-width="1.6"/>'
-                                     + line("M19 19l7 7", 4.2, RIM) + line("M19 19l7 7", 2.2, "#ffffff") + line("M9.5 13h7M13 9.5v7", 1.8)],
+                                     + line("M19 19l7 7", 4.2, RIM) + line("M19 19l7 7", 2.2, INNER) + line("M9.5 13h7M13 9.5v7", 1.8)],
                aliases=("zoom_in",)),
         Cursor("zoom-out", (13, 13), [f'<circle cx="13" cy="13" r="7.5" fill="url(#body)" stroke="{RIM}" stroke-width="1.6"/>'
-                                      + line("M19 19l7 7", 4.2, RIM) + line("M19 19l7 7", 2.2, "#ffffff") + line("M9.5 13h7", 1.8)],
+                                      + line("M19 19l7 7", 4.2, RIM) + line("M19 19l7 7", 2.2, INNER) + line("M9.5 13h7", 1.8)],
                aliases=("zoom_out",)),
     ]
 
@@ -153,11 +175,11 @@ class Xcursor:
 
 
 def rasterise(svg_body: str, size: int) -> Image.Image:
-    png = cairosvg.svg2png(bytestring=f"{SVG_OPEN}{DEFS}{svg_body}</svg>".encode(), output_width=size, output_height=size)
+    png = cairosvg.svg2png(bytestring=f"{SVG_OPEN}{defs()}{svg_body}</svg>".encode(), output_width=size, output_height=size)
     return Image.open(io.BytesIO(png)).convert("RGBA")
 
 
-def build() -> int:
+def build(comment: str = "glass") -> int:
     target = OUT / "cursors"
     target.mkdir(parents=True, exist_ok=True)
     for old in target.iterdir():
@@ -175,9 +197,9 @@ def build() -> int:
         for alias in cursor.aliases:
             (target / alias).symlink_to(cursor.name)
             count += 1
-    (OUT / "index.theme").write_text("[Icon Theme]\nName=Skaynex\nComment=Skaynex glass cursors\nInherits=Adwaita\n",
+    (OUT / "index.theme").write_text(f"[Icon Theme]\nName={OUT.name}\nComment=Skaynex cursors: {comment}\nInherits=Adwaita\n",
                                      encoding="utf-8")
-    (OUT / "cursor.theme").write_text("[Icon Theme]\nInherits=Skaynex\n", encoding="utf-8")
+    (OUT / "cursor.theme").write_text(f"[Icon Theme]\nInherits={OUT.name}\n", encoding="utf-8")
     return count
 
 
@@ -191,7 +213,15 @@ def preview(path: Path) -> None:
     sheet.save(path, optimize=True)
 
 
+def use(style: tuple) -> None:
+    global OUT, BODY_TOP, BODY_BOTTOM, RIM, INNER, ACCENT, GLOW, DIAGONAL
+    name, _, BODY_TOP, BODY_BOTTOM, RIM, INNER, ACCENT, GLOW, DIAGONAL = style
+    OUT = ROOT / "cursors" / name
+
+
 if __name__ == "__main__":
-    print(f"wrote {OUT.relative_to(ROOT)} ({build()} cursor names)")
-    preview(ROOT / "docs" / "cursors.png")
-    print("wrote docs/cursors.png")
+    for style in STYLES:
+        use(style)
+        print(f"wrote {OUT.relative_to(ROOT)} ({build(style[1])} cursor names)")
+        slug = "" if style[0] == "Skaynex" else "-" + style[0].split("-")[1].lower()
+        preview(ROOT / "docs" / f"cursors{slug}.png")
