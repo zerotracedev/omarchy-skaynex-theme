@@ -341,225 +341,225 @@ msgstr "Hyprland {version} è troppo vecchio: Skaynex richiede {minimum}+ (confi
 msgid "{name}: not packaged here, see {url}"
 msgstr "{name}: non disponibile come pacchetto qui, vedi {url}"
 
-#: bin/skaynex:77
+#: bin/skaynex:91
 msgid "Skaynex is not installed: run install.sh (Omarchy), install-hyprland.sh (Hyprland) or install-gnome.sh (GNOME)."
 msgstr "Skaynex non è installato: esegui install.sh (Omarchy), install-hyprland.sh (Hyprland) o install-gnome.sh (GNOME)."
 
-#: bin/skaynex:82
+#: bin/skaynex:96
 msgid "this command is for Omarchy."
 msgstr "questo comando è per Omarchy."
 
-#: bin/skaynex:86
-#: bin/skaynex:228
+#: bin/skaynex:100
+#: bin/skaynex:242
 msgid "Python 3 is needed for this."
 msgstr "Per questo serve Python 3."
 
-#: bin/skaynex:89
+#: bin/skaynex:103
 msgid "Pillow is needed: sudo pacman -S python-pillow"
 msgstr "Serve Pillow: sudo pacman -S python-pillow"
 
-#: bin/skaynex:91
+#: bin/skaynex:105
 msgid "Pillow is needed: sudo apt install python3-pil"
 msgstr "Serve Pillow: sudo apt install python3-pil"
 
-#: bin/skaynex:119
+#: bin/skaynex:133
 msgid "Skaynex is not the active theme; try: skaynex accent crimson"
 msgstr "Skaynex non è il tema attivo; prova: skaynex accent crimson"
 
-#: bin/skaynex:185
+#: bin/skaynex:199
 #, c-format
 msgid "%s is not built; run: skaynex rebuild"
 msgstr "%s non è generato; esegui: skaynex rebuild"
 
-#: bin/skaynex:223
+#: bin/skaynex:237
 #, c-format
 msgid "No wallpaper tool found (swww, hyprpaper or swaybg); set %s yourself."
 msgstr "Nessuno strumento per lo sfondo trovato (swww, hyprpaper o swaybg); imposta %s manualmente."
 
-#: bin/skaynex:274
+#: bin/skaynex:288
 msgid "Skaynex settings applied."
 msgstr "Impostazioni di Skaynex applicate."
 
-#: bin/skaynex:282
+#: bin/skaynex:296
 msgid "Skaynex Settings needs PyGObject with libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
 msgstr "Impostazioni di Skaynex richiede PyGObject con libadwaita (sudo apt install gir1.2-adw-1 / sudo pacman -S python-gobject libadwaita)"
 
-#: bin/skaynex:307
+#: bin/skaynex:321
 msgid "usage: skaynex set <glass|motion|gaps|corners|accent> <value>"
 msgstr "uso: skaynex set <glass|motion|gaps|corners|accent> <valore>"
 
-#: bin/skaynex:329
+#: bin/skaynex:343
 msgid "Skaynex is installed but not active. Try: skaynex accent crimson"
 msgstr "Skaynex è installato ma non attivo. Prova: skaynex accent crimson"
 
-#: bin/skaynex:342
+#: bin/skaynex:356
 #, c-format
 msgid "  more lights: %s"
 msgstr "  altre luci: %s"
 
-#: bin/skaynex:343
+#: bin/skaynex:357
 msgid "  or any colour: skaynex accent \"#rrggbb\""
 msgstr "  o qualsiasi colore: skaynex accent \"#rrggbb\""
 
-#: bin/skaynex:349
+#: bin/skaynex:363
 #, c-format
 msgid "Building Skaynex in %s (wallpapers take a minute)…"
 msgstr "Creazione di Skaynex in %s (gli sfondi richiedono un minuto)…"
 
-#: bin/skaynex:366
+#: bin/skaynex:383
 #, c-format
 msgid "%s exists and is not Skaynex's"
 msgstr "%s esiste e non appartiene a Skaynex"
 
-#: bin/skaynex:376
-#: bin/skaynex:391
+#: bin/skaynex:393
+#: bin/skaynex:408
 #, c-format
 msgid "Skaynex %s"
 msgstr "Skaynex %s"
 
-#: bin/skaynex:387
+#: bin/skaynex:404
 msgid "Skaynex Custom"
 msgstr "Skaynex personalizzato"
 
-#: bin/skaynex:388
+#: bin/skaynex:405
 #, c-format
 msgid "unknown accent '%s' (choose: %s, or a colour like \"#ff8800\")"
 msgstr "accento sconosciuto '%s' (scegli: %s, o un colore come \"#ff8800\")"
 
-#: bin/skaynex:395
+#: bin/skaynex:412
 msgid "usage: skaynex wallpaper new [scene] [--size WxH]"
 msgstr "uso: skaynex wallpaper new [scena] [--size WxH]"
 
-#: bin/skaynex:406
+#: bin/skaynex:423
 msgid "size must look like 3840x2160"
 msgstr "la dimensione deve avere la forma 3840x2160"
 
-#: bin/skaynex:416
+#: bin/skaynex:433
 #, c-format
 msgid "Rendering a new %s in %s…"
 msgstr "Rendering di una nuova variante: %s (%s)…"
 
-#: bin/skaynex:430
+#: bin/skaynex:447
 #, c-format
 msgid "New wallpaper: %s"
 msgstr "Nuovo sfondo: %s"
 
-#: bin/skaynex:444
+#: bin/skaynex:461
 msgid "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
 msgstr "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
 
-#: bin/skaynex:451
+#: bin/skaynex:468
 #, c-format
 msgid "VS Code (%s): Preferences > Color Theme > Skaynex"
 msgstr "VS Code (%s): Preferences > Color Theme > Skaynex"
 
-#: bin/skaynex:455
+#: bin/skaynex:472
 #, c-format
 msgid "VS Code not found; to add the theme later: code --install-extension %s"
 msgstr "VS Code non trovato; per aggiungere il tema in seguito: code --install-extension %s"
 
-#: bin/skaynex:463
+#: bin/skaynex:480
 msgid "this needs PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
 msgstr "serve PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
 
-#: bin/skaynex:473
+#: bin/skaynex:490
 msgid "usage: skaynex icons [build|remove]"
 msgstr "uso: skaynex icons [build|remove]"
 
-#: bin/skaynex:496
+#: bin/skaynex:513
 msgid "gsettings not found"
 msgstr "gsettings non trovato"
 
-#: bin/skaynex:536
+#: bin/skaynex:553
 msgid "Frost is on GNOME for now; Omarchy and Hyprland stay night."
 msgstr "Per ora Frost è solo su GNOME; Omarchy e Hyprland restano in notte."
 
-#: bin/skaynex:539
+#: bin/skaynex:556
 msgid "Skaynex follows the system: Frost when it is light, night when it is dark."
 msgstr "Skaynex segue il sistema: Frost quando è chiaro, notte quando è scuro."
 
-#: bin/skaynex:540
+#: bin/skaynex:557
 msgid "Skaynex stays night."
 msgstr "Skaynex resta in notte."
 
-#: bin/skaynex:541
+#: bin/skaynex:558
 msgid "Skaynex stays Frost."
 msgstr "Skaynex resta in Frost."
 
-#: bin/skaynex:547
+#: bin/skaynex:564
 #, c-format
 msgid "mode: %s"
 msgstr "modalità: %s"
 
-#: bin/skaynex:548
+#: bin/skaynex:565
 msgid "usage: skaynex mode auto|night|frost"
 msgstr "uso: skaynex mode auto|night|frost"
 
-#: bin/skaynex:580
+#: bin/skaynex:597
 #, c-format
 msgid "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick"
 msgstr "Nessun systemd: aggiungi invece questo al tuo crontab:  */15 * * * * %s/bin/skaynex auto tick"
 
-#: bin/skaynex:583
+#: bin/skaynex:600
 #, c-format
 msgid "Skaynex follows the time of day: %s"
 msgstr "Skaynex segue l'ora del giorno: %s"
 
-#: bin/skaynex:590
+#: bin/skaynex:607
 msgid "Skaynex keeps the light you choose."
 msgstr "Skaynex mantiene la luce scelta."
 
-#: bin/skaynex:594
+#: bin/skaynex:611
 #, c-format
 msgid "auto: on (%s)"
 msgstr "auto: attivo (%s)"
 
-#: bin/skaynex:594
+#: bin/skaynex:611
 msgid "auto: off"
 msgstr "auto: disattivato"
 
-#: bin/skaynex:596
+#: bin/skaynex:613
 msgid "usage: skaynex auto on|off"
 msgstr "uso: skaynex auto on|off"
 
-#: bin/skaynex:625
+#: bin/skaynex:642
 msgid "Skaynex bar applied. Undo with: skaynex bar reset"
 msgstr "Barra di Skaynex applicata. Per annullare: skaynex bar reset"
 
-#: bin/skaynex:628
+#: bin/skaynex:645
 msgid "no saved bar to restore"
 msgstr "nessuna barra salvata da ripristinare"
 
-#: bin/skaynex:632
+#: bin/skaynex:649
 msgid "Your previous bar is back."
 msgstr "La barra precedente è tornata."
 
-#: bin/skaynex:634
+#: bin/skaynex:651
 msgid "usage: skaynex bar [reset]"
 msgstr "uso: skaynex bar [reset]"
 
-#: bin/skaynex:641
+#: bin/skaynex:658
 msgid "Skaynex was installed from a package; update it with your package manager, then: skaynex apply"
 msgstr "Skaynex è stato installato da un pacchetto; aggiornalo con il gestore dei pacchetti, poi: skaynex apply"
 
-#: bin/skaynex:657
+#: bin/skaynex:674
 msgid "Skaynex is up to date."
 msgstr "Skaynex è aggiornato."
 
-#: bin/skaynex:662
+#: bin/skaynex:679
 msgid "install Python 3 first"
 msgstr "installa prima Python 3"
 
 #: install.sh:58
 #: install-hyprland.sh:76
-#: install-gnome.sh:89
+#: install-gnome.sh:90
 #, c-format
 msgid "unknown accent '%s' (choose: %s)"
 msgstr "accento sconosciuto '%s' (scegli: %s)"
 
 #: install.sh:62
 #: install-hyprland.sh:100
-#: install-gnome.sh:93
+#: install-gnome.sh:94
 msgid "run this as your user, not root"
 msgstr "eseguilo come utente normale, non come root"
 
@@ -569,7 +569,7 @@ msgstr "Omarchy non trovato. Skaynex è un tema per Omarchy: https://omarchy.org
 
 #: install.sh:64
 #: install-hyprland.sh:102
-#: install-gnome.sh:97
+#: install-gnome.sh:98
 msgid "run this from a Skaynex checkout"
 msgstr "eseguilo da una copia del repository di Skaynex"
 
@@ -611,12 +611,12 @@ msgid "Skaynex is installed."
 msgstr "Skaynex è installato."
 
 #: install.sh:145
-#: install-gnome.sh:409
+#: install-gnome.sh:442
 msgid "switch accent (crimson, ice, emerald, violet)"
 msgstr "cambia accento (crimson, ice, emerald, violet)"
 
 #: install.sh:146
-#: install-gnome.sh:410
+#: install-gnome.sh:443
 msgid "cycle accents"
 msgstr "scorri gli accenti"
 
@@ -671,7 +671,7 @@ msgid "alacritty.toml already imports files; add \"%s/alacritty.toml\" to genera
 msgstr "alacritty.toml importa già dei file; aggiungi manualmente \"%s/alacritty.toml\" a general.import"
 
 #: install-hyprland.sh:218
-#: install-gnome.sh:385
+#: install-gnome.sh:418
 msgid "Building the four Skaynex accents from your settings"
 msgstr "Generazione dei quattro accenti Skaynex dalle impostazioni"
 
@@ -707,66 +707,66 @@ msgstr "ripristina la configurazione precedente"
 msgid "Restart Waybar and mako (or log out and in) if they were not running."
 msgstr "Riavvia Waybar e mako (o esci e rientra) se non erano in esecuzione."
 
-#: install-gnome.sh:82
+#: install-gnome.sh:83
 #, c-format
 msgid "%s is not a Skaynex package"
 msgstr "%s non è un pacchetto Skaynex"
 
-#: install-gnome.sh:94
+#: install-gnome.sh:95
 msgid "dconf not found; this installer is for GNOME"
 msgstr "dconf non trovato; questo programma di installazione è per GNOME"
 
-#: install-gnome.sh:95
+#: install-gnome.sh:96
 msgid "Python 3 is needed (sudo apt install python3)"
 msgstr "Serve Python 3 (sudo apt install python3)"
 
-#: install-gnome.sh:96
+#: install-gnome.sh:97
 msgid "this does not look like a GNOME session; continuing anyway"
 msgstr "questa non sembra una sessione GNOME; si continua comunque"
 
-#: install-gnome.sh:121
+#: install-gnome.sh:122
 #, c-format
 msgid "Saving your current look to %s"
 msgstr "Salvataggio dell'aspetto attuale in %s"
 
-#: install-gnome.sh:250
+#: install-gnome.sh:251
 #, c-format
 msgid "keeping your own %s/%s"
 msgstr "mantenuto il tuo %s/%s"
 
-#: install-gnome.sh:324
+#: install-gnome.sh:332
 msgid "Shaping the top bar into a floating pane of glass"
 msgstr "Trasformazione della barra superiore in un pannello di vetro fluttuante"
 
-#: install-gnome.sh:393
+#: install-gnome.sh:426
 msgid "Installing your custom accent"
 msgstr "Installazione dell'accento personalizzato"
 
-#: install-gnome.sh:399
+#: install-gnome.sh:432
 msgid "could not put your apps on Skaynex tiles (needs PyGObject)"
 msgstr "impossibile mettere le app su riquadri Skaynex (serve PyGObject)"
 
-#: install-gnome.sh:404
+#: install-gnome.sh:437
 msgid "could not start the day/night watcher"
 msgstr "impossibile avviare il controllo giorno/notte"
 
-#: install-gnome.sh:408
+#: install-gnome.sh:441
 msgid "Skaynex is installed for GNOME."
 msgstr "Skaynex è installato per GNOME."
 
-#: install-gnome.sh:411
+#: install-gnome.sh:444
 msgid "Frost by day, night after dark (or: night, frost)"
 msgstr "Frost di giorno, notte col buio (oppure: night, frost)"
 
-#: install-gnome.sh:412
+#: install-gnome.sh:445
 msgid "back to the look you had before"
 msgstr "torna all'aspetto precedente"
 
-#: install-gnome.sh:414
+#: install-gnome.sh:447
 msgid "Close every GNOME Terminal window and open a new one, and reopen other apps: they read fonts and styles only when they start."
 msgstr "Chiudi tutte le finestre di GNOME Terminal e aprine una nuova, poi riapri le altre app: leggono caratteri e stili solo all'avvio."
 
-#: install-gnome.sh:416
+#: install-gnome.sh:449
 #, c-format
 msgid "%s is not installed; the prompt icons need it."
 msgstr "%s non è installato; le icone del prompt ne hanno bisogno."
@@ -843,7 +843,7 @@ msgstr "Ripristino delle impostazioni di GNOME"
 msgid "Restoring GTK and fastfetch files"
 msgstr "Ripristino dei file di GTK e fastfetch"
 
-#: uninstall-gnome.sh:73
+#: uninstall-gnome.sh:75
 msgid "Skaynex removed. Close all GNOME Terminal windows and reopen apps to see your old look."
 msgstr "Skaynex rimosso. Chiudi tutte le finestre di GNOME Terminal e riapri le app per vedere l'aspetto precedente."
 
@@ -872,38 +872,12 @@ msgid ""
 "  skaynex icons                    put every installed app on a Skaynex tile (after installing apps)\n"
 "  skaynex auto on | off            change light with the time of day (schedule in the config)\n"
 "  skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back\n"
-"  skaynex update                   pull the latest Skaynex and re-apply it\n"
-"  skaynex doctor                   what this system still needs, with the install command\n"
-"  skaynex setup                    install for the desktop you are running (Omarchy, Hyprland, GNOME)\n"
-"  skaynex help                     this text"
+"  skaynex look <set>               GNOME: a ready-made bar + dock + menu (list, next)\n"
+"  skaynex bar|dock|menu <style>    GNOME: one part at a time, 20 styles each (list, next, current)\n"
+"  skaynex shell <style>            GNOME: the quick settings panel, 14 styles\n"
+"  skaynex files <style>            GNOME: Files and GTK 4 apps, 8 styles (mac, glass, card…)\n"
+"  skaynex term prompt <style>      the prompt, 18 styles; term greeting on|off; term logo <style>"
 msgstr ""
-"skaynex: Skaynex su Omarchy, su Hyprland senza Omarchy o su GNOME.\n"
-"\n"
-"  skaynex                          mostra l'accento attivo\n"
-"  skaynex accent <name>            crimson, ice, emerald, violet\n"
-"  skaynex accent amber             altre luci, create su richiesta: amber, rose, ocean, lime, coral, mono\n"
-"  skaynex accent \"#ff8800\"         qualsiasi colore: genera e applica Skaynex in quel colore\n"
-"  skaynex accent next              scorri gli accenti integrati\n"
-"  skaynex list                     elenca gli accenti\n"
-"  skaynex wallpaper new [scene]    una nuova variante delle scene, mai vista prima\n"
-"                                   (scena: horizon, aurora, drift, refraction)\n"
-"  skaynex wallpaper new --size 5120x1440\n"
-"  skaynex app                      apri Impostazioni di Skaynex (lo stesso, con una finestra)\n"
-"  skaynex settings                 mostra le impostazioni (~/.config/skaynex/config)\n"
-"  skaynex set glass strong         vetro: off, soft, balanced, strong\n"
-"  skaynex set motion calm          movimento: lively, calm, off\n"
-"  skaynex set gaps wide            spazi: compact, normal, wide\n"
-"  skaynex set corners 18           angoli: 0 - 24\n"
-"  skaynex mode auto|night|frost    GNOME: Frost di giorno e notte col buio (auto), o sempre uno dei due\n"
-"  skaynex apply                    rigenera e riapplica dopo aver modificato il file a mano\n"
-"  skaynex editors                  temi Neovim, btop e VS Code in ogni luce\n"
-"  skaynex icons                    metti ogni app installata su un riquadro Skaynex (dopo aver installato app)\n"
-"  skaynex auto on | off            cambia luce con l'ora del giorno (orari nella configurazione)\n"
-"  skaynex bar | bar reset          Omarchy: preset della barra di vetro, o ritorno alla tua barra\n"
-"  skaynex update                   scarica l'ultima versione di Skaynex e riapplicala\n"
-"  skaynex doctor                   cosa manca ancora al sistema, con il comando di installazione\n"
-"  skaynex setup                    installa per il desktop in uso (Omarchy, Hyprland, GNOME)\n"
-"  skaynex help                     questo testo"
 
 #: bin/skaynex (launcher entry)
 msgid "Skaynex Settings"

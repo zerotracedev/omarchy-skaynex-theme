@@ -5,6 +5,7 @@
     python3 tools/i18n.py update      add new messages to every po/<lang>.po (keeps translations)
     python3 tools/i18n.py compile     locale/<lang>/LC_MESSAGES/skaynex.mo for every language
     python3 tools/i18n.py check       every translation keeps its placeholders (%s, {name})
+    python3 tools/i18n.py same <lang>  exit 0 if locale/<lang> matches po/<lang>.po
     python3 tools/i18n.py all         extract, update, compile, check
     python3 tools/i18n.py desktop "Name" "Comment"   Name[xx]= / Comment[xx]= lines for a .desktop file
 
@@ -230,6 +231,17 @@ def write_mo(path: Path, header: str, messages: dict[str, Message]) -> None:
     path.write_bytes(out + blob)
 
 
+def compiled_matches(lang: str) -> bool:
+    """Whether locale/<lang> holds exactly what po/<lang>.po compiles to."""
+    import tempfile
+    header, messages = read_po(PO_DIR / f"{lang}.po")
+    with tempfile.TemporaryDirectory() as tmp:
+        fresh = Path(tmp) / f"{DOMAIN}.mo"
+        write_mo(fresh, header, messages)
+        current = LOCALE_DIR / lang / "LC_MESSAGES" / f"{DOMAIN}.mo"
+        return current.exists() and fresh.read_bytes() == current.read_bytes()
+
+
 def compile_all() -> None:
     for lang in languages():
         header, messages = read_po(PO_DIR / f"{lang}.po")
@@ -272,6 +284,8 @@ def desktop_lines(name: str, comment: str) -> str:
 
 def main() -> int:
     command = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if command == "same":
+        return 0 if compiled_matches(sys.argv[2]) else 1
     if command == "desktop":
         print(desktop_lines(sys.argv[2], sys.argv[3]))
         return 0

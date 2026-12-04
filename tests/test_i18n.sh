@@ -25,8 +25,9 @@ check "at least 25 languages" test "$(find "$REPO_DIR/po" -name '*.po' | wc -l)"
 for po in "$REPO_DIR"/po/*.po; do
   lang=$(basename "$po" .po)
   [[ -f $REPO_DIR/locale/$lang/LC_MESSAGES/skaynex.mo ]] || { check "$lang compiled" false; continue; }
-  [[ $REPO_DIR/locale/$lang/LC_MESSAGES/skaynex.mo -nt $po || ! $po -nt $REPO_DIR/locale/$lang/LC_MESSAGES/skaynex.mo ]] ||
-    check "$lang catalogue is newer than its .po (run: python3 tools/i18n.py compile)" false
+  # Compare contents, not timestamps: a fresh clone gives every file a new mtime.
+  python3 "$REPO_DIR/tools/i18n.py" same "$lang" ||
+    check "$lang catalogue matches its .po (run: python3 tools/i18n.py compile)" false
 done
 
 # Python reads the catalogues directly; the shell needs a real locale for LANGUAGE.

@@ -404,147 +404,147 @@ msgstr ""
 msgid "Building Skaynex in %s (wallpapers take a minute)…"
 msgstr ""
 
-#: bin/skaynex:380
+#: bin/skaynex:383
 #, c-format
 msgid "%s exists and is not Skaynex's"
 msgstr ""
 
-#: bin/skaynex:390
-#: bin/skaynex:405
+#: bin/skaynex:393
+#: bin/skaynex:408
 #, c-format
 msgid "Skaynex %s"
 msgstr ""
 
-#: bin/skaynex:401
+#: bin/skaynex:404
 msgid "Skaynex Custom"
 msgstr ""
 
-#: bin/skaynex:402
+#: bin/skaynex:405
 #, c-format
 msgid "unknown accent '%s' (choose: %s, or a colour like \"#ff8800\")"
 msgstr ""
 
-#: bin/skaynex:409
+#: bin/skaynex:412
 msgid "usage: skaynex wallpaper new [scene] [--size WxH]"
 msgstr ""
 
-#: bin/skaynex:420
+#: bin/skaynex:423
 msgid "size must look like 3840x2160"
 msgstr ""
 
-#: bin/skaynex:430
+#: bin/skaynex:433
 #, c-format
 msgid "Rendering a new %s in %s…"
 msgstr ""
 
-#: bin/skaynex:444
+#: bin/skaynex:447
 #, c-format
 msgid "New wallpaper: %s"
 msgstr ""
 
-#: bin/skaynex:458
+#: bin/skaynex:461
 msgid "Neovim: :colorscheme skaynex-<light>   btop: Options > Color theme > skaynex-<light>"
 msgstr ""
 
-#: bin/skaynex:465
+#: bin/skaynex:468
 #, c-format
 msgid "VS Code (%s): Preferences > Color Theme > Skaynex"
 msgstr ""
 
-#: bin/skaynex:469
+#: bin/skaynex:472
 #, c-format
 msgid "VS Code not found; to add the theme later: code --install-extension %s"
 msgstr ""
 
-#: bin/skaynex:477
+#: bin/skaynex:480
 msgid "this needs PyGObject (sudo apt install python3-gi / sudo pacman -S python-gobject)"
 msgstr ""
 
-#: bin/skaynex:487
+#: bin/skaynex:490
 msgid "usage: skaynex icons [build|remove]"
 msgstr ""
 
-#: bin/skaynex:510
+#: bin/skaynex:513
 msgid "gsettings not found"
 msgstr ""
 
-#: bin/skaynex:550
+#: bin/skaynex:553
 msgid "Frost is on GNOME for now; Omarchy and Hyprland stay night."
 msgstr ""
 
-#: bin/skaynex:553
+#: bin/skaynex:556
 msgid "Skaynex follows the system: Frost when it is light, night when it is dark."
 msgstr ""
 
-#: bin/skaynex:554
+#: bin/skaynex:557
 msgid "Skaynex stays night."
 msgstr ""
 
-#: bin/skaynex:555
+#: bin/skaynex:558
 msgid "Skaynex stays Frost."
 msgstr ""
 
-#: bin/skaynex:561
+#: bin/skaynex:564
 #, c-format
 msgid "mode: %s"
 msgstr ""
 
-#: bin/skaynex:562
+#: bin/skaynex:565
 msgid "usage: skaynex mode auto|night|frost"
-msgstr ""
-
-#: bin/skaynex:594
-#, c-format
-msgid "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick"
 msgstr ""
 
 #: bin/skaynex:597
 #, c-format
+msgid "No systemd: add this to your crontab instead:  */15 * * * * %s/bin/skaynex auto tick"
+msgstr ""
+
+#: bin/skaynex:600
+#, c-format
 msgid "Skaynex follows the time of day: %s"
 msgstr ""
 
-#: bin/skaynex:604
+#: bin/skaynex:607
 msgid "Skaynex keeps the light you choose."
 msgstr ""
 
-#: bin/skaynex:608
+#: bin/skaynex:611
 #, c-format
 msgid "auto: on (%s)"
 msgstr ""
 
-#: bin/skaynex:608
+#: bin/skaynex:611
 msgid "auto: off"
 msgstr ""
 
-#: bin/skaynex:610
+#: bin/skaynex:613
 msgid "usage: skaynex auto on|off"
 msgstr ""
 
-#: bin/skaynex:639
+#: bin/skaynex:642
 msgid "Skaynex bar applied. Undo with: skaynex bar reset"
 msgstr ""
 
-#: bin/skaynex:642
+#: bin/skaynex:645
 msgid "no saved bar to restore"
 msgstr ""
 
-#: bin/skaynex:646
+#: bin/skaynex:649
 msgid "Your previous bar is back."
 msgstr ""
 
-#: bin/skaynex:648
+#: bin/skaynex:651
 msgid "usage: skaynex bar [reset]"
 msgstr ""
 
-#: bin/skaynex:655
+#: bin/skaynex:658
 msgid "Skaynex was installed from a package; update it with your package manager, then: skaynex apply"
 msgstr ""
 
-#: bin/skaynex:671
+#: bin/skaynex:674
 msgid "Skaynex is up to date."
 msgstr ""
 
-#: bin/skaynex:676
+#: bin/skaynex:679
 msgid "install Python 3 first"
 msgstr ""
 
@@ -841,7 +841,7 @@ msgstr ""
 msgid "Restoring GTK and fastfetch files"
 msgstr ""
 
-#: uninstall-gnome.sh:73
+#: uninstall-gnome.sh:75
 msgid "Skaynex removed. Close all GNOME Terminal windows and reopen apps to see your old look."
 msgstr ""
 
