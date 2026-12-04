@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skaynex — a glass desktop for Linux</title>
-<meta name="description" content="Skaynex: a glass desktop theme for Omarchy, Hyprland and GNOME. Night and Frost, any colour, endless wallpapers, glass icons, 28 languages.">
+<meta name="description" content="Skaynex: a glass desktop theme for Omarchy, Hyprland and GNOME. Night and Frost, any colour, 100+ styles for the bar, dock, menus, quick settings, Files and terminal, endless wallpapers, glass icons, 28 languages.">
 <meta property="og:title" content="Skaynex — a glass desktop for Linux">
 <meta property="og:description" content="Night and Frost glass for Omarchy, Hyprland and GNOME. Any colour, endless wallpapers, glass icons.">
 <meta property="og:image" content="hero.png">
@@ -60,7 +60,7 @@ a{color:inherit}
 .btn:hover{transform:translateY(-1px);border-color:rgba(var(--accent-rgb),.5)}
 .btn.primary{background:var(--accent);border-color:transparent;color:#0b0c10;box-shadow:0 8px 26px rgba(var(--accent-rgb),.35)}
 .btn svg{width:18px;height:18px}
-@media(max-width:860px){.bar nav{display:none}.bar .btn{margin-left:auto}}
+@media(max-width:1060px){.bar nav{display:none}.bar .btn{margin-left:auto}}
 
 /* ---------- layout ---------- */
 .wrap{width:min(1240px,calc(100% - 32px));margin:0 auto}
@@ -113,7 +113,7 @@ p{margin:0;color:var(--sub)}
 .install{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:900px){.install{grid-template-columns:1fr}}
 .tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:var(--glass);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto}
-.tabs button{min-height:36px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:var(--sub);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.tabs button{flex:none;min-height:36px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:var(--sub);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
 .tabs button[aria-selected="true"]{background:rgba(var(--accent-rgb),.16);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.35)}
 .term{margin-top:14px;border-radius:18px;background:var(--glass-strong);border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
 .term .top{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -146,7 +146,7 @@ pre .p{color:var(--accent);user-select:none}
 #show.fade{opacity:.25}
 
 /* ---------- features ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:36px}
 .card{position:relative;padding:24px;border-radius:20px;background:var(--glass);border:1px solid var(--line);overflow:hidden;transition:border-color .3s,transform .3s var(--ease)}
 .card:hover{border-color:rgba(var(--accent-rgb),.35);transform:translateY(-2px)}
 .card::before{content:"";position:absolute;inset:-1px -1px auto;height:110px;background:radial-gradient(260px 90px at 20% 0,rgba(var(--accent-rgb),.12),transparent);pointer-events:none}
@@ -165,6 +165,34 @@ pre .p{color:var(--accent);user-select:none}
 @media(max-width:640px){.pair{grid-template-columns:1fr}}
 .strip{margin-top:14px}
 .strip img{background:#0d0f15}
+
+/* ---------- styles gallery ---------- */
+.styles .tabs{margin-top:30px}
+.style-pane{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,36px);align-items:start;margin-top:16px}
+@media(max-width:900px){.style-pane{grid-template-columns:1fr}}
+.style-pane[hidden]{display:none}
+.style-pane h3{font-size:22px}
+.style-pane h3 b{color:var(--accent);transition:color .6s}
+.style-pane p{margin-top:10px;font-size:15px}
+.style-pane .chips{margin-top:16px}
+.style-pane .chips span{font-size:12px;padding:4px 10px}
+.style-pane code.cmd{display:block;margin-top:18px;padding:10px 14px;border-radius:12px;background:var(--glass-strong);border:1px solid var(--line);font:500 13px var(--mono);color:var(--ink)}
+.picker{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.picker p{font-size:14px}
+
+/* ---------- wallpaper downloads ---------- */
+.walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:32px}
+.wall{margin:0;padding:8px;border-radius:20px;background:var(--glass);border:1px solid var(--line);transition:border-color .3s}
+.wall:hover{border-color:rgba(var(--accent-rgb),.35)}
+.wall .shots{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--deep)}
+.wall .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease)}
+.wall .shots .day{opacity:0}
+.wall:hover .shots .day,.wall:focus-within .shots .day{opacity:1}
+.wall figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 6px 4px}
+.wall figcaption span{font:500 12px var(--mono);color:var(--dim)}
+.wall .get{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0 0}
+.wall .get .btn{justify-content:center;min-height:38px;padding:0 10px;font-size:13px}
+.wall .get small{font:500 11px var(--mono);color:var(--dim)}
 
 /* ---------- platforms ---------- */
 .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
@@ -211,7 +239,7 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
     Skaynex
   </a>
   <nav aria-label="Sections">
-    <a href="#install">Install</a><a href="#lights">Lights</a><a href="#features">Features</a><a href="#wallpapers">Wallpapers</a><a href="#platforms">Platforms</a><a href="#commands">Commands</a>
+    <a href="#install">Install</a><a href="#lights">Lights</a><a href="#features">Features</a><a href="#styles">Styles</a><a href="#wallpapers">Wallpapers</a><a href="#downloads">Downloads</a><a href="#platforms">Platforms</a><a href="#commands">Commands</a>
   </nav>
   <a class="btn" href="https://github.com/zerotracedev/omarchy-skaynex-theme">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
@@ -222,7 +250,7 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
 <main id="top">
   <!-- ===================== hero ===================== -->
   <section class="hero wrap">
-    <div class="tag"><b>New</b> Night and Frost follow your desktop's light and dark</div>
+    <div class="tag"><b>New</b> 100+ styles: bar, dock, menus, quick settings, Files, prompt</div>
     <h1>A glass desktop<br><span class="lit">for Linux.</span></h1>
     <p class="lead">Windows, bar, menus, launcher and notifications become <strong>frosted panes over a night sky</strong> — or over a bright winter morning. One design, any light.</p>
     <div class="cta">
@@ -232,6 +260,7 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
     <div class="stats">
       <div><b>3</b><span>desktops</span></div>
       <div><b>∞</b><span>colours and wallpapers</span></div>
+      <div><b>107</b><span>styles to mix</span></div>
       <div><b>369</b><span>icons per light</span></div>
       <div><b>28</b><span>translations</span></div>
     </div>
@@ -318,9 +347,65 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div><h3>Glass windows and shell</h3><p>Frosted panes with a lit rim and soft shadows: windows, bar, menus, launcher, notifications and lock screen.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><h3>Night and Frost</h3><p>A dark and a light twin of every light, switching with your desktop, by the clock, or fixed.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div><h3>Glass icons</h3><p>369 icons per light, simplified drawings for small sizes, and your own apps placed on Skaynex tiles.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7 17 2-7 7-2z"/></svg></div><h3>Cursors and sounds</h3><p>A full cursor set in your light and a sound theme of struck glass.</p></div>
-      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg></div><h3>Terminal and editors</h3><p>See-through terminals, a matching prompt, and themes for VS Code, Neovim and btop.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7 17 2-7 7-2z"/></svg></div><h3>Cursors and sounds</h3><p>Seven cursor sets in your light, at any size, and a sound theme of struck glass.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg></div><h3>Terminal and editors</h3><p>See-through terminals, 18 matching prompts, and themes for VS Code, Neovim and btop.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><h3>Settings three ways</h3><p>A settings window, one command, or a plain config file. Glass, motion, gaps and corners are words, not sliders.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="2.5"/><rect x="6" y="16" width="12" height="5" rx="2.5"/><path d="M12 8v8"/></svg></div><h3>Mix every part</h3><p>20 top bars, 20 docks and 20 right-click menus, each chosen on its own. Floating islands, neon, aurora gradients, strips, bottom bars.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="3"/><rect x="13" y="3" width="8" height="8" rx="3"/><rect x="3" y="13" width="18" height="8" rx="3"/></svg></div><h3>Quick settings and Files</h3><p>14 quick settings panels, from iOS-style tiles to neon outlines, and 8 Files styles including an Apple one with traffic lights.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 4 4-4 4"/><path d="M12 16h7"/><rect x="2" y="3" width="20" height="18" rx="3"/></svg></div><h3>18 prompts</h3><p>Capsules, powerline, frames, lambda, hacker, retro and more: each a full prompt in your light, with greeting, logo, font and cursor options.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== styles ===================== -->
+  <section class="wrap styles" id="styles">
+    <div class="head reveal">
+      <span class="eyebrow">Styles</span>
+      <h2>Your desktop, part by part.</h2>
+      <p>Every part has its own list of styles, and every style is drawn for both night and Frost. Choose one with a word; the rest of the desktop stays as it is.</p>
+    </div>
+    <div class="reveal">
+      <div class="tabs" role="tablist" aria-label="Part" id="styleTabs">
+        <button role="tab" aria-selected="true" aria-controls="s-bar" id="sb-bar">Top bar · 20</button>
+        <button role="tab" aria-selected="false" aria-controls="s-dock" id="sb-dock" tabindex="-1">Dock · 20</button>
+        <button role="tab" aria-selected="false" aria-controls="s-menu" id="sb-menu" tabindex="-1">Right-click · 20</button>
+        <button role="tab" aria-selected="false" aria-controls="s-quick" id="sb-quick" tabindex="-1">Quick settings · 14</button>
+        <button role="tab" aria-selected="false" aria-controls="s-files" id="sb-files" tabindex="-1">Files · 8</button>
+        <button role="tab" aria-selected="false" aria-controls="s-term" id="sb-term" tabindex="-1">Prompt · 18</button>
+        <button role="tab" aria-selected="false" aria-controls="s-cursor" id="sb-cursor" tabindex="-1">Cursors · 7</button>
+      </div>
+      <div class="style-pane" role="tabpanel" id="s-bar" aria-labelledby="sb-bar">
+        <div class="frame"><img class="zoom" src="style-bar.jpg" alt="Top bar styles" loading="lazy"></div>
+        <div><h3><b>20</b> top bars</h3><p>Every top bar keeps real rounded corners: glass, thick or thin, tall, sharp, neon, islands, aurora gradients, retro, a strip, a line, a ghost, candy colours, or down at the bottom of the screen.</p><div class="chips"><span>glass</span><span>glass-thick</span><span>thin</span><span>tall</span><span>sharp</span><span>neon</span><span>neon-islands</span><span>pill</span><span>outline-islands</span><span>aurora</span><span>aurora-vertical</span><span>islands</span><span>three-islands</span><span>retro</span><span>strip</span><span>line</span><span>ghost</span><span>candy</span><span>bottom</span><span>bottom-strip</span></div><code class="cmd">skaynex bar aurora-vertical</code></div>
+      </div>
+      <div class="style-pane" role="tabpanel" id="s-dock" aria-labelledby="sb-dock" hidden>
+        <div class="frame"><img class="zoom" src="style-dock.jpg" alt="Dock styles" loading="lazy"></div>
+        <div><h3><b>20</b> docks</h3><p>Glass, pill, square, neon, outline, ghost, mini or giant, fixed, a strip, on the left, right or top, segmented, metro, a box or only a shadow. A side dock keeps its own space, and a top dock moves the bar down.</p><div class="chips"><span>glass</span><span>pill</span><span>square</span><span>neon</span><span>outline</span><span>ghost</span><span>mini</span><span>giant</span><span>fixed</span><span>strip</span><span>left</span><span>left-strip</span><span>right</span><span>right-strip</span><span>top</span><span>line</span><span>segment</span><span>metro</span><span>box</span><span>shadow</span></div><code class="cmd">skaynex dock glass</code></div>
+      </div>
+      <div class="style-pane" role="tabpanel" id="s-menu" aria-labelledby="sb-menu" hidden>
+        <div class="frame"><img class="zoom" src="style-menu.jpg" alt="Right-click styles" loading="lazy"></div>
+        <div><h3><b>20</b> right-click menus</h3><p>For the desktop and every GTK app: glass, neon, pills, aurora, retro, cards, ghost, roomy, compact, paper, underline, filled, outline, bubble, sharp, double, glow, frosted, muted and terminal.</p><div class="chips"><span>glass</span><span>neon</span><span>pill</span><span>aurora</span><span>retro</span><span>card</span><span>ghost</span><span>roomy</span><span>compact</span><span>paper</span><span>underline</span><span>filled</span><span>outline</span><span>bubble</span><span>sharp</span><span>double</span><span>glow</span><span>frosted</span><span>muted</span><span>terminal</span></div><code class="cmd">skaynex menu aurora</code></div>
+      </div>
+      <div class="style-pane" role="tabpanel" id="s-quick" aria-labelledby="sb-quick" hidden>
+        <div class="frame"><img class="zoom" src="style-quick.jpg" alt="Quick settings styles" loading="lazy"></div>
+        <div><h3><b>14</b> quick settings panels</h3><p>Glass, pill, square, card, neon, outline, aurora, iOS, Material, minimal, filled, compact, large and underline, all coloured by your light.</p><div class="chips"><span>glass</span><span>pill</span><span>square</span><span>card</span><span>neon</span><span>outline</span><span>aurora</span><span>ios</span><span>material</span><span>minimal</span><span>filled</span><span>compact</span><span>large</span><span>underline</span></div><code class="cmd">skaynex shell ios</code></div>
+      </div>
+      <div class="style-pane" role="tabpanel" id="s-files" aria-labelledby="sb-files" hidden>
+        <div class="frame"><img class="zoom" src="style-files.jpg" alt="Files styles" loading="lazy"></div>
+        <div><h3><b>8</b> Files styles</h3><p>For Files and every GTK 4 app. The Apple style puts traffic lights on the left; the others tint the sidebar, float it as an island, glow in neon, or change the room between rows.</p><div class="chips"><span>mac</span><span>glass</span><span>card</span><span>island</span><span>neon</span><span>minimal</span><span>compact</span><span>roomy</span></div><code class="cmd">skaynex files mac</code></div>
+      </div>
+      <div class="style-pane" role="tabpanel" id="s-term" aria-labelledby="sb-term" hidden>
+        <div class="frame"><img class="zoom" src="style-term.jpg" alt="Prompt styles" loading="lazy"></div>
+        <div><h3><b>18</b> prompts</h3><p>Real Starship prompts in your light, plus a greeting you can turn off, a logo, font, cursor, spacing and opacity.</p><div class="chips"><span>skaynex</span><span>capsule</span><span>powerline</span><span>frame</span><span>pure</span><span>minimal</span><span>lambda</span><span>neon</span><span>hacker</span><span>retro</span><span>ghost</span><span>arrow</span><span>island</span><span>two-line</span><span>dot</span><span>developer</span><span>clock</span><span>thin</span></div><code class="cmd">skaynex term prompt powerline</code></div>
+      </div>
+      <div class="style-pane" role="tabpanel" id="s-cursor" aria-labelledby="sb-cursor" hidden>
+        <div class="frame"><img class="zoom" src="style-cursor.jpg" alt="Cursors styles" loading="lazy"></div>
+        <div><h3><b>7</b> cursor sets</h3><p>Full cursor sets with every shape, at any size: 24, 32, 48 or 64 px.</p><div class="chips"><span>glass</span><span>night</span><span>neon</span><span>aurora</span><span>ice</span><span>emerald</span><span>violet</span></div><code class="cmd">skaynex cursor ice 32</code></div>
+      </div>
+      <div class="picker">
+        <a class="btn primary" href="preview.html">Open the live style picker</a>
+        <a class="btn" href="preview-frost.html">The same in Frost</a>
+        <p>Click any card to build the command that sets your choice.</p>
+      </div>
     </div>
   </section>
 
@@ -330,13 +415,108 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
       <div class="head reveal">
         <span class="eyebrow">Wallpapers</span>
         <h2>Wallpapers without limit.</h2>
-        <p>Horizon, Aurora, Drift and Refraction, painted in your light at any size. Every new one is a variation nobody has seen — and on Omarchy, they move.</p>
-        <div class="chips"><span>skaynex wallpaper new</span><span>night + frost</span><span>any size</span></div>
+        <p>Horizon, Aurora, Drift and Refraction, plus a gallery of twelve scenes — dunes, mountains, sea, nebula, mesh, contours, glass, city, bokeh, rings, facets and silk. Each comes as a night and a Frost pair, and GNOME shows the right one for the hour.</p>
+        <div class="chips"><span>skaynex wallpaper new</span><span>skaynex bg next</span><span>skaynex bg gallery</span><span>night + frost pairs</span></div>
       </div>
       <div class="reveal">
         <div class="frame"><img class="zoom" src="wallpapers.png" alt="Four night scenes in four lights" loading="lazy" width="2320" height="1476"></div>
         <div class="frame strip"><img class="zoom" src="frost-wallpapers.png" alt="The same scenes in Frost" loading="lazy" width="1980" height="1140"></div>
+        <div class="frame strip"><img class="zoom" src="gallery.jpg" alt="Twelve gallery scenes at night" loading="lazy" width="2696" height="520"></div>
+        <div class="frame strip"><img class="zoom" src="frost-gallery.jpg" alt="The twelve gallery scenes in Frost" loading="lazy" width="2696" height="520"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== wallpaper downloads ===================== -->
+  <section class="wrap" id="downloads">
+    <div class="head reveal">
+      <span class="eyebrow">Downloads</span>
+      <h2>Take the wallpapers with you.</h2>
+      <p>Sixteen scenes in 4K (3840 × 2160), each as a night and a Frost pair, free under the project's MIT licence. Hover a scene to see its Frost twin. On Skaynex, <code>skaynex wallpaper new</code> paints more in any colour.</p>
+    </div>
+    <div class="walls">
+      <!-- downloads:start -->
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/horizon-night.jpg" alt="Horizon at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/horizon-frost.jpg" alt="Horizon in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Horizon</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-horizon-night-4k.jpg" download>Night <small>0.8 MB</small></a><a class="btn" href="wallpapers/skaynex-horizon-frost-4k.jpg" download>Frost <small>0.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/aurora-night.jpg" alt="Aurora at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/aurora-frost.jpg" alt="Aurora in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Aurora</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-aurora-night-4k.jpg" download>Night <small>0.8 MB</small></a><a class="btn" href="wallpapers/skaynex-aurora-frost-4k.jpg" download>Frost <small>0.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/drift-night.jpg" alt="Drift at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/drift-frost.jpg" alt="Drift in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Drift</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-drift-night-4k.jpg" download>Night <small>0.8 MB</small></a><a class="btn" href="wallpapers/skaynex-drift-frost-4k.jpg" download>Frost <small>0.6 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/refraction-night.jpg" alt="Refraction at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/refraction-frost.jpg" alt="Refraction in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Refraction</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-refraction-night-4k.jpg" download>Night <small>0.8 MB</small></a><a class="btn" href="wallpapers/skaynex-refraction-frost-4k.jpg" download>Frost <small>0.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/dunes-night.jpg" alt="Dunes at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/dunes-frost.jpg" alt="Dunes in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Dunes</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-dunes-night-4k.jpg" download>Night <small>1.9 MB</small></a><a class="btn" href="wallpapers/skaynex-dunes-frost-4k.jpg" download>Frost <small>1.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/mountains-night.jpg" alt="Mountains at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/mountains-frost.jpg" alt="Mountains in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Mountains</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-mountains-night-4k.jpg" download>Night <small>1.9 MB</small></a><a class="btn" href="wallpapers/skaynex-mountains-frost-4k.jpg" download>Frost <small>1.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/sea-night.jpg" alt="Sea at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/sea-frost.jpg" alt="Sea in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Sea</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-sea-night-4k.jpg" download>Night <small>2.1 MB</small></a><a class="btn" href="wallpapers/skaynex-sea-frost-4k.jpg" download>Frost <small>1.6 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/nebula-night.jpg" alt="Nebula at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/nebula-frost.jpg" alt="Nebula in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Nebula</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-nebula-night-4k.jpg" download>Night <small>2.2 MB</small></a><a class="btn" href="wallpapers/skaynex-nebula-frost-4k.jpg" download>Frost <small>1.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/mesh-night.jpg" alt="Mesh at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/mesh-frost.jpg" alt="Mesh in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Mesh</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-mesh-night-4k.jpg" download>Night <small>2.0 MB</small></a><a class="btn" href="wallpapers/skaynex-mesh-frost-4k.jpg" download>Frost <small>1.4 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/contours-night.jpg" alt="Contours at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/contours-frost.jpg" alt="Contours in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Contours</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-contours-night-4k.jpg" download>Night <small>2.2 MB</small></a><a class="btn" href="wallpapers/skaynex-contours-frost-4k.jpg" download>Frost <small>1.6 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/glass-night.jpg" alt="Glass at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/glass-frost.jpg" alt="Glass in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Glass</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-glass-night-4k.jpg" download>Night <small>2.0 MB</small></a><a class="btn" href="wallpapers/skaynex-glass-frost-4k.jpg" download>Frost <small>1.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/city-night.jpg" alt="City at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/city-frost.jpg" alt="City in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>City</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-city-night-4k.jpg" download>Night <small>1.9 MB</small></a><a class="btn" href="wallpapers/skaynex-city-frost-4k.jpg" download>Frost <small>1.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/bokeh-night.jpg" alt="Bokeh at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/bokeh-frost.jpg" alt="Bokeh in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Bokeh</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-bokeh-night-4k.jpg" download>Night <small>2.0 MB</small></a><a class="btn" href="wallpapers/skaynex-bokeh-frost-4k.jpg" download>Frost <small>1.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/rings-night.jpg" alt="Rings at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/rings-frost.jpg" alt="Rings in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Rings</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-rings-night-4k.jpg" download>Night <small>2.1 MB</small></a><a class="btn" href="wallpapers/skaynex-rings-frost-4k.jpg" download>Frost <small>1.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/facets-night.jpg" alt="Facets at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/facets-frost.jpg" alt="Facets in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Facets</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-facets-night-4k.jpg" download>Night <small>2.0 MB</small></a><a class="btn" href="wallpapers/skaynex-facets-frost-4k.jpg" download>Frost <small>1.5 MB</small></a></div>
+      </figure>
+      <figure class="wall reveal">
+        <div class="shots"><img src="wallpapers/previews/silk-night.jpg" alt="Silk at night" loading="lazy" width="720" height="405"><img class="day" src="wallpapers/previews/silk-frost.jpg" alt="Silk in Frost" loading="lazy" width="720" height="405"></div>
+        <figcaption><b>Silk</b><span>3840 × 2160</span></figcaption>
+        <div class="get"><a class="btn" href="wallpapers/skaynex-silk-night-4k.jpg" download>Night <small>2.2 MB</small></a><a class="btn" href="wallpapers/skaynex-silk-frost-4k.jpg" download>Frost <small>1.6 MB</small></a></div>
+      </figure>
+      <!-- downloads:end -->
     </div>
   </section>
 
@@ -379,7 +559,7 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
       <div class="platform reveal"><div class="top"><h3>Hyprland</h3><small>0.55+ · any distro</small></div>
         <ul><li>Arch, CachyOS, Fedora, openSUSE, NixOS, Ubuntu</li><li>Glass Waybar, Rofi, mako and hyprlock</li><li>One guarded line in your <code>hyprland.lua</code></li></ul></div>
       <div class="platform reveal"><div class="top"><h3>GNOME</h3><small>45+</small></div>
-        <ul><li>Night and Frost follow GNOME's light/dark switch</li><li>Glass top bar, dock and every shell menu</li><li>GTK apps, icons, cursors, sounds, glass terminal</li></ul></div>
+        <ul><li>Night and Frost follow GNOME's light/dark switch</li><li>20 top bars, 20 docks, 20 right-click menus</li><li>14 quick settings panels, 8 Files styles</li><li>GTK apps, icons, cursors, sounds, 18 prompts</li></ul></div>
     </div>
   </section>
 
@@ -405,6 +585,14 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
 <span class="p">❯ </span>skaynex mode auto           <span class="c"># night, frost, or follow the desktop</span>
 <span class="p">❯ </span>skaynex set glass strong    <span class="c"># glass · motion · gaps · corners</span>
 <span class="p">❯ </span>skaynex wallpaper new       <span class="c"># a wallpaper nobody has seen</span>
+<span class="p">❯ </span>skaynex bar aurora-vertical <span class="c"># 20 top bars · skaynex bar list</span>
+<span class="p">❯ </span>skaynex dock glass          <span class="c"># 20 docks</span>
+<span class="p">❯ </span>skaynex menu aurora         <span class="c"># 20 right-click menus</span>
+<span class="p">❯ </span>skaynex shell ios           <span class="c"># 14 quick settings panels</span>
+<span class="p">❯ </span>skaynex files mac           <span class="c"># 8 Files styles, Apple included</span>
+<span class="p">❯ </span>skaynex term prompt neon    <span class="c"># 18 prompts, greeting on|off</span>
+<span class="p">❯ </span>skaynex cursor ice          <span class="c"># 7 cursor sets</span>
+<span class="p">❯ </span>skaynex bg next             <span class="c"># next night + Frost wallpaper pair</span>
 <span class="p">❯ </span>skaynex editors             <span class="c"># VS Code, Neovim, btop</span>
 <span class="p">❯ </span>skaynex app                 <span class="c"># Skaynex Settings</span>
 <span class="p">❯ </span>skaynex doctor              <span class="c"># what is missing, and how to install it</span></pre>
@@ -471,24 +659,27 @@ dialog button{position:fixed;top:18px;right:18px;width:44px;height:44px;border-r
   stage.querySelector("input").addEventListener("input", e => stage.style.setProperty("--cut", e.target.value + "%"));
 
   // Install tabs.
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  const select = tab => {
-    for (const t of tabs) {
-      const on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    }
-  };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(tab));
-    tab.addEventListener("keydown", e => {
-      const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!step) return;
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      select(next); next.focus();
+  // Tabs: the install tabs and the styles tabs, each list on its own.
+  for (const list of document.querySelectorAll('[role="tablist"]')) {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const select = tab => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", e => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        select(next); next.focus();
+      });
     });
-  });
+  }
 
   // Copy buttons copy the commands only, without prompts or comments.
   for (const button of document.querySelectorAll("[data-copy]")) {

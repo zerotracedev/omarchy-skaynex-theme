@@ -168,6 +168,39 @@ themes in all ten lights.
 ![Skaynex icons](docs/icons.png)
 ![Skaynex cursors](docs/cursors.png)
 
+## Styles *(GNOME)*
+
+Every part of the desktop has its own list of styles, drawn for both night and
+Frost and coloured by your light. Pick each part on its own; the rest stays as
+it is. See them all side by side in the
+[style preview](https://zerotracedev.github.io/omarchy-skaynex-theme/preview.html)
+([Frost](https://zerotracedev.github.io/omarchy-skaynex-theme/preview-frost.html)),
+where clicking cards builds the command for you.
+
+| Part | Styles | Command |
+|---|---|---|
+| Top bar | 20 · glass, glass-thick, thin, tall, sharp, neon, neon-islands, pill, outline-islands, aurora, aurora-vertical, islands, three-islands, retro, strip, line, ghost, candy, bottom, bottom-strip | `skaynex bar <style>` |
+| Dock | 20 · glass, pill, square, neon, outline, ghost, mini, giant, fixed, strip, left, left-strip, right, right-strip, top, line, segment, metro, box, shadow | `skaynex dock <style>` |
+| Right-click menu | 20 · glass, neon, pill, aurora, retro, card, ghost, roomy, compact, paper, underline, filled, outline, bubble, sharp, double, glow, frosted, muted, terminal | `skaynex menu <style>` |
+| Quick settings | 14 · glass, pill, square, card, neon, outline, aurora, ios, material, minimal, filled, compact, large, underline | `skaynex shell <style>` |
+| Files and GTK 4 apps | 8 · mac, glass, card, island, neon, minimal, compact, roomy | `skaynex files <style>` |
+| Prompt | 18 · skaynex, capsule, powerline, frame, pure, minimal, lambda, neon, hacker, retro, ghost, arrow, island, two-line, dot, developer, clock, thin | `skaynex term prompt <style>` |
+| Cursors | 7 · glass, night, neon, aurora, ice, emerald, violet | `skaynex cursor <style> [size]` |
+| Ready-made sets | 8 · glass, neon, pill, aurora, retro, islands, ghost, bottom | `skaynex look <set>` |
+
+Every command also takes `list`, `next` and `current`. A bottom bar sends the
+dock to the top and a top dock sends the bar down, so the two never overlap.
+
+![Top bar styles](docs/style-bar.jpg)
+
+### Wallpapers to download
+
+Sixteen scenes in 4K, each as a night and a Frost pair, are on the
+[project page](https://zerotracedev.github.io/omarchy-skaynex-theme/#downloads)
+and in [`docs/wallpapers/`](docs/wallpapers/). On GNOME, `skaynex bg next`
+steps through the pairs and `skaynex bg gallery` renders the twelve gallery
+scenes in your own light.
+
 ## Settings
 
 Open **Skaynex Settings** from your launcher, or run `skaynex app`:
@@ -212,6 +245,13 @@ skaynex accent next              # cycle the shipped lights
 skaynex mode auto|night|frost    # GNOME: Frost by day, night after dark
 skaynex set <key> <value>        # glass · motion · gaps · corners
 skaynex wallpaper new [scene]    # a new variation (--size 5120x1440 for any size)
+skaynex bg next|<n>|gallery      # GNOME: night + Frost wallpaper pairs
+skaynex look <set>               # GNOME: bar, dock and menu together
+skaynex bar|dock|menu <style>    # GNOME: one part at a time (list · next · current)
+skaynex shell <style>            # GNOME: quick settings panel
+skaynex files <style>            # GNOME: Files and GTK 4 apps
+skaynex term prompt <style>      # the prompt · term greeting on|off · term logo <style>
+skaynex cursor <style> [size]    # cursor set and size
 skaynex auto on|off              # change light with the time of day
 skaynex icons                    # put newly installed apps on Skaynex tiles
 skaynex editors                  # VS Code, Neovim and btop themes
