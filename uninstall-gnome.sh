@@ -61,9 +61,11 @@ done
 # The app tiles and the launcher entries pointing at them.
 "$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)/bin/skaynex" icons remove >/dev/null 2>&1 || true
 [[ -L $HOME/.local/share/sounds/Skaynex ]] && rm -f "$HOME/.local/share/sounds/Skaynex"
-for link in "$HOME"/.local/share/icons/Skaynex "$HOME"/.local/share/icons/Skaynex-*; do
+for link in "$HOME"/.local/share/icons/Skaynex "$HOME"/.local/share/icons/Skaynex-* "$HOME"/.icons/Skaynex "$HOME"/.icons/Skaynex-*; do
   [[ -L $link && $(readlink "$link") == *skaynex* ]] && rm -f "$link"
 done
+# The default cursor skaynex cursor chose.
+[[ -f $HOME/.icons/default/index.theme ]] && grep -q '^Inherits=Skaynex' "$HOME/.icons/default/index.theme" && rm -f "$HOME/.icons/default/index.theme"
 [[ -L $BIN_PATH && $(readlink "$BIN_PATH") == *skaynex* ]] && rm -f "$BIN_PATH"
 rm -rf "$BACKUP"
 rm -rf "$HOME/.local/share/skaynex/themes"

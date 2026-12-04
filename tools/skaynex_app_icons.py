@@ -166,7 +166,9 @@ def installed_lights() -> list[str]:
     lights = []
     for path in sorted(ICONS.glob("Skaynex-*")):
         name = path.name.removeprefix("Skaynex-")
-        if not name.endswith("-Apps") and (path / "index.theme").exists():
+        index = path / "index.theme"
+        # Cursor themes share the Skaynex- prefix but have no icon directories.
+        if not name.endswith(("-Apps", "-Cursors")) and index.exists() and "Directories=" in index.read_text(errors="ignore"):
             lights.append(name)
     return lights
 

@@ -260,7 +260,7 @@ install_icons() {
     link_icons "$REPO_DIR/icons/Skaynex-${key^}"
     [[ -d $REPO_DIR/icons/Skaynex-${key^}-Frost ]] && link_icons "$REPO_DIR/icons/Skaynex-${key^}-Frost"
   done
-  link_icons "$REPO_DIR/cursors/Skaynex"
+  local cur; for cur in "$REPO_DIR"/cursors/Skaynex*; do link_icons "$cur"; done
   mkdir -p "$HOME/.local/share/sounds"
   ln -sfn "$REPO_DIR/sounds/Skaynex" "$HOME/.local/share/sounds/Skaynex"
 }
@@ -273,10 +273,12 @@ link_configs() {
   mkdir -p "$HOME/.config/gtk-4.0" "$HOME/.config/gtk-3.0" "$HOME/.config/fastfetch"
   # Leftovers of GTK 4 themes would override Skaynex in dark mode (they are in the backup).
   rm -rf "$HOME/.config/gtk-4.0/gtk-dark.css" "$HOME/.config/gtk-4.0/assets"
-  ln -sfn "$THEMES_DIR/current/gnome-gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+  rm -f "$HOME/.config/gtk-4.0/gtk.css"   # a file, not a link: it imports the theme and the Files style
+  printf '@import url("file://%s/current/gnome-gtk.css");\n@import url("file://%s/files.css");\n' \
+    "$THEMES_DIR" "$THEMES_DIR" >"$HOME/.config/gtk-4.0/gtk.css"
   rm -f "$HOME/.config/gtk-3.0/gtk.css"
-  printf '@import url("file://%s/current/gnome-gtk.css");\n@import url("file://%s/current/gnome-terminal.css");\n' \
-    "$THEMES_DIR" "$THEMES_DIR" >"$HOME/.config/gtk-3.0/gtk.css"
+  printf '@import url("file://%s/current/gnome-gtk.css");\n@import url("file://%s/current/gnome-terminal.css");\n@import url("file://%s/look.css");\n' \
+    "$THEMES_DIR" "$THEMES_DIR" "$THEMES_DIR" >"$HOME/.config/gtk-3.0/gtk.css"
   ln -sfn "$THEMES_DIR/current/fastfetch.jsonc" "$HOME/.config/fastfetch/config.jsonc"
   install -m 755 "$REPO_DIR/gnome/switch.sh" "$THEMES_DIR/switch.sh"
   "$REPO_DIR/bin/skaynex" install-app-entry
@@ -312,7 +314,11 @@ setup_glass() {
     fi
     dconf write "$apps/blur" true
     dconf write "$apps/opacity" 255
-    dconf write /org/gnome/shell/extensions/blur-my-shell/panel/blur true
+    # No panel blur: Blur my Shell draws it as a square behind the bar, which
+    # hides the rounded corners Open Bar gives every bar style.
+    dconf write /org/gnome/shell/extensions/blur-my-shell/panel/blur false
+    # Menus stay blurred, but Blur my Shell must not restyle the quick settings tiles.
+    dconf write /org/gnome/shell/extensions/blur-my-shell/popup/preserve-shell-theme true
     # The dock: real blur behind it (its pipeline must have an effect in it).
     dconf write /org/gnome/shell/extensions/blur-my-shell/dash-to-dock/blur true
     dconf write /org/gnome/shell/extensions/blur-my-shell/dash-to-dock/pipeline "'pipeline_default'"
@@ -320,6 +326,7 @@ setup_glass() {
   fi
 
   setup_menus
+  setup_dock
   # Top bar glass: a floating pane over the panel blur.
   [[ $set_bar == true ]] && extension_installed openbar@neuromorph || return 0
   say "Shaping the top bar into a floating pane of glass"
@@ -377,6 +384,31 @@ menu-radius 14.0
 notif-radius 14.0
 qtoggle-radius 12.0
 MENUS
+}
+
+# The dock: a floating pane at the bottom, centred and only as wide as its
+# icons, out of the way until wanted. switch.sh paints it (Open Bar glass and
+# running dots in the accent); this sets its shape and turns it on.
+setup_dock() {
+  local dock=/org/gnome/shell/extensions/dash-to-dock key value ext
+  for ext in ubuntu-dock@ubuntu.com dash-to-dock@micxgx.gmail.com; do
+    extension_installed "$ext" || continue
+    while read -r key value; do
+      dconf write "$dock/$key" "$value"
+    done <<'DOCK'
+dock-position 'BOTTOM'
+extend-height false
+dock-fixed false
+intellihide true
+autohide true
+dash-max-icon-size 44
+show-mounts false
+show-trash false
+show-apps-at-top false
+DOCK
+    gnome-extensions enable "$ext" 2>/dev/null || true
+    return 0
+  done
 }
 
 main() {

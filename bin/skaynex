@@ -22,12 +22,26 @@
 #   skaynex icons                    put every installed app on a Skaynex tile (after installing apps)
 #   skaynex auto on | off            change light with the time of day (schedule in the config)
 #   skaynex bar | bar reset          Omarchy: glass bar preset, or your bar back
+#   skaynex look <set>               GNOME: a ready-made bar + dock + menu (list, next)
+#   skaynex bar|dock|menu <style>    GNOME: one part at a time, 20 styles each (list, next, current)
+#   skaynex shell <style>            GNOME: the quick settings panel, 14 styles
+#   skaynex files <style>            GNOME: Files and GTK 4 apps, 8 styles (mac, glass, card…)
+#   skaynex term prompt <style>      the prompt, 18 styles; term greeting on|off; term logo <style>
+#   skaynex cursor <style> [size]    cursor set: glass, night, neon, aurora, ice, emerald, violet
+#   skaynex bg list|next|<n>|gallery GNOME: night + Frost wallpaper pairs
 #   skaynex update                   pull the latest Skaynex and re-apply it
 #   skaynex doctor                   what this system still needs, with the install command
 #   skaynex setup                    install for the desktop you are running (Omarchy, Hyprland, GNOME)
 #   skaynex help                     this text
 
 set -euo pipefail
+
+# Run from a snap (VS Code's terminal), gsettings sees the snap's old schemas
+# and GIO modules: keys such as picture-uri-dark vanish and writes go nowhere.
+if [[ ${GSETTINGS_SCHEMA_DIR:-}${GIO_MODULE_DIR:-} == */snap/* ]]; then
+  unset GSETTINGS_SCHEMA_DIR GIO_MODULE_DIR GTK_PATH GTK_EXE_PREFIX GTK_IM_MODULE_FILE
+  export XDG_DATA_DIRS=/usr/local/share:/usr/share/ubuntu:/usr/share/gnome:/usr/share
+fi
 
 ACCENTS=(crimson ice emerald violet)
 NAMED_LIGHTS=(amber rose ocean lime coral mono)
@@ -57,7 +71,7 @@ fail() { printf 'skaynex: %s\n' "$(tr_ "$@")" >&2; exit 1; }
 # The help text is the comment block at the top of this file (translated as one text).
 usage() {
   local text
-  text=$(sed -n '2,29p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//')
+  text=$(sed -n '2,/^$/p' "$(readlink -f "${BASH_SOURCE[0]}")" | sed 's/^# \{0,1\}//')
   t_ "$text"
   printf '\n'
 }
@@ -661,7 +675,17 @@ case ${1:-status} in
   setup) shift; exec "$REPO_DIR/setup.sh" "$@" ;;
   doctor) command -v python3 >/dev/null || fail "install Python 3 first"; exec python3 "$REPO_DIR/tools/skaynex_doctor.py" ;;
   status) cmd_status ;;
-  accent) shift; cmd_accent "${1:-}" ;;
+  accent) shift; cmd_accent "${1:-}"; "$REPO_DIR/gnome/looks.sh" reapply >/dev/null 2>&1 || true; "$REPO_DIR/gnome/cursor.sh" reapply >/dev/null 2>&1 || true; "$REPO_DIR/gnome/terminal.sh" reapply >/dev/null 2>&1 || true; "$REPO_DIR/gnome/shell.sh" reapply >/dev/null 2>&1 || true ;;
+  look) shift; exec "$REPO_DIR/gnome/looks.sh" look "${1:-list}" ;;
+  bar | dock | menu)
+    # On Omarchy, "skaynex bar" keeps its meaning: the glass Waybar preset.
+    if [[ $1 == bar && $(platform) == omarchy ]]; then shift; cmd_bar "${1:-apply}"; exit; fi
+    part=$1; shift; exec "$REPO_DIR/gnome/looks.sh" "$part" "${1:-list}" ;;
+  bg) shift; exec "$REPO_DIR/gnome/wallpapers.sh" "${1:-list}" ;;
+  term) shift; exec "$REPO_DIR/gnome/terminal.sh" "$@" ;;
+  files) shift; exec "$REPO_DIR/gnome/files.sh" "${1:-list}" ;;
+  shell) shift; exec "$REPO_DIR/gnome/shell.sh" "${1:-apply}" ;;
+  cursor) shift; exec "$REPO_DIR/gnome/cursor.sh" "$@" ;;
   list) cmd_list ;;
   wallpaper) shift; cmd_wallpaper "$@" ;;
   settings) cmd_settings ;;
@@ -676,7 +700,6 @@ case ${1:-status} in
   icons) shift; cmd_icons "${1:-build}" ;;
   auto) shift; cmd_auto "${1:-status}" ;;
   mode) shift; cmd_mode "${1:-status}" ;;
-  bar) shift; cmd_bar "${1:-apply}" ;;
   update) cmd_update ;;
   help | -h | --help) usage ;;
   *)

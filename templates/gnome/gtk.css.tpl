@@ -80,10 +80,90 @@ placessidebar row:selected {
 }
 
 popover > contents,
-popover > arrow,
-menu,
-.menu {
+popover > arrow {
   border: 1px solid @{line};
+}
+
+/*
+ * GTK 3 menus (the desktop's right-click menu, app menus): a pane of glass
+ * with a lit top rim, rounded rows, and the accent as a tint with a lit edge
+ * instead of a flat block of colour.
+ */
+menu,
+.menu,
+.context-menu {
+  background-color: alpha(@{raised}, 0.97);
+  color: @{text};
+  border: 1px solid alpha(@{text}, 0.08);
+  border-top-color: alpha(@{text}, 0.16);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: inset 0 1px alpha(@{text}, 0.05);
+}
+
+.csd menu,
+.csd .menu,
+.csd .context-menu {
+  border-radius: 14px;
+}
+
+window.popup.csd decoration,
+.csd.popup decoration {
+  border-radius: 14px;
+  box-shadow: 0 12px 32px alpha(black, 0.55), 0 0 0 1px alpha(black, 0.4);
+}
+
+menu menuitem,
+.menu menuitem,
+.context-menu menuitem {
+  min-height: 18px;
+  min-width: 180px;
+  padding: 7px 14px;
+  margin: 1px 0;
+  border-radius: 9px;
+  color: @{text};
+  text-shadow: none;
+  transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover,
+.context-menu menuitem:hover {
+  background-color: alpha(@{primary}, 0.18);
+  color: #ffffff;
+  box-shadow: inset 3px 0 @{primary};
+}
+
+menu menuitem:disabled,
+.menu menuitem:disabled {
+  color: alpha(@{text}, 0.35);
+}
+
+menu menuitem arrow,
+.menu menuitem arrow {
+  color: @{muted};
+  min-width: 14px;
+}
+
+menu menuitem:hover arrow {
+  color: @{soft};
+}
+
+menu menuitem accelerator {
+  color: alpha(@{text}, 0.45);
+}
+
+menu separator,
+.menu separator {
+  margin: 5px 8px;
+  min-height: 1px;
+  background-color: alpha(@{text}, 0.08);
+}
+
+menu > arrow {
+  border: none;
+  background: none;
+  color: @{muted};
 }
 
 selection,

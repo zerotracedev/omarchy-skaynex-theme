@@ -211,4 +211,11 @@ if [[ -n ${DOCK_BG:-} && $has_dock == true ]]; then
   dconf write $dock/custom-theme-running-dots-border-width 0
 fi
 
+# Keep the chosen look (shape) over the new colours.
+"$(dirname "$0")/looks.sh" reapply 2>/dev/null || true
+"$(dirname "$0")/wallpapers.sh" reapply 2>/dev/null || true
+"$(dirname "$0")/terminal.sh" reapply >/dev/null 2>&1 || true
+[[ $(dconf read /org/gnome/shell/extensions/user-theme/name) == "'Skaynex'" ]] && "$(dirname "$0")/shell.sh" reapply >/dev/null 2>&1 || true
+"$(dirname "$0")/files.sh" reapply >/dev/null 2>&1 || true
+
 echo "Theme set: $NAME. Reopen apps and terminals to see it."

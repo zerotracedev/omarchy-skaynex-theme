@@ -49,7 +49,8 @@ check "icons linked" test -f "$HOME/.local/share/icons/Skaynex-Violet/index.them
 check "cursor theme Skaynex" test "$(dconf read /org/gnome/desktop/interface/cursor-theme)" = "'Skaynex'"
 check "sound theme Skaynex" test "$(dconf read /org/gnome/desktop/sound/theme-name)" = "'Skaynex'"
 check "sounds linked" test -f "$HOME/.local/share/sounds/Skaynex/stereo/desktop-login.wav"
-check "gtk css points at current" test "$(readlink "$HOME/.config/gtk-4.0/gtk.css")" = "$HOME/.local/share/omarchy-themes/current/gnome-gtk.css"
+check "gtk css imports current" grep -q "current/gnome-gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+check "gtk css imports the Files style" grep -q "files.css" "$HOME/.config/gtk-4.0/gtk.css"
 check "four terminal profiles" test "$(dconf read /org/gnome/terminal/legacy/profiles:/list | grep -o "'" | wc -l)" -ge 8
 check "glass bar" test "$(dconf read /org/gnome/shell/extensions/openbar/bartype)" = "'Floating'"
 check "fastfetch logo path filled" grep -q "$HOME/.local/share/omarchy-themes/skaynex-crimson/logo.txt" "$HOME/.local/share/omarchy-themes/skaynex-crimson/fastfetch.jsonc"
@@ -71,7 +72,7 @@ check "frost app tiles" bash -c "ls \"$HOME/.local/share/icons/Skaynex-Crimson-F
 check "frost dock" test "$(dconf read /org/gnome/shell/extensions/dash-to-dock/background-color)" = "'#eef1f6'"
 check "frost gtk" test "$(dconf read /org/gnome/desktop/interface/gtk-theme)" = "'Adwaita'"
 check "frost terminal is light" bash -c "dconf dump /org/gnome/terminal/legacy/profiles:/ | grep -q \"background-color='#eef1f6'\""
-check "frost gtk css" grep -q "window_bg_color #eef1f6" "$HOME/.config/gtk-4.0/gtk.css"
+check "frost gtk css" grep -q "window_bg_color #eef1f6" "$HOME/.local/share/omarchy-themes/current/gnome-gtk.css"
 check "auto leaves the system scheme alone" test "$(dconf read /org/gnome/desktop/interface/color-scheme)" = "'default'"
 check "status still says Crimson" bash -c "skaynex | grep -q Crimson"
 skaynex mode night >/dev/null
@@ -117,6 +118,55 @@ echo "reinstall"
 "$REPO_DIR/install-gnome.sh" --accent violet >/dev/null 2>&1
 check "no duplicate profiles" test "$(dconf read /org/gnome/terminal/legacy/profiles:/list | grep -o "'" | wc -l)" -eq 12
 check "zshrc still has two lines" test "$(grep -c 'skaynex-theme' "$HOME/.zshrc")" -eq 2
+
+echo "styles"
+ob=/org/gnome/shell/extensions/openbar dk=/org/gnome/shell/extensions/dash-to-dock
+for part in bar dock menu; do
+  bad=""
+  for style in $(skaynex "$part" list 2>/dev/null | awk '{print $NF == "" ? "" : ($1 == "●" ? $2 : $1)}'); do
+    skaynex "$part" "$style" >/dev/null 2>&1 || bad+=" $style"
+  done
+  check "every $part style applies" test -z "$bad"
+done
+skaynex bar aurora-vertical >/dev/null 2>&1
+check "bar aurora-vertical: vertical gradient" test "$(dconf read $ob/gradient-direction)" = "'vertical'"
+check "bar keeps rounded corners" test "$(dconf read $ob/bradius)" = "18.0"
+check "no square panel blur behind the bar" test "$(dconf read /org/gnome/shell/extensions/blur-my-shell/panel/blur)" = "false"
+skaynex bar bottom >/dev/null 2>&1
+check "bottom bar sends the dock up" test "$(dconf read $dk/dock-position)" = "'TOP'"
+skaynex bar glass >/dev/null 2>&1; skaynex dock top >/dev/null 2>&1
+check "top dock sends the bar down" test "$(dconf read $ob/position)" = "'Bottom'"
+skaynex dock right >/dev/null 2>&1
+check "side dock keeps its own space" test "$(dconf read $dk/dock-fixed)" = "true"
+skaynex menu terminal >/dev/null 2>&1
+check "menu style written" grep -q "Skaynex menu: terminal" "$HOME/.local/share/omarchy-themes/look.css"
+skaynex look retro >/dev/null 2>&1
+check "look sets bar, dock and menu" test "$(cat "$HOME/.config/skaynex/bar") $(cat "$HOME/.config/skaynex/dock") $(cat "$HOME/.config/skaynex/menu")" = "retro left-strip retro"
+bad=""
+for style in mac glass card island neon minimal compact roomy; do
+  skaynex files "$style" >/dev/null 2>&1 && grep -q "Skaynex windows: $style" "$HOME/.local/share/omarchy-themes/files.css" || bad+=" $style"
+done
+check "every Files style applies" test -z "$bad"
+check "Apple style puts the window buttons on the left" bash -c "skaynex files mac >/dev/null 2>&1; dconf read /org/gnome/desktop/wm/preferences/button-layout | grep -q '^.close,minimize,maximize:'"
+skaynex files glass >/dev/null 2>&1
+bad=""
+for style in glass pill square card neon outline aurora ios material minimal filled compact large underline; do
+  skaynex shell "$style" >/dev/null 2>&1 && grep -q "quick-settings.popup-menu-content" "$HOME/.local/share/themes/Skaynex/gnome-shell/gnome-shell.css" || bad+=" $style"
+done
+check "every quick settings style applies" test -z "$bad"
+bad=""
+for style in glass night neon aurora ice emerald violet; do
+  skaynex cursor "$style" >/dev/null 2>&1 || bad+=" $style"
+done
+check "every cursor applies" test -z "$bad"
+check "a cursor never replaces the icons" test "$(basename "$(readlink "$HOME/.local/share/icons/Skaynex-Ice")")" = Skaynex-Ice
+if command -v starship >/dev/null; then
+  bad=""
+  for style in $(skaynex term prompt list 2>/dev/null | awk '{print ($1 == "●" ? $2 : $1)}'); do
+    skaynex term prompt "$style" >/dev/null 2>&1 && starship prompt >/dev/null 2>&1 || bad+=" $style"
+  done
+  check "every prompt is valid Starship" test -z "$bad"
+fi
 
 echo "uninstall"
 "$REPO_DIR/uninstall-gnome.sh" >/dev/null 2>&1
